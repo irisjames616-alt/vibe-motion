@@ -1,0 +1,18 @@
+/* Vibe Motion — the site's own stylesheet.
+ *
+ * The design recipe (the palette, the type scale, the controls, the motion)
+ * lives in components/native/recipe-styles.ts and is compiled into every page
+ * by the page renderer. This file holds the few rules that belong to the
+ * document itself: the scroll behaviour the design asks for, the reduced-motion
+ * escape hatch, and the small amount of layout the shell needs.
+ */
+
+/* Smooth anchor scrolling for the in-page links the tool page ends with.
+   The design asks for it; reduced motion turns it off (recipe-styles.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  :target { scroll-margin-top: 88px; }
+}
+
+/* The site's own component sheet: chrome, tool and page compositions, all
+   written against the recipe's tokens. Imported last so it wins on ties. */
+@import "../components/native/pages.css";

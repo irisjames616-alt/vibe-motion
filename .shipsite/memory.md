@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-07 · 本运行图片生成与官方媒体目录均为空，asset_plan 三个冻结槽位（guide-hero/vs-hero/about-workflow）全部走 ai-generated-original + 自包含 generated_svg 链，无 sourced 直链可填。 — why: 官方媒体发现无可达来源、image_generation:unavailable，编造 URL 会在物化时被拒；generated_svg 通道经 check_design 验证通过。 (from run_9516bb54-aff-design)

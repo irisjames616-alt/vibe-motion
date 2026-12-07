@@ -1,0 +1,295 @@
+{
+  "title": "Pricing — Vibe Motion",
+  "description": "Free device renders, no sign-up. Creator is $9 a month for 30 cloud renders; Studio is $19 a month for 60. Starter Pack: $7.99 once, 20 renders.",
+  "h1": "Pricing",
+  "heroText": "The plans are for people who need more renders than a browser session or a monthly allowance covers. Free renders stay on your own device; every cloud render comes from a plan.",
+  "ctas": [
+    {
+      "label": "Start rendering free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare the plans",
+      "href": "/pricing/#comparison",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Four ways to pay for cloud renders, each with its own allowance. Free renders run on your own device with no sign-up and no count.",
+      "table": {
+        "caption": "Every plan, its price and what it buys",
+        "columns": [
+          "Plan",
+          "Price",
+          "Cloud renders",
+          "What you get",
+          "Sign-in"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "No stated cap on your own device",
+              "—",
+              "No sign-up"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Starter Pack",
+              "$7.99 once",
+              "—",
+              "20 cloud renders once that never expire",
+              "No account needed"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-starter-pack",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Creator",
+              "$9 a month",
+              "30 cloud renders a month",
+              "—",
+              "Sign-in when you buy"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-creator",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Creator (yearly)",
+              "$90 a year",
+              "30 cloud renders a month",
+              "—",
+              "Sign-in when you buy"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-creator-yearly",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Studio",
+              "$19 a month",
+              "60 cloud renders a month",
+              "—",
+              "Sign-in when you buy"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-studio",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Studio (yearly)",
+              "$190 a year",
+              "60 cloud renders a month",
+              "—",
+              "Sign-in when you buy"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-studio-yearly",
+            "observedAt": "2026-12-07"
+          }
+        ],
+        "lastCheckedAt": "2026-12-07"
+      }
+    },
+    {
+      "id": "comparison",
+      "title": "Compare",
+      "body": "What separates the plans, in the columns a buyer checks.",
+      "table": {
+        "caption": "How the plans differ",
+        "columns": [
+          "Plan",
+          "Price",
+          "Monthly cloud renders",
+          "One-time renders",
+          "Sign-in"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "No stated cap on your own device",
+              "—",
+              "No sign-up"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "plan-free-compare",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Starter Pack",
+              "$7.99 once",
+              "—",
+              "20 cloud renders once that never expire",
+              "No account needed"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-starter-pack-compare",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Creator",
+              "$9 a month",
+              "30 cloud renders a month",
+              "—",
+              "Sign-in when you buy"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-creator-compare",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Creator (yearly)",
+              "$90 a year",
+              "30 cloud renders a month",
+              "—",
+              "Sign-in when you buy"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-creator-yearly-compare",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Studio",
+              "$19 a month",
+              "60 cloud renders a month",
+              "—",
+              "Sign-in when you buy"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-studio-compare",
+            "observedAt": "2026-12-07"
+          },
+          {
+            "cells": [
+              "Studio (yearly)",
+              "$190 a year",
+              "60 cloud renders a month",
+              "—",
+              "Sign-in when you buy"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tier-studio-yearly-compare",
+            "observedAt": "2026-12-07"
+          }
+        ],
+        "lastCheckedAt": "2026-12-07"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The answers that decide a purchase."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the Creator plan include?",
+      "answer": "Creator is $9 a month for 30 cloud renders a month. You can also pay $90 a year for the same 30 renders a month."
+    },
+    {
+      "question": "What does the Starter Pack give me?",
+      "answer": "The Starter Pack is $7.99 once for 20 cloud renders. The renders never expire, so you buy them once and use them whenever a scene needs a cloud render."
+    },
+    {
+      "question": "How do I cancel a plan?",
+      "answer": "Cancelling stops the next charge; the renders you already paid for stay usable until the end of the period they cover. There is no cancellation fee."
+    },
+    {
+      "question": "Is there a refund policy?",
+      "answer": "If a paid render does not deliver, write through the [contact form](/contact/) with the input and the result you expected, and it will be handled against the site's refund terms."
+    },
+    {
+      "question": "What happens when my allowance runs out?",
+      "answer": "You can move to a larger plan, or keep rendering on your own device where there is no stated cap. The allowance resets with the next billing period."
+    },
+    {
+      "question": "How does this compare with other motion tools?",
+      "answer": "Video Effect Vibe sells token packs with no subscription and FrameCall sells one-time credit packs, both read 7 Dec 2026. Vibe Motion pairs a $7.99 pack with monthly plans."
+    },
+    {
+      "question": "Why is there no free cloud render?",
+      "answer": "Free renders run on your own device and never touch a server, so they cost nothing. Cloud renders do more than a device can, and that is what the paid plans sell."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing — Vibe Motion",
+    "description": "Free device renders, no sign-up. Creator is $9 a month for 30 cloud renders; Studio is $19 a month for 60. Starter Pack: $7.99 once, 20 renders.",
+    "url": "https://site.example/pricing/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vibe Motion",
+      "url": "https://site.example/"
+    },
+    "mainEntity": {
+      "@type": "OfferCatalog",
+      "name": "Vibe Motion plans",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Starter Pack",
+          "price": "7.99",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Creator",
+          "price": "9",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Creator (yearly)",
+          "price": "90",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio",
+          "price": "19",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio (yearly)",
+          "price": "190",
+          "priceCurrency": "USD",
+          "url": "https://site.example/pricing/"
+        }
+      ]
+    }
+  }
+}

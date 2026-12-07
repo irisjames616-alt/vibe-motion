@@ -1,0 +1,79 @@
+{
+  "title": "Refunds — Vibe Motion",
+  "description": "Vibe Motion refunds: how to ask for one on a Creator or Studio plan or the Starter Pack, what happens to your cloud renders, and how long a refund takes.",
+  "h1": "Refunds",
+  "heroText": "If a purchase does not work out, you can ask for a refund through the message form on the [contact page](/contact/). This page states the policy plainly: what qualifies, what happens to cloud renders you have already used, and how long a refund takes to reach your card.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See what each plan includes",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-qualifies",
+      "title": "What qualifies for a refund",
+      "body": "Refunds are handled case by case, and each request is read by the person who runs the site. The two situations below cover most requests; anything else is judged on what you describe.",
+      "items": [
+        {
+          "title": "A purchase that did not deliver",
+          "body": "If a plan or the Starter Pack did not give you the cloud renders it promised, describe what you bought and what you received, and the purchase is refunded."
+        },
+        {
+          "title": "A purchase made by mistake",
+          "body": "If you bought the wrong plan or meant to buy a different one, say so in your message and the charge can be reversed before the renders are used."
+        },
+        {
+          "title": "What does not qualify",
+          "body": "Cloud renders already delivered are used up, so a refund for them is not automatic. Plan details are on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens to your renders and your plan",
+      "body": "A refund returns the money to the card you paid with and closes the plan or pack tied to it. Cloud renders left unused on that plan are lost with it; renders you already made and downloaded stay on your device.",
+      "items": [
+        {
+          "title": "After a refund",
+          "body": "Your plan ends, the monthly allowance attached to it stops, and any cloud renders still on the pack are no longer available."
+        },
+        {
+          "title": "Your files",
+          "body": "Files you downloaded are yours after a refund; nothing is removed from your device."
+        },
+        {
+          "title": "How long it takes",
+          "body": "Once a refund is issued, it returns to your card on the payment provider's schedule, usually within a few business days."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I request a refund?",
+      "answer": "Write through the message form on the [contact page](/contact/). Include the plan or pack you bought, roughly when, and what went wrong, so the purchase can be found and the request acted on."
+    },
+    {
+      "question": "What is the difference between a refund and cancelling?",
+      "answer": "Cancelling stops the next monthly charge while the plan keeps running to the end of the period you paid for. A refund returns the money for a charge already made and ends the plan with it."
+    },
+    {
+      "question": "Do I keep the cloud renders I already used?",
+      "answer": "Yes. Renders you downloaded stay on your device after a refund. Cloud renders still unused on the refunded plan or pack are lost when it ends."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds",
+    "description": "Vibe Motion refunds: how to ask for one on a Creator or Studio plan or the Starter Pack, what happens to your cloud renders, and how long a refund takes.",
+    "url": "https://site.example/refund/"
+  }
+}
