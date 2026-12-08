@@ -37,7 +37,7 @@ function cleanProps(props?: EventProps): Record<string, string | number | boolea
 export function track(name: string, props?: EventProps): void {
   if (typeof window === "undefined") return;
   if (!/^[a-z][a-z0-9_]{1,39}$/.test(name) || REFUSED.has(name)) return;
-  const path = location.pathname;
+  const path = window.location.pathname;
   const at = new Date().toISOString();
   const w = window as unknown as { __shipsiteEvents?: unknown[] };
   (w.__shipsiteEvents ??= []).push({ name, path, at });
@@ -75,9 +75,9 @@ export function entranceProps(): EventProps {
       host = "";
     }
   }
-  if (!reload && (!ref || (host !== "" && host !== location.host))) props.entrance = true;
+  if (!reload && (!ref || (host !== "" && host !== document.location.host))) props.entrance = true;
   if (host !== "") props.referrer_host = host;
-  const utm = new URLSearchParams(location.search).get("utm_source");
+  const utm = new URLSearchParams(document.location.search).get("utm_source");
   if (utm) props.utm_source = utm.slice(0, 60);
   return props;
 }

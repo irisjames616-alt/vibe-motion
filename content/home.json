@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps from a sentence to a clip on your timeline. The full walkthrough lives in our [motion graphics guide](/guides/how-to-add-motion-graphics-to-video/), which covers timing, easing and placement in your editor.",
+      "body": "Three steps from a sentence to a clip on your timeline, covering timing, easing and placement in your editor.",
       "steps": [
         {
           "title": "Describe the clip",
@@ -76,13 +76,13 @@
             "sourceUrl": "https://framecall.com/pricing"
           }
         ],
-        "lastCheckedAt": "2026-12-07"
+        "lastCheckedAt": null
       }
     },
     {
       "id": "limitations",
       "title": "What it does not do",
-      "body": "Vibe Motion makes short motion graphics — overlays, alerts, titles and stickers measured in seconds, not minutes. It is not a full video generator: it will not cut your footage, write a script or replace your editor. It runs in a recent desktop browser such as Chrome or Edge, so a very old machine may render slowly. A finished overlay carries no watermark on the paid plans; the free result on your device is clean too, and anything you generate is yours to use — though if your prompt includes someone else's artwork, the US Copyright Office notes that AI-generated material may fall outside copyright protection (https://www.copyright.gov/ai/). For a clip that fills a whole frame instead of sitting over your footage, try our [transparent overlay tool](/transparent-overlay/)."
+      "body": "Vibe Motion makes short motion graphics — overlays, alerts, titles and stickers measured in seconds, not minutes. It is not a full video generator: it will not cut your footage, write a script or replace your editor. It runs in a recent desktop browser such as Chrome or Edge, so a very old machine may render slowly. A finished overlay carries no watermark on the paid plans; the free result on your device is clean too, and anything you generate is yours to use — though if your prompt includes someone else's artwork, the US Copyright Office notes that AI-generated material may fall outside copyright protection (https://www.copyright.gov/ai/). For a clip that fills a whole frame instead of sitting over your footage, describe the full-frame scene instead of an overlay."
     },
     {
       "id": "closing",

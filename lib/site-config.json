@@ -414,14 +414,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -439,7 +431,7 @@
       "attribution": "alleksana via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/guides/how-to-add-motion-graphics-to-video/",
+      "route": "/",
       "sectionId": "steps",
       "recordKey": null,
       "generatedSvg": null,
@@ -814,5 +806,13 @@
       ]
     }
   ],
-  "footerNote": "Vibe Motion is an independent site run by its owner, not affiliated with, sponsored by or endorsed by any brand it names; DaVinci Resolve, CapCut and Premiere Pro belong to their own companies. Results vary with your input — the site provides the tool, not a guaranteed look."
+  "footerNote": "Vibe Motion is an independent site run by its owner, not affiliated with, sponsored by or endorsed by any brand it names; DaVinci Resolve, CapCut and Premiere Pro belong to their own companies. Results vary with your input — the site provides the tool, not a guaranteed look.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }
