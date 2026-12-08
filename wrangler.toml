@@ -42,9 +42,19 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-fc2a994b-d89-vibe-motion.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "vibemotion-preview"
+database_id = "79e4620b-d1c2-4537-8867-549466c1bcb6"
+
 [env.production]
 name = "shipsite-site-prj-fc2a994b-d89-vibe-motion"
 workers_dev = true
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "vibemotion-production"
+database_id = "ffddc04f-fc1c-44d0-900d-f7ca5b29140c"
 
 [env.production.assets]
 directory = "dist"

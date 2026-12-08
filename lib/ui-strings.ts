@@ -29,10 +29,10 @@ const primary = {
     "e.g. subscribe button that pops in with a bell, neon lower third with my handle",
   toolHint:
     "Runs in your browser — nothing is uploaded. No sign-up, no daily limit.",
-  toolActionNotReady: "Describe the clip first",
-  toolActionReady: "Generate a clip",
+  toolActionNotReady: "Describe what the clip should do",
+  toolActionReady: "Make this clip",
   toolActionWorking: "Rendering…",
-  toolActionAgain: "Generate another clip",
+  toolActionAgain: "Make another clip",
   toolExampleLabel: "Try an example",
   toolExampleOne: "Subscribe button with a bell",
   toolExampleTwo: "Neon lower third",
@@ -77,6 +77,7 @@ const primary = {
   contactSending: "Sending…",
   contactSent: "Message stored. We'll reply to {email}.",
   contactFailed: "Could not send right now. Email us at {email} instead.",
+  contactFailedNoEmail: "Could not send right now. Try again in a moment — your message stays in the box below.",
   contactEmailInvalid: "Enter an email address we can reply to.",
   contactMessageInvalid: "Write a message first.",
   contactReplyTo: "Or email {email} directly.",
@@ -95,6 +96,10 @@ const primary = {
 
   pricingTierFree: "Free",
   pricingComingSoon: "Coming soon",
+  pricingRecommended: "Recommended",
+  // A plan's one-line benefit, lifted to a readable line by the page
+  // (its spec already says the same thing: "10 renders · MP4 + WebM…").
+  pricingPlanFeature: "Includes: {spec}",
 
   // generic
   loading: "Loading…",
@@ -104,7 +109,6 @@ const primary = {
   faqTitle: "Questions",
   contactFormTitle: "Send a message",
   contactRoutesTitle: "Where each kind of message goes",
-  pricingRecommended: "Recommended",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

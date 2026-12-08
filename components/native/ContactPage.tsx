@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { LinkBody } from "./LinkBody";
+import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 
 /* /contact/ — the message form the owner's Studio inbox reads, and the route
  * list for what belongs in each lane. The form posts to the site's own Worker
@@ -15,7 +16,10 @@ export function ContactPage({ content, config }: NativePageProps) {
   const s = uiStringsFor(config.language || "en");
   const sections = content.sections ?? [];
   const ctas = content.ctas ?? [];
-  const supportEmail = "hello@vibemotion.example";
+  // The site's own domain mailbox (site-config.contactEmail). It is null
+  // until the domain is live, so no address is printed before then: the form
+  // is the way to reach the owner, and the failure line points back to it.
+  const supportEmail = config.contactEmail ?? "";
 
   const [status, setStatus] = useState<Status>("idle");
   const [statusText, setStatusText] = useState("");
@@ -59,12 +63,14 @@ export function ContactPage({ content, config }: NativePageProps) {
       form.reset();
     } catch {
       setStatus("failed");
-      setStatusText(s.contactFailed.replace("{email}", supportEmail));
+      setStatusText(supportEmail ? s.contactFailed.replace("{email}", supportEmail) : s.contactFailedNoEmail);
     }
   }
 
   return (
     <>
+      <SkipLink />
+      <SiteHeader config={config} currentPath="/contact/" />
       <main id="vm-main" className="vm-main">
         <section className="vm-page-hero">
           <div className="container">
@@ -90,9 +96,11 @@ export function ContactPage({ content, config }: NativePageProps) {
           <div className="container vm-contact-grid">
             <div className="vm-contact-form-wrap">
               <h2 id="vm-contact-form-h">{s.contactFormTitle}</h2>
-              <p className="vm-contact-note">
-                <LinkBody body={s.contactReplyTo.replace("{email}", supportEmail)} />
-              </p>
+              {supportEmail ? (
+                <p className="vm-contact-note">
+                  <LinkBody body={s.contactReplyTo.replace("{email}", supportEmail)} />
+                </p>
+              ) : null}
 
               <form className="vm-form" data-shipsite-contact onSubmit={onSubmit} noValidate>
                 <div className="field">
@@ -178,6 +186,7 @@ export function ContactPage({ content, config }: NativePageProps) {
           </div>
         </section>
       </main>
+      <SiteFooter config={config} />
     </>
   );
 }

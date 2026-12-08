@@ -1,5 +1,6 @@
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { MotionTool } from "./MotionTool";
 
 /* The home page's first screen from the design's comp: the lede, the format
@@ -49,17 +50,16 @@ export function HomePage({ content, config }: NativePageProps) {
 
   // A short lede for the first screen (the comp's one sentence), then the
   // tool. The hero's full text keeps its place below as the proof lede.
-  const firstLede =
-    "Describe the clip you need. It renders in your browser as a transparent overlay, ready for your timeline.";
 
   return (
     <>
+      <SkipLink />
+      <SiteHeader config={config} currentPath="/" />
       <main id="vm-main" className="vm-main">
         <section className="vm-hero" aria-labelledby="vm-h1">
           <div className="container vm-hero-grid">
             <div className="vm-hero-copy">
               <h1 id="vm-h1">{content.h1}</h1>
-              <p className="vm-hero-lede">{firstLede}</p>
             </div>
 
             <div className="vm-hero-tool" id="vm-tool">
@@ -75,12 +75,6 @@ export function HomePage({ content, config }: NativePageProps) {
                 </ul>
 
                 <MotionTool lang={(config.language || "en") as never} />
-
-                <div className="vm-run-row">
-                  <a className="vm-run-link" href="#vm-tool" data-tool-run-hint>
-                    {s.toolActionReady}
-                  </a>
-                </div>
               </div>
             </div>
           </div>
@@ -198,6 +192,7 @@ export function HomePage({ content, config }: NativePageProps) {
           </div>
         </section>
       </main>
+      <SiteFooter config={config} />
     </>
   );
 }

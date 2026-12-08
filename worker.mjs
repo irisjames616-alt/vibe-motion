@@ -110,10 +110,187 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+/* ---------------------------------------------------------------- backend */
+// The site's own API routes (owner-accounts.md: "Contact form", "Events").
+// Both answer JSON, keep a per-visitor rate limit, and never echo the
+// visitor's own message back into a response.
+
+// One 32-bit hash of the visitor key: djb2, xor-folded. No crypto dependency
+// and no storage — a bucket key, not an identifier.
+function bucketKey(value) {
+  let h = 5381;
+  for (let i = 0; i < value.length; i += 1) h = ((h << 5) + h + value.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+// A visitor's key for rate limiting: the QA header when the platform's
+// browser sends it, otherwise the client's address, otherwise "anon". Never
+// keyed on an email address alone (owner-accounts.md).
+function visitorKey(request) {
+  const qa = request.headers.get("x-shipsite-qa-visit");
+  if (qa) return `qa:${qa}`.slice(0, 120);
+  const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "";
+  return ip ? `ip:${ip}` : "anon";
+}
+
+/** How many messages this visitor stored in the last hour. */
+async function recentMessages(db, visitor, sinceIso) {
+  const rows = await db
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE visitor = ? AND created_at >= ?")
+    .bind(visitor, sinceIso)
+    .all();
+  return rows?.results?.[0]?.n ?? 0;
+}
+
+/** How many events this visitor pushed in the last minute. */
+async function recentEvents(db, visitor, sinceIso) {
+  const rows = await db
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE visitor = ? AND occurred_at >= ?")
+    .bind(visitor, sinceIso)
+    .all();
+  return rows?.results?.[0]?.n ?? 0;
+}
+
+/** Ship older event rows away: the contract keeps 90 days of them. */
+async function pruneEvents(db, nowMs) {
+  const cutoff = new Date(nowMs - 90 * 24 * 60 * 60 * 1000).toISOString();
+  await db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
+}
+
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+// The four payment names belong to the webhook's own code; a page never writes them.
+const REFUSED_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const CONTACT_MESSAGE_MAX = 8000;
+const CONTACT_NAME_MAX = 120;
+const CONTACT_SUBJECT_MAX = 200;
+
+/** JSON response with the site's own headers kept. */
+function jsonResponse(body, status, extra = {}) {
+  // 204 must be sent with no body at all (a JSON body on a null-body status
+  // throws), and 304 likewise. The JSON body must be produced *inside* the
+  // null check: computing it eagerly throws before Response is ever built,
+  // which turned every successful event insert into a 500
+  // (TypeError: Response with null body status cannot have a body).
+  const empty = status === 204 || status === 304;
+  return new Response(empty ? null : JSON.stringify(body), {
+    status,
+    headers: {
+      ...(empty ? {} : { "Content-Type": "application/json; charset=utf-8" }),
+      "Cache-Control": "no-store",
+      ...extra,
+    },
+  });
+}
+
+async function handleContact(request, env) {
+  if (!env.DB) return jsonResponse({ ok: false, error: "unavailable" }, 503);
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: "bad_request" }, 400);
+  }
+  if (!payload || typeof payload !== "object") return jsonResponse({ ok: false, error: "bad_request" }, 400);
+
+  const name = typeof payload.name === "string" ? payload.name.trim().slice(0, CONTACT_NAME_MAX) : "";
+  const email = typeof payload.email === "string" ? payload.email.trim().slice(0, 254) : "";
+  const subject = typeof payload.subject === "string" ? payload.subject.trim().slice(0, CONTACT_SUBJECT_MAX) : "";
+  const message = typeof payload.message === "string" ? payload.message.trim() : "";
+  const path = typeof payload.path === "string" && payload.path.startsWith("/") ? payload.path.slice(0, 200) : "/contact/";
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return jsonResponse({ ok: false, error: "email_required" }, 400);
+  if (!message || message.length > CONTACT_MESSAGE_MAX) return jsonResponse({ ok: false, error: "message_required" }, 400);
+
+  const visitor = visitorKey(request);
+  const now = new Date();
+  const hourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
+  try {
+    if ((await recentMessages(env.DB, visitor, hourAgo)) >= 5) {
+      return jsonResponse({ ok: false, error: "rate_limited" }, 429, { "Retry-After": "3600" });
+    }
+  } catch {
+    return jsonResponse({ ok: false, error: "unavailable" }, 503);
+  }
+
+  const id = `msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  const row = {
+    id,
+    path,
+    payload: JSON.stringify({ name, email, subject, message }),
+    created_at: now.toISOString(),
+    name,
+    email,
+    message,
+    subject,
+    visitor,
+  };
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at, name, email, message, subject, visitor) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    )
+      .bind(row.id, row.path, row.payload, row.created_at, row.name, row.email, row.message, row.subject, row.visitor)
+      .run();
+  } catch (error) {
+    console.error(`contact-insert-failed: ${error?.message ?? error}`);
+    return jsonResponse({ ok: false, error: "unavailable" }, 503);
+  }
+  return jsonResponse({ ok: true, id }, 200);
+}
+
+async function handleEvents(request, env) {
+  if (!env.DB) return jsonResponse({ ok: false, error: "unavailable" }, 503);
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: "bad_request" }, 400);
+  }
+  if (!payload || typeof payload !== "object") return jsonResponse({ ok: false, error: "bad_request" }, 400);
+
+  const name = typeof payload.name === "string" ? payload.name : "";
+  if (!EVENT_NAME.test(name)) return jsonResponse({ ok: false, error: "bad_name" }, 400);
+  if (REFUSED_EVENTS.has(name)) return jsonResponse({ ok: false, error: "refused_name" }, 400);
+  const path = typeof payload.path === "string" ? payload.path.slice(0, 200) : "";
+  const props = payload.props && typeof payload.props === "object" ? payload.props : {};
+  const sid = typeof payload.sid === "string" ? payload.sid.slice(0, 64) : "";
+
+  const visitor = visitorKey(request);
+  const now = new Date();
+  const minuteAgo = new Date(now.getTime() - 60 * 1000).toISOString();
+  try {
+    if ((await recentEvents(env.DB, visitor, minuteAgo)) >= 60) {
+      return jsonResponse({ ok: false, error: "rate_limited" }, 429, { "Retry-After": "60" });
+    }
+    const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, visitor) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    )
+      .bind(id, name, path, JSON.stringify(props), now.toISOString(), sid, visitor)
+      .run();
+    await pruneEvents(env.DB, now.getTime());
+  } catch (error) {
+    console.error(`event-insert-failed: ${error?.message ?? error}`);
+    return jsonResponse({ ok: false, error: "unavailable" }, 503);
+  }
+  return jsonResponse({ ok: true }, 204);
+}
+
+/** The site's API routes; null when the path is a page or asset. */
+async function routeApi(request, env) {
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/api/")) return null;
+  if (request.method !== "POST") return jsonResponse({ ok: false, error: "not_found" }, 404);
+  if (url.pathname === "/api/_site/contact") return handleContact(request, env);
+  if (url.pathname === "/api/_site/events") return handleEvents(request, env);
+  return jsonResponse({ ok: false, error: "not_found" }, 404);
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const apiResponse = await routeApi(request, env);
+    if (apiResponse) return apiResponse;
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

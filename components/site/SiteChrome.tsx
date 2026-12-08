@@ -12,6 +12,7 @@
 // here renders a sign-in control — free use needs no account, so there is no
 // AccountArea to hand-build either.
 
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -51,7 +52,10 @@ export function SkipLink({ label }: { label?: string }) {
  * the links fold into one menu drawer.
  */
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
-  const here = normalize(currentPath ?? "/");
+  // The pathname is read here, so aria-current never depends on a page
+  // remembering to pass its route in; currentPath stays an optional override.
+  const pathname = usePathname();
+  const here = normalize(currentPath ?? pathname ?? "/");
   const nav = (config.nav ?? []).filter((item) => item.href);
   const strings = uiStringsFor(config.language || "en");
 
@@ -79,9 +83,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </ul>
         </nav>
 
-          <a className="vm-head-cta" href="/#vm-tool">
-            Make a clip
-          </a>
+        <a className="vm-head-cta" href={here === "/" ? "#vm-tool" : "/#vm-tool"}>
+          Make a clip
+        </a>
 
         <details className="vm-menu">
           <summary aria-label={strings.navMenuLabel}>{strings.navMenuLabel}</summary>

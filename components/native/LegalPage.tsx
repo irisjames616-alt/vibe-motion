@@ -1,5 +1,6 @@
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { LinkBody } from "./LinkBody";
 
 /* The legal document pages — /privacy/, /terms/, /cookies/, /refund/ — each
@@ -8,14 +9,21 @@ import { LinkBody } from "./LinkBody";
  * as a definition list when the copy has one. One layout for documents the
  * design drew the same way: a heading, a lede, then headed sections. */
 
-export function LegalPage({ content, config }: NativePageProps) {
+export function LegalPage({ content, config, route }: NativePageProps) {
   const s = uiStringsFor(config.language || "en");
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
   const ctas = content.ctas ?? [];
+  /* The legal pages all render through this one component, so the current
+   * path has to come from the route registry, which already names this
+   * document ("/privacy/", …) — that is what the header marks aria-current
+   * on. */
+  const currentPath: string = route.path;
 
   return (
     <>
+      <SkipLink />
+      <SiteHeader config={config} currentPath={currentPath} />
       <main id="vm-main" className="vm-main">
         <section className="vm-page-hero">
           <div className="container">
@@ -79,6 +87,7 @@ export function LegalPage({ content, config }: NativePageProps) {
           ) : null}
         </div>
       </main>
+      <SiteFooter config={config} />
     </>
   );
 }

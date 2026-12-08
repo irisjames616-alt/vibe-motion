@@ -1,6 +1,7 @@
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { LinkBody } from "./LinkBody";
+import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 
 /* /pricing/ — a conventional, scannable pricing page in the ink-stage system:
  * hero, the four plans as cards, the two comparison tables from the approved
@@ -62,6 +63,8 @@ export function PricingPage({ content, config }: NativePageProps) {
 
   return (
     <>
+      <SkipLink />
+      <SiteHeader config={config} currentPath="/pricing/" />
       <main id="vm-main" className="vm-main">
         <section className="vm-page-hero">
           <div className="container">
@@ -100,7 +103,6 @@ export function PricingPage({ content, config }: NativePageProps) {
                 <li
                   key={plan.id}
                   className={`vm-plan${plan.recommended ? " is-recommended" : ""}`}
-                  data-shipsite-plan-option=""
                   data-product={plan.id}
                 >
                   {plan.recommended ? (
@@ -109,7 +111,7 @@ export function PricingPage({ content, config }: NativePageProps) {
                   <h3 className="vm-plan-name">{plan.name}</h3>
                   <p className="vm-plan-price tabular">
                     <span className="vm-plan-amount">{plan.price}</span>
-                    {plan.period ? <span className="vm-plan-period"> {plan.period}</span> : null}
+                    {plan.period ? <span className="vm-plan-period">{plan.period}</span> : null}
                   </p>
                   <p className="vm-plan-blurb">{plan.blurb}</p>
                   <ul className="vm-plan-features">
@@ -186,8 +188,6 @@ export function PricingPage({ content, config }: NativePageProps) {
             </section>
           ))}
 
-        {sections.find((x) => x.id === "plans")?.body ? null : null}
-
         <section className="section vm-faq" aria-labelledby="vm-pricing-faq-h">
           <div className="container">
             <div className="section-head">
@@ -211,6 +211,7 @@ export function PricingPage({ content, config }: NativePageProps) {
           </div>
         </section>
       </main>
+      <SiteFooter config={config} />
     </>
   );
 }
