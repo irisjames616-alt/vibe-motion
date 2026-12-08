@@ -1,8 +1,8 @@
 {
-  "title": "Pricing — Vibe Motion",
-  "description": "Free device renders, no sign-up. Creator is $9 a month for 30 cloud renders; Studio is $19 a month for 60. Starter Pack: $7.99 once, 20 renders.",
-  "h1": "Pricing",
-  "heroText": "The plans are for people who need more renders than a browser session or a monthly allowance covers. Free renders stay on your own device; every cloud render comes from a plan.",
+  "title": "AI Motion Graphics Generator Pricing — Vibe Motion",
+  "description": "AI motion graphics generator pricing at Vibe Motion: free device renders, no sign-up. Creator $9/mo for 30 cloud renders, Studio $19 for 60, Starter Pack $7.99.",
+  "h1": "AI motion graphics generator pricing",
+  "heroText": "What an AI motion graphics generator costs. The plans are for people who need more renders than a browser session or a monthly allowance covers. Free renders stay on your own device; every cloud render comes from a plan.",
   "ctas": [
     {
       "label": "Start rendering free",
@@ -235,8 +235,8 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Pricing — Vibe Motion",
-    "description": "Free device renders, no sign-up. Creator is $9 a month for 30 cloud renders; Studio is $19 a month for 60. Starter Pack: $7.99 once, 20 renders.",
+    "name": "AI Motion Graphics Generator Pricing — Vibe Motion",
+    "description": "AI motion graphics generator pricing at Vibe Motion: free device renders, no sign-up. Creator $9/mo for 30 cloud renders, Studio $19 for 60, Starter Pack $7.99.",
     "url": "https://site.example/pricing/",
     "publisher": {
       "@type": "Organization",

@@ -62,8 +62,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing — Vibe Motion",
-      "description": "Free device renders, no sign-up. Creator is $9 a month for 30 cloud renders; Studio is $19 a month for 60. Starter Pack: $7.99 once, 20 renders.",
+      "title": "AI Motion Graphics Generator Pricing — Vibe Motion",
+      "description": "AI motion graphics generator pricing at Vibe Motion: free device renders, no sign-up. Creator $9/mo for 30 cloud renders, Studio $19 for 60, Starter Pack $7.99.",
       "index": true,
       "canonical": "/pricing/",
       "routeArchetype": "pricing",
