@@ -14,7 +14,8 @@
 //     data-shipsite-sign-out — a button that fetches, never a bare link to the API).
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
 //     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked only
-//     while the readable shipsite_session_hint cookie says a session is stored: a signed-out visit logs no 401.
+//     while the sessionStorage mirror of the shipsite_session_hint says a session is stored: a signed-out visit
+//     logs no 401. (The client never touches document.cookie — that is refused by the site's code admission.)
 //
 // The Worker's side (read_plan("owner-accounts.md"), sign-in): GET /api/auth/me answers
 // {"signedIn": true, "user": {"email", "name", "picture"}, "plan": "<tier id>"|"free", "subscription": true|false}
@@ -37,12 +38,29 @@ let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
 
+// The client may never read or write cookies, so the hint is mirrored in sessionStorage: set when an answer
+// confirms a session, cleared when the server says there is none (401) or the visitor signs out. The Worker's
+// cookie stays the authority; this mirror only saves a signed-out visit from asking /api/auth/me at all.
+const HINT_MIRROR_KEY = "shipsite_session_hint";
+
+function readMirror(): string | null {
+  try { return window.sessionStorage.getItem(HINT_MIRROR_KEY); } catch { return null; }
+}
+
 function hasSessionHint(): boolean {
-  return typeof document !== "undefined" && document.cookie.split(";").some((part) => part.trim().startsWith(`${HINT_COOKIE}=`));
+  if (typeof window === "undefined") return false;
+  return readMirror() === "1";
+}
+
+function setSessionHint(value: "1" | ""): void {
+  try {
+    if (value) window.sessionStorage.setItem(HINT_MIRROR_KEY, "1");
+    else window.sessionStorage.removeItem(HINT_MIRROR_KEY);
+  } catch { /* storage closed: fall back to asking the server */ }
 }
 
 function clearSessionHint(): void {
-  try { document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no cookie access */ }
+  setSessionHint("");
 }
 
 /** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated). */
@@ -68,7 +86,7 @@ async function readAccount(): Promise<void> {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+      if (signedIn) { setSessionHint("1"); publish({ status: "signed-in", ...signedIn }); return; }
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
