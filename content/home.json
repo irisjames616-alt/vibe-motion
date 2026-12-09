@@ -93,26 +93,26 @@
       "items": [
         {
           "title": "Subscribe and like animations",
-          "body": "A button that clicks, rings a bell and fades out, placed in the last seconds of a video to prompt viewers without a spoken reminder."
+          "body": "A button that clicks, rings a bell and fades out in the last seconds of a video."
         },
         {
           "title": "Lower thirds and name straps",
-          "body": "A bar that slides in with a person's name or a location, held on screen for a couple of seconds and then animated away."
+          "body": "A bar that slides in with a name or location, held for a couple of seconds, then animated away."
         },
         {
           "title": "Notification and follow stickers",
-          "body": "A phone-style alert or follow banner that drops in during a screen recording, matching the rhythm of the clip it sits on."
+          "body": "A phone-style alert or follow banner that drops in during a screen recording."
         },
         {
           "title": "Animated titles and captions",
-          "body": "Kinetic text for an opening title or a caption line, animated per word so a sentence lands with the audio instead of appearing all at once."
+          "body": "Kinetic text for an opening title or caption line, animated per word so it lands with the audio."
         }
       ]
     },
     {
       "id": "limitations",
       "title": "What it does not do",
-      "body": "The free path has real boundaries, and knowing them before you start saves a wasted evening. Everything below follows from where the rendering runs.",
+      "body": "The free path has real boundaries. Every limit below follows from where the rendering runs.",
       "items": [
         {
           "title": "Free results run on your device",
@@ -140,7 +140,7 @@
     {
       "id": "why-this-tool",
       "title": "Built for the edit, not the render farm",
-      "body": "Two things separate this tool from the alternatives for a working editor: the free path costs nothing because it runs locally, and the paid path exists only for effects a device cannot draw.",
+      "body": "Two things separate this tool from the alternatives: the free path costs nothing because it runs locally, and the paid path exists only for effects a device cannot draw. What each plan covers is on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "Transparent by default",
