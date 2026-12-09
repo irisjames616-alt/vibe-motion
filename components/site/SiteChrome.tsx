@@ -1,178 +1,141 @@
 "use client";
 
-// The site's chrome: one header row on a desktop, one drawer on a phone, and
-// a footer of the site's own link groups. Every top-level page is reachable
-// from here. The look is the design's — brand colour carries the header bar,
-// links are grouped rather than spread, and the drawer is the only floating
-// surface.
+// The site's chrome: the skip link, the header and the footer.
+//
+// The platform paints nothing — this file's look is the site's own (the design
+// recipe in components/native/recipe-styles.ts). The chrome contract this file
+// keeps: it exports SiteHeader and SiteFooter with these signatures, it reads
+// config.nav, config.footerGroups, config.brandLogo and config.footerNote, and
+// every link it renders points at a route the site publishes.
+//
+// This site launches free-first: no account, no sign-in, no checkout. Nothing
+// here renders a sign-in control — free use needs no account, so there is no
+// AccountArea to hand-build either.
 
-import { useEffect, useId, useState } from "react";
 import { usePathname } from "next/navigation";
-
-import type { SiteConfig, SiteLocale } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-export type SiteChromeProps = {
-  config: SiteConfig;
-  /** Optional override for the active nav item; absent, the header reads
-   *  the current path from the router itself. */
-  currentPath?: string;
-  /** Page language code; the primary language when absent. */
-  language?: string;
-  /** The page's locale, so the header can link its alternate. */
-  locale?: SiteLocale;
-};
-
-function isCurrent(item: { label: string; href: string }, route: string): boolean {
-  const a = item.href.replace(/\/+$/, "") || "/";
-  const b = route.replace(/\/+$/, "") || "/";
-  return a === b;
+/** The route path, normalised: a link to "/pricing/" matches the path "/pricing". */
+function normalize(path: string): string {
+  const clean = path.split("?")[0].split("#")[0];
+  if (clean === "/") return "/";
+  return clean.replace(/\/+$/, "");
 }
 
-function Brand({ config }: { config: SiteConfig }) {
-  const logo = typeof config.brandLogo === "string" ? config.brandLogo : null;
+/** The site's own mark: the four-tile check with the play chevron. */
+function BrandMark() {
   return (
-    <a className="vm-brand" href="/" aria-label={`${config.brandName} home`}>
-      {logo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="vm-brand__mark" src={logo} alt="" width={28} height={28} />
-      ) : (
-        <span className="vm-brand__mark vm-brand__mark--text" aria-hidden="true">
-          {config.brandName.slice(0, 1)}
-        </span>
-      )}
-      <span className="vm-brand__name">{config.brandName}</span>
+    <svg className="vm-brand-mark" viewBox="-2.133 -2.133 68.267 68.267" width="28" height="28" aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="8" fill="#0D1220" />
+      <rect x="10" y="10" width="14" height="14" fill="#FF6A3D" />
+      <rect x="40" y="10" width="14" height="14" fill="#2A3450" />
+      <rect x="10" y="40" width="14" height="14" fill="#2A3450" />
+      <rect x="40" y="40" width="14" height="14" fill="#FF6A3D" />
+      <path d="M18 18 L32 46 L46 18" stroke="#EEF2F8" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** The first thing on every page: a skip link that becomes visible on focus. */
+export function SkipLink({ label }: { label?: string }) {
+  return (
+    <a className="vm-skip" href="#vm-main">
+      {label ?? "Skip to content"}
     </a>
   );
 }
 
-function NavLinks({
-  items,
-  route,
-  className,
-}: {
-  items: { label: string; href: string }[];
-  route: string;
-  className?: string;
-}) {
-  return (
-    <ul className={className}>
-      {items.map((item) => (
-        <li key={item.href}>
-          <a
-            className="vm-nav__link"
-            href={item.href}
-            aria-current={isCurrent(item, route) ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** The header: brand, one row of links, the main action at the right,
- * and one drawer on a phone. */
-export function SiteHeader({ config, currentPath, language = "en" }: SiteChromeProps) {
-  const strings = uiStringsFor(language);
-  const [open, setOpen] = useState(false);
-  const panelId = useId();
+/**
+ * The header: the mark and wordmark on the left, the nav links grouped close
+ * together, and the account area at the right end of the same row. On a phone
+ * the links fold into one menu drawer.
+ */
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  // The pathname is read here, so aria-current never depends on a page
+  // remembering to pass its route in; currentPath stays an optional override.
   const pathname = usePathname();
-  const route = currentPath ?? pathname ?? "/";
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const nav: { label: string; href: string }[] = (config.nav ?? []).map((item) => ({
-    label: item.label,
-    href: item.href,
-  }));
+  const here = normalize(currentPath ?? pathname ?? "/");
+  const nav = (config.nav ?? []).filter((item) => item.href);
+  const strings = uiStringsFor(config.language || "en");
 
   return (
-    <header className="vm-header">
-      <div className="vm-header__inner">
-        <Brand config={config} />
-
-        <nav className="vm-header__nav" aria-label={strings.menuLabel}>
-          <NavLinks items={nav} route={route} className="vm-nav" />
-        </nav>
-
-        <div className="vm-header__end">
-          <a className="vm-btn vm-btn--primary vm-btn--small" href="/#overlay-maker">
-            Make an overlay
-          </a>
-          <button
-            type="button"
-            className="vm-burger"
-            aria-expanded={open}
-            aria-controls={panelId}
-            aria-label={open ? strings.menuClose : strings.menuOpen}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="vm-burger__bars" aria-hidden="true" />
-            <span className="vm-burger__text">{open ? strings.menuClose : strings.menuOpen}</span>
-          </button>
-        </div>
-      </div>
-
-      <div id={panelId} className={`vm-drawer${open ? " is-open" : ""}`} hidden={!open}>
-        <nav aria-label={strings.menuLabel}>
-          <NavLinks items={nav} route={route} className="vm-drawer__list" />
-        </nav>
-        <a className="vm-btn vm-btn--primary" href="/#overlay-maker" onClick={() => setOpen(false)}>
-          Make an overlay
+    <header className="vm-head">
+      <div className="vm-head-inner">
+        <a className="vm-brand" href="/" aria-label={`${config.brandName} — home`}>
+          {config.brandLogo ? <img className="vm-brand-img" src={config.brandLogo} alt="" width="28" height="28" /> : <BrandMark />}
+          <span className="vm-brand-name">{config.brandName}</span>
         </a>
+
+        <nav className="vm-nav" aria-label="Primary">
+          <ul>
+            {nav.map((item) => {
+              const target = normalize(item.href);
+              const active = target === here || (target !== "/" && here.startsWith(target));
+              return (
+                <li key={item.href}>
+                  <a href={item.href} aria-current={active ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <a className="vm-head-cta" href={here === "/" ? "#vm-tool" : "/#vm-tool"}>
+          Make a clip
+        </a>
+
+        <details className="vm-menu">
+          <summary aria-label={strings.navMenuLabel}>{strings.navMenuLabel}</summary>
+          <div className="vm-menu-panel">
+            <ul>
+              {nav.map((item) => {
+                const target = normalize(item.href);
+                const active = target === here || (target !== "/" && here.startsWith(target));
+                return (
+                  <li key={item.href}>
+                    <a href={item.href} aria-current={active ? "page" : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </details>
       </div>
     </header>
   );
 }
 
-/** The footer: the site's groups of links, the note, and the small print. */
-export function SiteFooter({ config, language = "en" }: SiteChromeProps) {
-  const strings = uiStringsFor(language);
-  const groups = config.footerGroups ?? [];
-
+/**
+ * The footer: the config's own link groups, then the config's footer note and
+ * the small print. Every route the site publishes appears in a group here, so
+ * no page is unreachable.
+ */
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const groups = (config.footerGroups ?? []).filter((group) => group.links?.length);
   return (
-    <footer className="vm-footer">
-      <div className="vm-footer__inner">
-        <div className="vm-footer__brand">
-          <p className="vm-footer__name">{config.brandName}</p>
-          <p className="vm-footer__tagline">{strings.footerTagline}</p>
+    <footer className="vm-foot">
+      <div className="vm-foot-inner">
+        <div className="vm-foot-groups">
+          {groups.map((group) => (
+            <div className="vm-foot-group" key={group.title}>
+              <h2 className="vm-foot-title">{group.title}</h2>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-
-        {groups.length ? (
-          <div className="vm-footer__groups">
-            {groups.map((group) => (
-              <nav key={group.title} className="vm-footer__group" aria-label={group.title}>
-                <p className="vm-footer__group-title">{group.title}</p>
-                <ul>
-                  {group.links.map((link) => (
-                    <li key={link.href}>
-                      <a className="vm-footer__link" href={link.href}>
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-          </div>
-        ) : null}
-      </div>
-
-      <div className="vm-footer__smallprint">
-        {config.footerNote ? <p className="vm-footer__note">{config.footerNote}</p> : null}
-        <p className="vm-footer__rights">{strings.footerRights}</p>
+        {config.footerNote ? <p className="vm-foot-note">{config.footerNote}</p> : null}
       </div>
     </footer>
   );
 }
-
-export default SiteHeader;

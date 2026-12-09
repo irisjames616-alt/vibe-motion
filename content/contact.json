@@ -1,16 +1,61 @@
 {
-  "title": "Contact Vibe Motion",
-  "description": "Message Vibe Motion about a tool result that looks wrong, a missing feature, a billing question, or a privacy or deletion request.",
+  "title": "Contact Vibe Motion — Support, Billing & Bug Reports",
+  "description": "Message the Vibe Motion team about a result, billing or a feature you want. Use the form on this page and say what you expected.",
   "h1": "Contact Vibe Motion",
   "heroText": "Send Vibe Motion a message through the form below. The messages are read by the site owner, who runs this site alone.",
   "ctas": [
     {
-      "label": "Open the overlay maker",
-      "href": "/",
+      "label": "Write a message",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Messages land in three places: a result that looks wrong, a plan you paid for, or a feature you want. Pick the one your message is about and include what is listed under it so the reply can be specific. Billing questions are answered on the [pricing page](/pricing/) first, where the plan limits and refund terms are already written out.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Name the tool, the exact text prompt you typed, the file you fed it if there was one, and the motion you expected instead. What came back, and which browser you used, finishes the report."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Name the plan — Creator or Studio — say whether you bought it monthly or yearly, and what you expected to be charged or granted. Do not send card numbers through the form."
+        },
+        {
+          "title": "A feature or missing preset",
+          "body": "Describe the job you were trying to finish and where you got stuck. If another tool does it, say which, so the request can be judged against what creators actually ask for."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Privacy and deletion requests",
+      "body": "The form also carries data requests: ask for a copy of what the site holds about you, or ask for it to be deleted. The [privacy policy](/privacy/) lists exactly which messages and files the site keeps, and for how long.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email address you signed up with, if you signed in to buy a plan, and what you want done. Requests are handled the same way as any other message."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Two kinds of message get no answer here, because they are outside what this site is: an edit to your finished video, and a ruling on whether you may use someone else's material.",
+      "items": [
+        {
+          "title": "Editing your video",
+          "body": "Vibe Motion makes the motion graphic; it does not cut, grade or publish your footage. If a preset will not drop into your timeline, bring the editor's own guide — placing overlays over a clip takes the same steps."
+        },
+        {
+          "title": "Copyright clearance",
+          "body": "You own what you upload and what you make. The site cannot tell you whether your footage, music or logo is cleared for use — see the [terms](/terms/)."
+        }
+      ]
+    },
     {
       "id": "reach-us",
       "title": "Reach the site owner",
@@ -38,6 +83,20 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://site.example/contact/"
+      }
+    ]
   }
 }

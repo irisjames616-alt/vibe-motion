@@ -1,16 +1,74 @@
 {
-  "title": "Vibe Motion Privacy Policy",
-  "description": "What Vibe Motion collects, where it runs, what it stores, and how to delete your data. Free results are made on your device and are never uploaded.",
-  "h1": "Vibe Motion Privacy Policy",
+  "title": "Privacy Policy — Vibe Motion",
+  "description": "What Vibe Motion collects, where free results are made on your device, how long cloud files are kept, and how to ask for deletion.",
+  "h1": "Privacy Policy — Vibe Motion",
   "heroText": "This page explains what Vibe Motion stores and what never leaves your device. The short version: free results are made on your own device and are never uploaded, while a cloud render sends your input to the site's server.",
   "ctas": [
     {
-      "label": "Open the overlay maker",
-      "href": "/",
+      "label": "Read the terms",
+      "href": "/terms/",
+      "primary": false
+    },
+    {
+      "label": "Contact us",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
+    {
+      "id": "who-holds-your-data",
+      "title": "Who holds your data",
+      "body": "The site is run by its owner, who also answers messages sent from the [contact page](/contact/). There is no support team, data officer or parent company: one person reads the messages and holds the account records."
+    },
+    {
+      "id": "what-is-collected",
+      "title": "What is collected",
+      "body": "Three kinds of information exist on this site, and they are kept apart: what you send to make a result, what you leave when you sign in to buy, and what the site writes down automatically.",
+      "items": [
+        {
+          "title": "Files and prompts you send",
+          "body": "Free results are made on your own device, so that file never reaches the site. A cloud render sends your input to the site's server to be processed."
+        },
+        {
+          "title": "Account and purchase records",
+          "body": "Buying a plan requires signing in, which stores your email address. Payment details are handled by the payment provider; the site keeps the plan and the billing period."
+        },
+        {
+          "title": "Ordinary web logs",
+          "body": "Page requests are logged by the host for security and debugging. These logs contain no prompts and no uploaded files."
+        }
+      ]
+    },
+    {
+      "id": "how-long-files-last",
+      "title": "How long files last",
+      "body": "Cloud inputs and the results made from them are deleted on a schedule rather than kept indefinitely: files sent for a cloud render are removed within 30 days of the render. The free result on your device is never sent, so the site never has it to delete. Account records last until you ask for them to go."
+    },
+    {
+      "id": "what-is-not-done",
+      "title": "What is not done",
+      "body": "Three practices this site deliberately does not follow:",
+      "items": [
+        {
+          "title": "No sale of data",
+          "body": "Your prompts, files and email address are never sold, rented or handed to advertisers."
+        },
+        {
+          "title": "No cross-site tracking",
+          "body": "The site sets no advertising cookies and builds no profile of what you watch elsewhere."
+        },
+        {
+          "title": "No content ownership claim",
+          "body": "The site claims no rights over what you upload or over the motion you make with it. Ownership stays with you — see the [terms](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "asking-for-your-data",
+      "title": "Asking for your data",
+      "body": "Send a message through the [contact page](/contact/) to request a copy of what the site holds about you, or to ask for it to be deleted. Say which email address you signed in with, and whether you want a copy, a deletion, or both."
+    },
     {
       "id": "what-we-store",
       "title": "What we store",
@@ -53,14 +111,28 @@
       ]
     }
   ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  },
   "faq": [
     {
       "question": "Does Vibe Motion sell my data?",
       "answer": "No. What you send through the contact form and your plan records are used to run the site and answer your messages, not sold on."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage"
-  }
+  ]
 }

@@ -6,355 +6,282 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Vibe Motion",
-    "description": "",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f7833a0eadf1f2ac04b862c31ad36df14c37128662191606c88909bde38d531f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:83141dc6fbaafa43aa037da021e445fd183da5e492696419ae972626ee0af383",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Vibe Motion",
-    "description": "Message Vibe Motion about a tool result that looks wrong, a missing feature, a billing question, or a privacy or deletion request.",
-    "index": true,
-    "canonical": "/contact/",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:45adeb1de9a70d85ae034ac980309a0735bdac986782d4d6f5adcd2e56cd213b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Vibe Motion Pricing: Free and Paid Plans | Vibe Motion",
-    "description": "Vibe Motion pricing: free on your device with no sign-up, Creator at $9 a month for 30 cloud renders, Studio at $19 for 60, and a $7.99 Starter Pack.",
-    "index": true,
-    "canonical": "/pricing/",
-    "routeArchetype": "pricing",
-    "coverageMode": "direct_screen",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "representativeScreenId": null,
-    "designIrHash": "6a290e37ce8ae1899909fb9b9949352db7f0dfd3a1bc5a01e1fba76561248513",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:7a2a6576166749e8a2147b20ccda7fe3dafabfffa4985e0081bc22a2c329d300",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Vibe Motion Privacy Policy",
-    "description": "What Vibe Motion collects, where it runs, what it stores, and how to delete your data. Free results are made on your device and are never uploaded.",
-    "index": true,
-    "canonical": "/privacy/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1843fe51c76865b72ba940047191df243ea3ca23d38687ec3d74faf598bec35d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Vibe Motion Terms of Service",
-    "description": "The terms for using Vibe Motion: who runs the site, what a plan buys, and the rules for the content you put in.",
-    "index": true,
-    "canonical": "/terms/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b885d6dce5ec065f6ac5a05c56ee0934cc58d6c2fb74f949f1eb033e75d7b206",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy | Vibe Motion",
-    "description": "How Vibe Motion uses cookies: what the site stores on your device, why it is needed, and how to clear it. Read the full cookie policy.",
-    "index": true,
-    "canonical": "/cookies/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5824eed20cb2e4a2b529f7d754522dcbc9a78f7996fb4bf68337813f36a8a388",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy | Vibe Motion",
-    "description": "How refunds work at Vibe Motion: when a render fails, how to ask for money back, and what happens to your plan after a refund. Read the policy.",
-    "index": true,
-    "canonical": "/refund/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ee4437a3d6a8dee412c3d7e7ee900de57dc37a2cf3597ab843fe5014db74c446",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-09"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Vibe Motion",
+      "description": "",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cb6829211c87f383be7c6be799fd5151e71d7cff28276f452255a4a0bdfaaf40",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Vibe Motion — Support, Billing & Bug Reports",
+      "description": "Message the Vibe Motion team about a result, billing or a feature you want. Use the form on this page and say what you expected.",
+      "index": true,
+      "canonical": "/contact/",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:71f2e09736717240ae72d5384b825c65ef89b1a2f36bf229197a80bdcc142f9e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Motion Graphics Generator Pricing — Vibe Motion",
+      "description": "AI motion graphics generator pricing at Vibe Motion: free device renders, no sign-up. Creator $9/mo for 30 cloud renders, Studio $19 for 60, Starter Pack $7.99.",
+      "index": true,
+      "canonical": "/pricing/",
+      "routeArchetype": "pricing",
+      "coverageMode": "direct_screen",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "representativeScreenId": null,
+      "designIrHash": "636b28fe8bfe73f73a0a33795befd0fa6a6a05bea0e4ab13ed635b1f6caf6703",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:872ae1978f7a38ec67bf8c357286afd875f714b626b70b8819f0ef07038ab022",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Vibe Motion",
+      "description": "What Vibe Motion collects, where free results are made on your device, how long cloud files are kept, and how to ask for deletion.",
+      "index": true,
+      "canonical": "/privacy/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8ecd2eda500ba2a463ad88b7f84807b77240ec964be20ca7c292d07e3173b9cf",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Vibe Motion",
+      "description": "The rules for using Vibe Motion: what you own, what the site owns, plan billing and cancellation, and what the site does not promise.",
+      "index": true,
+      "canonical": "/terms/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3e9c5ad77bbc63d70fcb57b010639aefbe61e7e58b041bdd33ad6ce649f6ecc8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Vibe Motion",
+      "description": "How Vibe Motion uses cookies: what is stored on your device, what is not, and how to control it. Free use runs on your own device with no sign-in.",
+      "index": true,
+      "canonical": "/cookies/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:cd9fa5f6e1000e6fd3273357cea37a4872950891d3900f8f599efbddbd6ede77",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds — Vibe Motion",
+      "description": "Vibe Motion refunds: how to ask for one on a Creator or Studio plan or the Starter Pack, what happens to your cloud renders, and how long a refund takes.",
+      "index": true,
+      "canonical": "/refund/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b2a5af01110b9148d7b370bc3e5a823e8d0c85a698c86a5380a587f139d08688",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-07"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#0b0b0a",
-  "surface": "#14140f",
-  "text": "#f2f3ee",
-  "accent": "#c8f542",
-  "font": "system-ui, sans-serif"
-},
+    "background": "#0d1220",
+    "surface": "#151c2e",
+    "text": "#eef2f8",
+    "accent": "#ff6a3d",
+    "font": "Instrument Serif, Georgia, serif"
+  },
   "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "how-it-works",
-    "examples",
-    "limitations",
-    "why-this-tool",
-    "faq"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.33,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 74,
-  "maxWidth": 1200,
-  "colors": {
-    "background": "#0b0b0a",
-    "surface": "#14140f",
-    "text": "#f2f3ee",
-    "accent": "#c8f542",
-    "secondary": "#8f9089",
-    "gradient": {
-      "angle": 150,
-      "from": "#222711",
-      "to": "#44511b"
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "opening",
+      "how-it-works",
+      "examples",
+      "limitations",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0d1220",
+      "surface": "#151c2e",
+      "text": "#eef2f8",
+      "accent": "#ff6a3d",
+      "secondary": "#9ba7be",
+      "gradient": {
+        "angle": 150,
+        "from": "#2a1d23",
+        "to": "#562c29"
+      },
+      "font": "Instrument Serif, Georgia, serif",
+      "headingFont": "Archivo, Helvetica Neue, Arial, sans-serif"
     },
-    "font": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
-    "headingFont": "Archivo, 'Archivo Black', system-ui, sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "cards": "",
-    "tool": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.35
+    "variantDefaults": {
+      "hero": "",
+      "media": ""
     },
-    "headingTracking": "-0.02em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Made for the track above your footage.",
-    "lede": "Free motion graphics in your browser, exported with a transparent background."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "ink-stage alpha checker",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.5
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "hero",
-                "source": "how-it-works",
-                "emphasis": "lead"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "steps",
-            "source": "how-it-works",
-            "span": 12
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "cards",
-            "source": "examples",
-            "span": 8
-          },
-          {
-            "type": "media",
-            "source": "examples",
-            "span": 4
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "source": "limitations"
-      },
-      {
-        "type": "cards",
-        "source": "why-this-tool"
-      },
-      {
-        "type": "faq",
-        "source": "why-this-tool"
-      },
-      {
-        "type": "actions",
-        "label": "Make an overlay now",
-        "span": 12
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0.14,
+      "motion": {
+        "duration": 0.45,
+        "distance": 1.5,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One sentence in, one transparent layer out.",
+      "lede": "Describe a clip, watch it render in your browser, drop a transparent WebM onto your timeline."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -366,310 +293,526 @@
           "children": [
             {
               "type": "group",
-              "span": 5,
+              "span": 7,
               "children": [
                 {
                   "type": "hero",
-                  "source": "how-it-works",
+                  "source": "opening",
                   "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "alpha-checker-stage",
+                  "source": "examples"
                 }
               ]
             }
           ]
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "steps",
-              "source": "how-it-works",
-              "span": 12
-            }
-          ]
+          "type": "steps",
+          "source": "how-it-works"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "source": "examples",
-              "span": 8
-            },
-            {
-              "type": "media",
-              "source": "examples",
-              "span": 4
-            }
-          ]
+          "type": "cards",
+          "source": "examples"
         },
         {
           "type": "prose",
           "source": "limitations"
         },
         {
-          "type": "cards",
-          "source": "why-this-tool"
-        },
-        {
-          "type": "faq",
-          "source": "why-this-tool"
-        },
-        {
           "type": "actions",
-          "label": "Make an overlay now",
-          "span": 12
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one-line headline with the billing toggle beside it",
-          "source": "opening",
-          "emphasis": "lead"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
+          "source": "closing"
         },
         {
           "type": "faq",
           "source": "faq"
         },
         {
-          "type": "actions",
-          "label": "Start free on your device"
-        },
-        {
           "type": "footer"
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "source": "opening",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "alpha-checker-stage",
+                    "source": "examples"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "examples"
+          },
+          {
+            "type": "prose",
+            "source": "limitations"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [],
-  "runtimeRequirements": {"requiresCapability":false,"requiredCapabilityOperations":[],"requiresAuth":false,"requiresBilling":false},
+  "runtimeRequirements": {
+    "requiresCapability": false,
+    "requiredCapabilityOperations": [],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": null,
   "assetPlan": [
-  {
-    "path": "/images/home-hero.png",
-    "subject": "Monochrome green 3D abstract sculpture of spheres, cylinders and a tilted slab on a plain ground",
-    "purpose": "",
-    "alt": "A monochrome green abstract sculpture of spheres and cylinders on a plain ground",
-    "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
-    "license": "pexels-license",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "atmospheric-background",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/slots/about-workflow.png",
-    "subject": "A hand typing on a laptop keyboard in a dim room, screen glow on the keys",
-    "purpose": "",
-    "alt": "A hand on a laptop keyboard lit by the screen in a dim room",
-    "source": "https://images.pexels.com/photos/1337379/pexels-photo-1337379.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/uitstekend-text-1337379/",
-    "license": "pexels-license",
-    "attribution": "Magda Ehlers via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/about/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/slots/guide-hero.png",
-    "subject": "Word-like lettering in gold with scattered glitter on a dark ground",
-    "purpose": "",
-    "alt": "Gold lettering scattered with glitter on a dark surface",
-    "source": "https://images.pexels.com/photos/7248764/pexels-photo-7248764.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-word-subscribe-in-gold-color-decorated-with-scattered-glitters-7248764/",
-    "license": "pexels-license",
-    "attribution": "alleksana via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/guides/how-to-add-motion-graphics-to-video/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/slots/vs-hero.png",
-    "subject": "An abstract spiral of transparent overlapping panels",
-    "purpose": "",
-    "alt": "A spiral of transparent overlapping panels",
-    "source": "https://images.pexels.com/photos/34249308/pexels-photo-34249308.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/abstract-spiral-of-transparent-panels-34249308/",
-    "license": "pexels-license",
-    "attribution": "Dzmitry Tsikhamirau via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/vs/ai-video-generator/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": ""
-  },
-  {
-    "path": "/images/entities/plan-free.svg",
-    "subject": "Free",
-    "purpose": "",
-    "alt": "Free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-creator.svg",
-    "subject": "Creator",
-    "purpose": "",
-    "alt": "Creator",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-creator",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-studio.svg",
-    "subject": "Studio",
-    "purpose": "",
-    "alt": "Studio",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-studio",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-starter-pack.svg",
-    "subject": "Starter Pack",
-    "purpose": "",
-    "alt": "Starter Pack",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-starter-pack",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/slots/guide-hero.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "An editor at a laptop dragging an overlay onto a video timeline",
+      "source": "https://images.pexels.com/photos/7248764/pexels-photo-7248764.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-word-subscribe-in-gold-color-decorated-with-scattered-glitters-7248764/",
+      "license": "pexels-license",
+      "attribution": "alleksana via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "steps",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": ""
+    },
+    {
+      "path": "/images/slots/vs-hero.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Two monitors on a desk, one showing footage and one showing an overlay",
+      "source": "https://images.pexels.com/photos/34249308/pexels-photo-34249308.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/abstract-spiral-of-transparent-panels-34249308/",
+      "license": "pexels-license",
+      "attribution": "Dzmitry Tsikhamirau via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/vs/ai-video-generator/",
+      "sectionId": "where-rival-is-stronger",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": ""
+    },
+    {
+      "path": "/images/slots/about-workflow.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A laptop on a workbench showing a preview interface, with headphones and coffee",
+      "source": "https://images.pexels.com/photos/1337379/pexels-photo-1337379.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/uitstekend-text-1337379/",
+      "license": "pexels-license",
+      "attribution": "Magda Ehlers via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/about/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": ""
+    },
+    {
+      "path": "/images/home-hero.png",
+      "subject": "hero figure depicting the product's core outcome",
+      "purpose": "",
+      "alt": "illustration of the product's core outcome",
+      "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
+      "license": "pexels-license",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/home-comp-videoeffectvibe-pricing.svg",
+      "subject": "Video Effect Vibe",
+      "purpose": "",
+      "alt": "Video Effect Vibe",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "home-comp-videoeffectvibe-pricing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/home-comp-framecall-pricing.svg",
+      "subject": "FrameCall",
+      "purpose": "",
+      "alt": "FrameCall",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "home-comp-framecall-pricing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-starter-pack.svg",
+      "subject": "Starter Pack",
+      "purpose": "",
+      "alt": "Starter Pack",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-starter-pack",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-creator.svg",
+      "subject": "Creator",
+      "purpose": "",
+      "alt": "Creator",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-creator",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-creator-yearly.svg",
+      "subject": "Creator (yearly)",
+      "purpose": "",
+      "alt": "Creator (yearly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-creator-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-studio.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-studio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-studio-yearly.svg",
+      "subject": "Studio (yearly)",
+      "purpose": "",
+      "alt": "Studio (yearly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-studio-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-free-compare.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-starter-pack-compare.svg",
+      "subject": "Starter Pack",
+      "purpose": "",
+      "alt": "Starter Pack",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-starter-pack-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-creator-compare.svg",
+      "subject": "Creator",
+      "purpose": "",
+      "alt": "Creator",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-creator-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-creator-yearly-compare.svg",
+      "subject": "Creator (yearly)",
+      "purpose": "",
+      "alt": "Creator (yearly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-creator-yearly-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-studio-compare.svg",
+      "subject": "Studio",
+      "purpose": "",
+      "alt": "Studio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-studio-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-studio-yearly-compare.svg",
+      "subject": "Studio (yearly)",
+      "purpose": "",
+      "alt": "Studio (yearly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-studio-yearly-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": "",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
-  "ogImage": "/images/slots/vs-hero.png",
+    "executableCapabilityIds": [],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap",
+    "https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/home-hero.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Company",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Vibe Motion is an independent site run by its owner, not affiliated with, sponsored by or endorsed by any brand it names; DaVinci Resolve, CapCut and Premiere Pro belong to their own companies. Results vary with your input — the site provides the tool, not a guaranteed look.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "Vibe Motion is run independently by its owner and is not affiliated with DaVinci Resolve, CapCut or Premiere Pro, named only to say where exports can be placed. Nothing here is medical or financial advice, and render times are estimates, not guarantees."
 }

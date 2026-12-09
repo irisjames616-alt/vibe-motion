@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-09 · Maker chose build: Fix the two Turbopack build errors so `next build` completes with zero errors and the site compiles and deploys: in `components/native/ContactPage.tsx` and `com — why: The build check shows a pure code defect at the build layer, not a plan, copy, or design problem: Turbopack failed with exactly 2 errors — components/native/ContactPage.tsx:6:10 and components/native/PricingPage.tsx:6:10 — both "You're impo (from run_c5a34c8e-3aa)
 - 2026-12-08 · The /pricing page's ring-1 keyword is 'ai motion graphics generator pricing': its title, meta description, H1 and heroText carry that phrase (owner growth day 2026-12-08), and lib/site-config.json's /pricing/ route entry — why: Owner asked the existing /pricing page be strengthened for that keyword rather than a duplicate page being built; keeping the route entry and JSON-LD schema in step with the page title/description avoids the meta and structured data disagreeing. (from run_4fde0263-9f9)
 
 ## Open issues

@@ -1,106 +1,125 @@
-// /contact/ — the contact page. A visitor arriving here wants one thing: a
-// real way to reach the site. The form posts to the site's own Worker and
-// answers in its status line; the details beside it say what to send and
-// where a reply goes.
-
-import { useState } from "react";
 import type { NativePageProps } from "@/lib/content";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
-import { LinkBody } from "./LinkBody.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { LinkBody } from "./LinkBody";
+import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 
-type SendState = "idle" | "sending" | "stored" | "failed";
+/* /contact/ — the message form the owner's Studio inbox reads, and the route
+ * list for what belongs in each lane. It is a native POST to the site's own
+ * Worker (/api/_site/contact): the browser navigates on submit, the Worker
+ * answers with the HTML in contact-form.tsx, so this component is a plain
+ * Server Component and carries no client hook of its own. */
 
-export function ContactPage({ content, config, locale = "en" }: NativePageProps) {
-  const s = uiStringsFor(locale).contact;
-  const [state, setState] = useState<SendState>("idle");
-  const [status, setStatus] = useState("");
+export function ContactPage({ content, config }: NativePageProps) {
+  const s = uiStringsFor(config.language || "en");
   const sections = content.sections ?? [];
-
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    setState("sending");
-    setStatus("Sending…");
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: String(data.get("email") ?? ""),
-          message: String(data.get("message") ?? ""),
-        }),
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setState("stored");
-      setStatus("Message stored. We reply to the address you gave.");
-      form.reset();
-    } catch {
-      setState("failed");
-      setStatus("We could not store your message. Please try again.");
-    }
-  }
+  const ctas = content.ctas ?? [];
 
   return (
     <>
-      <SiteHeader config={config} />
-      <main id="main" className="page vm-contact">
-        <header className="vm-contact__hero ss-container">
-          <h1>{content.h1}</h1>
-          <p className="vm-contact__lede">
-            <LinkBody body={content.heroText} />
-          </p>
-        </header>
+      <SkipLink />
+      <SiteHeader config={config} currentPath="/contact/" />
+      <main id="vm-main" className="vm-main">
+        <section className="vm-page-hero">
+          <div className="container">
+            <h1>{content.h1}</h1>
+            <p className="vm-page-lede">
+              <LinkBody body={content.heroText ?? ""} />
+            </p>
+            <div className="row vm-page-ctas">
+              {ctas.map((cta) => (
+                <a
+                  key={cta.label}
+                  className={cta.primary ? "btn btn--primary" : "btn btn--secondary"}
+                  href={cta.href}
+                >
+                  {cta.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <section className="vm-contact__body ss-section" aria-labelledby="contact-form-heading">
-          <div className="ss-container vm-contact__grid">
-            <div className="vm-contact__formWrap">
-              <h2 id="contact-form-heading">Send a message</h2>
-              <form className="vm-form" data-shipsite-contact onSubmit={onSubmit} noValidate={false}>
-                <label className="vm-form__field">
-                  <span>Your email</span>
-                  <input type="email" name="email" required autoComplete="email" placeholder="you@example.com" />
-                </label>
-                <label className="vm-form__field">
-                  <span>Message</span>
-                  <textarea name="message" rows={6} required placeholder="What would you like to tell us?" />
-                </label>
-                <div className="vm-form__actions">
-                  <button
-                    type="submit"
-                    className="vm-btn vm-btn--primary"
-                    aria-busy={state === "sending"}
-                    disabled={state === "sending"}
-                  >
-                    {state === "sending" ? "Sending…" : "Send message"}
+        <section className="section vm-contact" aria-labelledby="vm-contact-form-h">
+          <div className="container vm-contact-grid">
+            <div className="vm-contact-form-wrap">
+              <h2 id="vm-contact-form-h">{s.contactFormTitle}</h2>
+              {config.contactEmail ? (
+                <p className="vm-contact-note">
+                  <LinkBody body={s.contactReplyTo.replace("{email}", config.contactEmail)} />
+                </p>
+              ) : null}
+
+              {/* Native submit: the Worker answers with contact-form.tsx,
+                  which posts back to /api/_site/contact and renders the
+                  status line — no client bundle on this page. */}
+              <form className="vm-form" data-shipsite-contact method="post" action="/api/_site/contact">
+                <div className="field">
+                  <label htmlFor="cf-name">{s.contactNameLabel}</label>
+                  <input className="input" id="cf-name" name="name" type="text" autoComplete="name" />
+                </div>
+                <div className="field">
+                  <label htmlFor="cf-email">{s.contactEmailLabel}</label>
+                  <input
+                    className="input"
+                    id="cf-email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    aria-describedby="cf-status"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="cf-subject">{s.contactSubjectLabel}</label>
+                  <input className="input" id="cf-subject" name="subject" type="text" />
+                </div>
+                <div className="field">
+                  <label htmlFor="cf-message">{s.contactMessageLabel}</label>
+                  <textarea
+                    className="textarea"
+                    id="cf-message"
+                    name="message"
+                    required
+                    rows={7}
+                    aria-describedby="cf-status"
+                  />
+                </div>
+                <input type="hidden" name="path" value="/contact/" />
+                <div className="row vm-form-actions">
+                  <button type="submit" className="btn btn--primary" data-shipsite-contact-submit="">
+                    {s.contactSubmit}
                   </button>
                 </div>
-                <p className="vm-form__status" data-shipsite-status role="status" aria-live="polite">
-                  {status}
+                <p id="cf-status" className="vm-form-status" data-shipsite-status="" role="status" aria-live="polite">
+                  {" "}
                 </p>
               </form>
             </div>
 
-            <aside className="vm-contact__aside">
-              {sections.map((section) => (
-                <div className="vm-contact__asideBlock" key={section.id}>
-                  <h2>{section.title}</h2>
-                  <p>
-                    <LinkBody body={section.body} />
-                  </p>
-                  {section.items && section.items.length > 0 ? (
-                    <ul className="vm-points vm-points--single">
-                      {section.items.map((item) => (
-                        <li key={item.title}>
-                          <strong>{item.title}</strong>
+            <aside className="vm-contact-aside" aria-label={s.contactRoutesTitle}>
+              <h2>{s.contactRoutesTitle}</h2>
+              <ul className="vm-item-list vm-routes">
+                {sections
+                  .find((x) => x.id === "routes")
+                  ?.items?.map((item) => (
+                    <li key={item.title}>
+                      <h3>{item.title}</h3>
+                      {item.body ? (
+                        <p>
                           <LinkBody body={item.body} />
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                        </p>
+                      ) : null}
+                    </li>
+                  ))}
+              </ul>
+              {sections.find((x) => x.id === "what-to-send") ? (
+                <div className="vm-aside-block">
+                  <h2>{sections.find((x) => x.id === "what-to-send")!.title}</h2>
+                  <p>
+                    <LinkBody body={sections.find((x) => x.id === "what-to-send")!.body ?? ""} />
+                  </p>
                 </div>
-              ))}
+              ) : null}
             </aside>
           </div>
         </section>
@@ -109,3 +128,5 @@ export function ContactPage({ content, config, locale = "en" }: NativePageProps)
     </>
   );
 }
+
+export default ContactPage;

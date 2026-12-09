@@ -5,10 +5,20 @@
     "/images/slots/guide-hero.png",
     "/images/slots/vs-hero.png",
     "/images/vision-manifest.json",
+    "/images/entities/home-comp-videoeffectvibe-pricing.svg",
+    "/images/entities/home-comp-framecall-pricing.svg",
     "/images/entities/plan-free.svg",
-    "/images/entities/plan-creator.svg",
-    "/images/entities/plan-studio.svg",
-    "/images/entities/plan-starter-pack.svg"
+    "/images/entities/tier-starter-pack.svg",
+    "/images/entities/tier-creator.svg",
+    "/images/entities/tier-creator-yearly.svg",
+    "/images/entities/tier-studio.svg",
+    "/images/entities/tier-studio-yearly.svg",
+    "/images/entities/plan-free-compare.svg",
+    "/images/entities/tier-starter-pack-compare.svg",
+    "/images/entities/tier-creator-compare.svg",
+    "/images/entities/tier-creator-yearly-compare.svg",
+    "/images/entities/tier-studio-compare.svg",
+    "/images/entities/tier-studio-yearly-compare.svg"
   ],
   "missing": []
 }

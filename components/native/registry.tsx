@@ -1,33 +1,29 @@
 import type { ComponentType } from "react";
+import type { NativePageProps } from "@/lib/content";
+import { HomePage } from "./HomePage";
+import { PricingPage } from "./PricingPage";
+import { ContactPage } from "./ContactPage";
+import { LegalPage } from "./LegalPage";
 
-import type { Route, SiteConfig } from "../../lib/site-config";
+export type NativeRouteKey =
+  | "/"
+  | "/contact/"
+  | "/pricing/"
+  | "/privacy/"
+  | "/terms/"
+  | "/cookies/"
+  | "/refund/";
 
-import type { PageContent } from "../../lib/content";
+export type NativeRouteComponent = ComponentType<NativePageProps>;
 
-import { HomePage } from "./HomePage.tsx";
-import { ContactPage } from "./ContactPage.tsx";
-import { PricingPage } from "./PricingPage.tsx";
-import { PrivacyPage } from "./PrivacyPage.tsx";
-import { TermsPage } from "./TermsPage.tsx";
-import { CookiesPage } from "./CookiesPage.tsx";
-import { RefundPage } from "./RefundPage.tsx";
-
-// AUTO-COMPOSED by the per-route native authoring pass — entries are
-// merged per route from each accepted patch; hand edits are overwritten.
-// An unregistered route renders the deterministic composition.
-
-export type NativeRouteProps = {
-  route: Route;
-  content: PageContent;
-  config: SiteConfig;
-};
-
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+export const nativeRoutes: Record<NativeRouteKey, NativeRouteComponent> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/pricing/": PricingPage,
-  "/privacy/": PrivacyPage,
-  "/terms/": TermsPage,
-  "/cookies/": CookiesPage,
-  "/refund/": RefundPage,
+  "/privacy/": LegalPage,
+  "/terms/": LegalPage,
+  "/cookies/": LegalPage,
+  "/refund/": LegalPage,
 };
+
+export default nativeRoutes;

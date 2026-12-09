@@ -1,17 +1,8 @@
 // /cookies/ — the cookie policy, from content/cookies.json.
 
 import type { NativePageProps } from "@/lib/content";
-import { LegalPage } from "./LegalPage.tsx";
+import { LegalPage } from "./LegalPage";
 
-export function CookiesPage({ content, config }: NativePageProps) {
-  return (
-    <LegalPage
-      content={content}
-      config={config}
-      heading={content.h1}
-      lede={content.heroText}
-      sections={content.sections}
-      faq={content.faq}
-    />
-  );
+export function CookiesPage(props: NativePageProps) {
+  return <LegalPage {...props} />;
 }
