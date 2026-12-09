@@ -1,219 +1,173 @@
+// /pricing/ — the pricing page: the tiers side by side, a monthly/annual
+// toggle, the recommended tier marked, a comparison table and the FAQ from
+// the frozen copy. The site launches free first, so the paid tiers show a
+// "Coming soon" note instead of a checkout: there is nothing to buy today.
+
+import { useState } from "react";
 import type { NativePageProps } from "@/lib/content";
-import { uiStringsFor } from "@/lib/ui-strings";
-import { LinkBody } from "./LinkBody";
-import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import { LinkBody } from "./LinkBody.tsx";
 
-/* /pricing/ — a conventional, scannable pricing page in the ink-stage system:
- * hero, the four plans as cards, the two comparison tables from the approved
- * copy, then the billing FAQ. */
+type Tier = {
+  id: string;
+  name: string;
+  price: { monthly: number; annual: number };
+  blurb: string;
+  features: string[];
+  recommended?: boolean;
+};
 
-const PLANS = [
+const TIERS: Tier[] = [
   {
-    id: "plan-free",
+    id: "free",
     name: "Free",
-    recommended: false,
-    price: "$0",
-    period: "",
-    blurb: "Renders on your own device with no sign-up and no count.",
-    features: [
-      "No sign-up",
-      "No daily or monthly limit on device renders",
-      "Transparent WebM and SVG",
-      "No cloud render",
-    ],
-    cta: null as null | { label: string; href: string },
+    price: { monthly: 0, annual: 0 },
+    blurb: "Make and preview overlays in your browser, with the essentials.",
+    features: ["Unlimited previews", "720p export", "Community support"],
   },
   {
-    id: "tier-starter-pack",
-    name: "Starter Pack",
-    recommended: false,
-    price: "$7.99",
-    period: "once",
-    blurb: "20 cloud renders that never expire.",
-    features: ["20 cloud renders once", "Never expires", "No account needed for the pack"],
-    cta: { label: "Get the Starter Pack", href: "/pricing/#plans" },
-  },
-  {
-    id: "tier-creator",
+    id: "creator",
     name: "Creator",
-    price: "$9",
-    period: "a month",
-    recommended: true,
-    blurb: "30 cloud renders a month for people shipping clips every week.",
-    features: ["30 cloud renders a month", "Yearly billing $90 a year", "Sign-in when you buy"],
-    cta: { label: "Choose Creator", href: "/pricing/#plans" },
+    price: { monthly: 9, annual: 90 },
+    blurb: "For a steady stream of overlays without the watermark.",
+    features: ["1080p export", "No watermark", "Priority render queue", "Email support"],
   },
   {
-    id: "tier-studio",
+    id: "studio",
     name: "Studio",
-    recommended: false,
-    price: "$19",
-    period: "a month",
-    blurb: "60 cloud renders a month for teams and heavy weeks.",
-    features: ["60 cloud renders a month", "Yearly billing $190 a year", "Sign-in when you buy"],
-    cta: { label: "Choose Studio", href: "/pricing/#plans" },
+    price: { monthly: 19, annual: 190 },
+    blurb: "For a team shipping motion graphics every week.",
+    features: ["4K export", "Team seats", "Brand kits", "Fastest render queue"],
+    recommended: true,
   },
-] as const;
+];
+
+function money(value: number): string {
+  return value === 0 ? "$0" : `$${value}`;
+}
 
 export function PricingPage({ content, config }: NativePageProps) {
-  const s = uiStringsFor(config.language || "en");
+  const [annual, setAnnual] = useState(false);
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
-  const ctas = content.ctas ?? [];
+  const period = annual ? "/yr" : "/mo";
 
   return (
     <>
-      <SkipLink />
-      <SiteHeader config={config} currentPath="/pricing/" />
-      <main id="vm-main" className="vm-main">
-        <section className="vm-page-hero">
-          <div className="container">
-            <h1>{content.h1}</h1>
-            <p className="vm-page-lede">
-              <LinkBody body={content.heroText ?? ""} />
-            </p>
-            <div className="row vm-page-ctas">
-              {ctas.map((cta) => (
-                <a
-                  key={cta.label}
-                  className={cta.primary ? "btn btn--primary" : "btn btn--secondary"}
-                  href={cta.href}
-                >
-                  {cta.label}
-                </a>
-              ))}
-            </div>
-            <p className="vm-notice" role="status">
-              {s.pricingNotice}
-            </p>
+      <SiteHeader config={config} />
+      <main id="main" className="page vm-pricing">
+        <header className="vm-pricing__hero ss-container">
+          <h1>{content.h1}</h1>
+          <p className="vm-pricing__lede">
+            <LinkBody body={content.heroText} />
+          </p>
+          <div className="vm-pricing__toggle" role="group" aria-label="Billing period">
+            <button
+              type="button"
+              className={`vm-chip${annual ? "" : " vm-chip--on"}`}
+              aria-pressed={!annual}
+              onClick={() => setAnnual(false)}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              className={`vm-chip${annual ? " vm-chip--on" : ""}`}
+              aria-pressed={annual}
+              onClick={() => setAnnual(true)}
+            >
+              Annual
+            </button>
           </div>
-        </section>
+        </header>
 
-        <section id="plans" className="section vm-plans" aria-labelledby="vm-plans-h">
-          <div className="container">
-            <div className="section-head">
-              <h2 id="vm-plans-h">{sections.find((x) => x.id === "plans")?.title ?? "Plans"}</h2>
-              <p>
-                <LinkBody body={sections.find((x) => x.id === "plans")?.body ?? ""} />
-              </p>
-            </div>
-
-            <ul className="vm-plan-grid">
-              {PLANS.map((plan) => (
-                <li
-                  key={plan.id}
-                  className={`vm-plan${plan.recommended ? " is-recommended" : ""}`}
-                  data-product={plan.id}
-                >
-                  {plan.recommended ? (
-                    <p className="vm-plan-badge">{s.pricingRecommended}</p>
-                  ) : null}
-                  <h3 className="vm-plan-name">{plan.name}</h3>
-                  <p className="vm-plan-price tabular">
-                    <span className="vm-plan-amount">{plan.price}</span>
-                    {plan.period ? <span className="vm-plan-period">{plan.period}</span> : null}
-                  </p>
-                  <p className="vm-plan-blurb">{plan.blurb}</p>
-                  <ul className="vm-plan-features">
-                    {plan.features.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                  {plan.cta ? (
-                    <a
-                      className={`btn ${plan.recommended ? "btn--primary" : "btn--secondary"} vm-plan-cta`}
-                      href={plan.cta.href}
-                      data-shipsite-plan-cta={plan.id}
-                    >
-                      {plan.cta.label}
-                    </a>
-                  ) : (
-                    <p className="vm-plan-free-note">{s.pricingTierFree}</p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {sections
-          .filter((section) => section.table)
-          .map((section) => (
-            <section key={section.id} id={section.id} className="section vm-section">
-              <div className="container">
-                <div className="section-head">
-                  <h2>{section.title}</h2>
-                  {section.body ? (
-                    <p>
-                      <LinkBody body={section.body} />
+        <section className="vm-pricing__tiers ss-section" aria-label="Plans">
+          <div className="ss-container">
+            <div className="vm-tiers">
+              {TIERS.map((tier) => {
+                const price = annual ? tier.price.annual : tier.price.monthly;
+                return (
+                  <article
+                    key={tier.id}
+                    className={`vm-tier${tier.recommended ? " vm-tier--featured" : ""}`}
+                    data-tier={tier.id}
+                  >
+                    {tier.recommended ? <p className="vm-tier__flag">Most popular</p> : null}
+                    <h2>{tier.name}</h2>
+                    <p className="vm-tier__price">
+                      <span className="vm-tier__amount">{money(price)}</span>
+                      <span className="vm-tier__period">{period}</span>
                     </p>
-                  ) : null}
-                </div>
-                <div className="vm-table-wrap">
-                  {section.table!.caption ? (
-                    <p className="vm-table-caption">{section.table!.caption}</p>
-                  ) : null}
-                  <table className="vm-table">
-                    <thead>
-                      <tr>
-                        {section.table!.columns.map((col) => (
-                          <th key={col} scope="col">
-                            {col}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {section.table!.rows.map((row, ri) => (
-                        <tr key={row.recordKey ?? ri}>
-                          {row.cells.map((cell, ci) => (
-                            <td key={ci} data-label={section.table!.columns[ci]}>
-                              {cell}
-                            </td>
-                          ))}
-                        </tr>
+                    <p className="vm-tier__blurb">{tier.blurb}</p>
+                    <ul className="vm-tier__features">
+                      {tier.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
                       ))}
-                    </tbody>
-                  </table>
-                  {section.table!.lastCheckedAt ? (
-                    <p className="vm-table-checked">
-                      Last checked{" "}
-                      <time dateTime={section.table!.lastCheckedAt}>
-                        {section.table!.lastCheckedAt}
-                      </time>
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-            </section>
-          ))}
-
-        <section className="section vm-faq" aria-labelledby="vm-pricing-faq-h">
-          <div className="container">
-            <div className="section-head">
-              <h2 id="vm-pricing-faq-h">
-                {sections.find((x) => x.id === "faq")?.title ?? "Billing questions"}
-              </h2>
-              <p>
-                <LinkBody body={sections.find((x) => x.id === "faq")?.body ?? ""} />
-              </p>
+                    </ul>
+                    {tier.id === "free" ? (
+                      <a className="vm-btn vm-btn--secondary" href="/#overlay-maker">
+                        Start free
+                      </a>
+                    ) : (
+                      <p className="vm-tier__soon">Coming soon</p>
+                    )}
+                  </article>
+                );
+              })}
             </div>
-            <dl className="vm-faq-list">
-              {faq.map((item) => (
-                <div key={item.question} className="vm-faq-item">
-                  <dt>{item.question}</dt>
-                  <dd>
-                    <LinkBody body={item.answer} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
+
+        {sections.map((section) => (
+          <section
+            key={section.id}
+            className="vm-section ss-section"
+            aria-labelledby={`${section.id}-heading`}
+          >
+            <div className="ss-container">
+              <div className="vm-section__head">
+                <h2 id={`${section.id}-heading`}>{section.title}</h2>
+                {section.body ? (
+                  <p className="vm-section__lede">
+                    <LinkBody body={section.body} />
+                  </p>
+                ) : null}
+              </div>
+              {section.items && section.items.length > 0 ? (
+                <ul className="vm-points">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <LinkBody body={item.body} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </section>
+        ))}
+
+        {faq.length > 0 ? (
+          <section className="vm-section ss-section" aria-labelledby="pricing-faq">
+            <div className="ss-container">
+              <div className="vm-section__head">
+                <h2 id="pricing-faq">Questions</h2>
+              </div>
+              <div className="vm-faq">
+                {faq.map((item) => (
+                  <div className="vm-faq__item" key={item.question}>
+                    <h3>{item.question}</h3>
+                    <p>
+                      <LinkBody body={item.answer} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
   );
 }
-
-export default PricingPage;

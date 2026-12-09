@@ -4,8 +4,8 @@
   "description": "Shipsite generated site for viber motion",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0d1220",
-  "theme_color": "#0d1220",
+  "background_color": "#0b0b0a",
+  "theme_color": "#0b0b0a",
   "icons": [
     {
       "src": "/favicon.svg",

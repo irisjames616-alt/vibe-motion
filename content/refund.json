@@ -1,79 +1,49 @@
 {
-  "title": "Refunds — Vibe Motion",
-  "description": "Vibe Motion refunds: how to ask for one on a Creator or Studio plan or the Starter Pack, what happens to your cloud renders, and how long a refund takes.",
-  "h1": "Refunds",
-  "heroText": "If a purchase does not work out, you can ask for a refund through the message form on the [contact page](/contact/). This page states the policy plainly: what qualifies, what happens to cloud renders you have already used, and how long a refund takes to reach your card.",
+  "title": "Refund Policy | Vibe Motion",
+  "description": "How refunds work at Vibe Motion: when a render fails, how to ask for money back, and what happens to your plan after a refund. Read the policy.",
+  "h1": "Refund Policy",
+  "heroText": "If a paid render fails or a plan does not do what its page says, you can ask for a refund. This page sets out when refunds apply, how to ask, and what happens to your plan afterwards.",
   "ctas": [
     {
-      "label": "Request a refund",
+      "label": "Contact us about a refund",
       "href": "/contact/",
       "primary": true
     },
     {
-      "label": "See what each plan includes",
-      "href": "/pricing/",
+      "label": "Read the refund terms in full",
+      "href": "/terms/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-qualifies",
-      "title": "What qualifies for a refund",
-      "body": "Refunds are handled case by case, and each request is read by the person who runs the site. The two situations below cover most requests; anything else is judged on what you describe.",
+      "id": "when-refunds-apply",
+      "title": "When a Refund Applies",
+      "body": "",
       "items": [
         {
-          "title": "A purchase that did not deliver",
-          "body": "If a plan or the Starter Pack did not give you the cloud renders it promised, describe what you bought and what you received, and the purchase is refunded."
+          "title": "A render failed",
+          "body": "A cloud render that fails and leaves you with no file is refunded in full. Free overlays are made on your own device, so there is nothing to refund on that path."
         },
         {
-          "title": "A purchase made by mistake",
-          "body": "If you bought the wrong plan or meant to buy a different one, say so in your message and the charge can be reversed before the renders are used."
+          "title": "A plan differs from its page",
+          "body": "If a plan does not deliver the limits or results its pricing page states, the difference is refunded or the plan is corrected."
         },
         {
-          "title": "What does not qualify",
-          "body": "Cloud renders already delivered are used up, so a refund for them is not automatic. Plan details are on the [pricing page](/pricing/)."
+          "title": "The Starter Pack runs out",
+          "body": "The Starter Pack is a one-time purchase of 20 cloud renders that never expire. Once they are used, the pack is spent; unused renders stay valid."
         }
       ]
     },
     {
-      "id": "what-happens-next",
-      "title": "What happens to your renders and your plan",
-      "body": "A refund returns the money to the card you paid with and closes the plan or pack tied to it. Cloud renders left unused on that plan are lost with it; renders you already made and downloaded stay on your device.",
-      "items": [
-        {
-          "title": "After a refund",
-          "body": "Your plan ends, the monthly allowance attached to it stops, and any cloud renders still on the pack are no longer available."
-        },
-        {
-          "title": "Your files",
-          "body": "Files you downloaded are yours after a refund; nothing is removed from your device."
-        },
-        {
-          "title": "How long it takes",
-          "body": "Once a refund is issued, it returns to your card on the payment provider's schedule, usually within a few business days."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "How do I request a refund?",
-      "answer": "Write through the message form on the [contact page](/contact/). Include the plan or pack you bought, roughly when, and what went wrong, so the purchase can be found and the request acted on."
+      "id": "how-to-ask",
+      "title": "How to Ask for a Refund",
+      "body": "Send your request through the [contact form](/contact/) with the email address on your account, the plan or pack, and what went wrong. Refunds are answered within 10 business days."
     },
     {
-      "question": "What is the difference between a refund and cancelling?",
-      "answer": "Cancelling stops the next monthly charge while the plan keeps running to the end of the period you paid for. A refund returns the money for a charge already made and ends the plan with it."
-    },
-    {
-      "question": "Do I keep the cloud renders I already used?",
-      "answer": "Yes. Renders you downloaded stay on your device after a refund. Cloud renders still unused on the refunded plan or pack are lost when it ends."
+      "id": "what-happens-after",
+      "title": "What Happens After a Refund",
+      "body": "A refunded plan stops paid cloud rendering, and any remaining cloud render allowance from that plan ends with it. Free overlays stay available on your own device with no sign-in and no count."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refunds",
-    "description": "Vibe Motion refunds: how to ask for one on a Creator or Studio plan or the Starter Pack, what happens to your cloud renders, and how long a refund takes.",
-    "url": "https://site.example/refund/"
-  }
+  ]
 }

@@ -1,143 +1,229 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
+// Every string a visitor reads that the site's own code writes: tool labels,
+// states, errors, button words, chrome. Keyed by a flat id, one table for the
+// site's language. Pages hand a page's strings to their client tools, so a
+// component never reaches for lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // chrome
+export type OverlayKind = "button" | "lower_third" | "notification" | "title";
+
+export type UiStrings = {
+  siteName: string;
+  skipToContent: string;
+  nav: Record<string, string>;
+  menuLabel: string;
+  menuOpen: string;
+  menuClose: string;
+  mobileMenuLabel: string;
+  footerTagline: string;
+  footerNote: string;
+  footerRights: string;
+  footerNoteShipping: string;
+  footerBackToTop: string;
+
+  /** The overlay maker's own surface. */
+  "overlay-preview": {
+    toolHeadLabel: string;
+    toolHeadHint: string;
+    toolLabel: string;
+    toolPlaceholder: string;
+    toolType(kind: OverlayKind): string;
+    toolDurationLabel: string;
+    toolTypeLabel: string;
+    toolActionNotReady: string;
+    toolActionReady: string;
+    toolHint: string;
+    toolStatusIdle: string;
+    toolStatusEmpty: string;
+    toolStatusWorking: string;
+    toolStatusPaused: string;
+    toolStatusRecording: string;
+    toolStatusReady: string;
+    toolStatusFailed: string;
+    toolProgressLabel: string;
+    toolPause: string;
+    toolPlay: string;
+    toolReplay: string;
+    toolPrivacyLine: string;
+    toolError: string;
+    toolDownloadPng: string;
+    toolDownloadWebm: string;
+    toolReset: string;
+    toolShare: string;
+    toolCopied: string;
+    toolShareUnavailable: string;
+    toolDownloadPngReady: string;
+    toolDownloadWebmReady: string;
+    toolDownloadWebmUnsupported: string;
+    toolWarningShort: string;
+    toolKindLowerThird: string;
+    toolKindButton: string;
+    toolKindNotification: string;
+    toolKindTitle: string;
+  };
+
+  paywall: {
+    waitLabel: string;
+    waitBody(freeSeconds: number, paidSeconds: number): string;
+    freeLabel: string;
+    paidLabel: string;
+    offerTitle: string;
+    offerBullets: string[];
+    offerButton: string;
+    offerTerms: string;
+    offerSecondary: string;
+    offerFoot: string;
+    offerFoot2: string;
+    limitTitle: string;
+    limitBody(free: number, paid: number, unit: string): string;
+    limitFree: string;
+    limitPaid: string;
+    limitWorkaround: string;
+    dismissLabel: string;
+    notNowLabel: string;
+    notNow: string;
+  };
+
+  contact: {
+    formNameLabel: string;
+    formNamePlaceholder: string;
+    formEmailLabel: string;
+    formEmailPlaceholder: string;
+    formSubjectLabel: string;
+    formSubjectPlaceholder: string;
+    formMessageLabel: string;
+    formMessagePlaceholder: string;
+    formSubmit: string;
+    formSending: string;
+    formSent: string;
+    formFailed: string;
+    formStored: string;
+    formRateLimited: string;
+    formUnavailable: string;
+    formEmailInvalid: string;
+  };
+};
+
+const en: UiStrings = {
+  siteName: "Vibe Motion",
   skipToContent: "Skip to content",
+
+  nav: {
+    home: "Home",
+    pricing: "Pricing",
+    contact: "Contact",
+    privacy: "Privacy",
+    terms: "Terms",
+    cookies: "Cookies",
+    refund: "Refunds",
+  },
+  menuLabel: "Site menu",
   menuOpen: "Open menu",
   menuClose: "Close menu",
-  siteNavLabel: "Main",
-  footerNavLabel: "Footer",
-  navMenuLabel: "Menu",
+  mobileMenuLabel: "Site menu",
+  footerTagline: "Motion overlays you render in the browser, then drop into any video.",
+  footerNote:
+      "Free renders carry a small Vibe Motion mark; paid plans render without it.",
+  footerRights: "© 2026 Vibe Motion. Run by its owner, independently.",
+  footerNoteShipping: "",
+  footerBackToTop: "Back to top",
 
-  // home tool
-  toolLabel: "Describe the clip",
-  toolPlaceholder:
-    "e.g. subscribe button that pops in with a bell, neon lower third with my handle",
-  toolHint:
-    "Runs in your browser — nothing is uploaded. No sign-up, no daily limit.",
-  toolActionNotReady: "Describe what the clip should do",
-  toolActionReady: "Make this clip",
-  toolActionWorking: "Rendering…",
-  toolActionAgain: "Make another clip",
-  toolExampleLabel: "Try an example",
-  toolExampleOne: "Subscribe button with a bell",
-  toolExampleTwo: "Neon lower third",
-  toolExampleThree: "Stream countdown",
-  toolExportLabel: "Download WebM",
-  toolExportHint: "Transparent background · runs on your own device",
-  toolStatusIdle: "",
-  toolStatusReading: "Reading your description…",
-  toolStatusBuilding: "Building the overlay…",
-  toolStatusRendering: "Rendering frames…",
-  toolStatusDone: "Ready — drag it into your timeline.",
-  toolStatusExporting: "Encoding WebM…",
-  toolStatusExported: "Downloaded.",
-  toolErrorEmpty: "Write what the overlay should say and do first.",
-  toolErrorLong: "That description is too long for one clip. Trim it to a sentence or two.",
-  toolErrorExport: "This browser could not encode the WebM. Try Chrome or Edge.",
-  toolAriaStage: "Motion graphics preview stage",
-  toolAriaPlay: "Play preview",
-  toolAriaPause: "Pause preview",
-  toolAriaReplay: "Replay preview",
-  toolProgressLabel: "Render progress",
-  toolResultLabel: "Your clip",
-  toolResultEmpty: "Your clip appears here once it renders.",
-  toolPrivacyNote: "No file leaves your device.",
+  "overlay-preview": {
+    toolHeadLabel: "Overlay maker",
+    toolHeadHint: "Write the words, pick the style, render the clip.",
+    toolLabel: "Text on the overlay",
+    toolPlaceholder: "Live now",
+    toolType: (kind) =>
+      kind === "lower_third"
+        ? "Lower third"
+        : kind === "button"
+          ? "Subscribe button"
+          : kind === "notification"
+            ? "Notification sticker"
+            : "Animated title",
+    toolDurationLabel: "Clip length",
+    toolTypeLabel: "Overlay style",
+    toolActionNotReady: "Write the words first",
+    toolActionReady: "Render this overlay",
+    toolHint: "Write the words, pick the style, render the clip.",
+    toolStatusIdle: "Waiting for your text",
+    toolStatusEmpty: "Type the words and press Render overlay.",
+    toolStatusWorking: "Rendering",
+    toolStatusPaused: "Paused",
+    toolStatusRecording: "Playing",
+    toolStatusReady: "Ready to download",
+    toolStatusFailed: "Render failed",
+    toolProgressLabel: "Render progress",
+    toolPause: "Pause",
+    toolPlay: "Play",
+    toolReplay: "Replay",
+    toolPrivacyLine: "Your text stays in this browser. Nothing is uploaded.",
+    toolError: "That render did not finish. Check the text and try again.",
+    toolDownloadPng: "Download PNG",
+    toolDownloadWebm: "Download WebM",
+    toolReset: "Start over",
+    toolShare: "Copy share link",
+    toolCopied: "Link copied",
+    toolShareUnavailable: "Copying is not available in this browser.",
+    toolDownloadPngReady: "PNG ready to download",
+    toolDownloadWebmReady: "WebM ready to download",
+    toolDownloadWebmUnsupported: "This browser cannot render WebM here — use the PNG.",
+    toolWarningShort: "Keep the text under 40 characters so it stays legible.",
+    toolKindLowerThird: "Lower third",
+    toolKindButton: "Subscribe button",
+    toolKindNotification: "Notification sticker",
+    toolKindTitle: "Animated title",
+  },
 
-  // the tool's head, groups and result actions
-  toolHeadLabel: "Motion clip",
-  toolHeadHint: "Type a line of text and a short description of the motion — the clip is built in your browser.",
-  toolFormatLabel: "Format",
-  toolAspectLabel: "Aspect",
-  toolNoteDownloaded: "Downloaded.",
-  toolNoteMp4: "This browser saved the SVG frame instead — open it in a video editor to finish the MP4.",
-  toolStatusReadyHint: "Ready when you are.",
-  toolIdleHint: "Describe the clip to begin.",
+  paywall: {
+    waitLabel: "Rendering",
+    waitBody: (freeSeconds, paidSeconds) =>
+      `Free renders take about ${freeSeconds}s. Starter renders this in about ${paidSeconds}s.`,
+    freeLabel: "Free",
+    paidLabel: "Starter",
+    offerTitle: "Your result, without the free plan's limits",
+    offerBullets: [
+      "20 renders a month, watermark-free",
+      "1080p exports and transparent WebM alpha",
+      "Renders without the free plan's queue",
+    ],
+    offerButton: "Get Starter Pack — $7.99",
+    offerTerms: "$7.99 once for 20 renders. No subscription.",
+    offerSecondary: "Compare Creator and Studio",
+    offerFoot: "Free: 10 watermarked 720p exports a month.",
+    offerFoot2: "Starter Pack lifts every one of those.",
+    limitTitle: "The free plan stops here",
+    limitBody: (free, paid, unit) =>
+      `Free allows ${free} ${unit}. Starter allows ${paid} ${unit}.`,
+    limitFree: "Free",
+    limitPaid: "Starter",
+    limitWorkaround: "Trim the clip to fit, or start Starter.",
+    dismissLabel: "Dismiss",
+    notNowLabel: "Not now",
+    notNow: "Not now",
+  },
 
-  // contact form
-  contactNameLabel: "Name (optional)",
-  contactEmailLabel: "Email for the reply",
-  contactSubjectLabel: "Subject",
-  contactMessageLabel: "Message",
-  contactSubmit: "Send message",
-  contactSending: "Sending…",
-  contactSent: "Message stored. We'll reply to {email}.",
-  contactFailed: "Could not send right now. Email us at {email} instead.",
-  contactFailedNoEmail: "Could not send right now. Try again in a moment — your message stays in the box below.",
-  contactEmailInvalid: "Enter an email address we can reply to.",
-  contactMessageInvalid: "Write a message first.",
-  contactReplyTo: "Or email {email} directly.",
+  contact: {
+    formNameLabel: "Name (optional)",
+    formNamePlaceholder: "Alex",
+    formEmailLabel: "Email for the reply",
+    formEmailPlaceholder: "you@example.com",
+    formSubjectLabel: "Subject (optional)",
+    formSubjectPlaceholder: "A result that looks wrong",
+    formMessageLabel: "Message",
+    formMessagePlaceholder: "What you gave the tool, and what you expected back.",
+    formSubmit: "Send message",
+    formSending: "Sending…",
+    formSent: "Message sent. The owner replies by email.",
+    formStored: "Your message was stored.",
+    formFailed: "That message did not send. Try again.",
+    formRateLimited: "Too many messages just now. Try again in an hour.",
+    formUnavailable: "The message service is not reachable right now.",
+    formEmailInvalid: "Add an email address so the owner can reply.",
+  },
+};
 
-  // pricing (free-first launch: no checkout)
-  pricingNotice:
-    "Payments are not connected yet. Every plan below is listed so you can see what each includes; nothing can be bought today.",
-  // the plan names the tool's result shows, and the page words around them
-  toolFormatChipWebm: "WebM — runs everywhere",
-  toolFormatChipMp4: "MP4 — your editor reads this",
-  toolAspectChip16: "16:9 — a video frame",
-  toolAspectChip9: "9:16 — a phone",
-  toolAspectChip1: "1:1 — square",
-  toolExportWebm: "Download WebM",
-  toolExportMp4: "Download MP4",
+const tables: Record<string, UiStrings> = { en };
 
-  pricingTierFree: "Free",
-  pricingComingSoon: "Coming soon",
-  pricingRecommended: "Recommended",
-  // A plan's one-line benefit, lifted to a readable line by the page
-  // (its spec already says the same thing: "10 renders · MP4 + WebM…").
-  pricingPlanFeature: "Includes: {spec}",
-
-  // generic
-  loading: "Loading…",
-  backToTool: "Back to the tool",
-
-  // shared page furniture
-  faqTitle: "Questions",
-  contactFormTitle: "Send a message",
-  contactRoutesTitle: "Where each kind of message goes",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {};
-
-/** The strings of one language, the primary text filling any key it lacks. */
+/** The site's strings for one language; the primary language when unknown. */
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return tables[language] ?? tables.en;
 }

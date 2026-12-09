@@ -1,200 +1,107 @@
+// / — Vibe Motion's home page: the overlay maker on the first screen,
+// then the sections that answer the questions a visitor asks about it.
+
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
-import { MotionTool } from "./MotionTool";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import { LinkBody } from "./LinkBody.tsx";
+import { OverlayMaker } from "./OverlayMaker.tsx";
 
-/* The home page's first screen from the design's comp: the lede, the format
- * and aspect chips, the tool on its own ruled sheet, the run row. The rest of
- * the page is the approved copy's sections and FAQ. */
+type Props = NativePageProps;
 
-function renderBody(body: string): React.ReactNode[] {
-  return body.split(/\[([^\]]+)\]\(([^)\s]+)\)/g).map((part, i) => {
-    if (i % 3 === 1) {
-      const href = body.split(/\[([^\]]+)\]\(([^)\s]+)\)/g)[i + 1];
-      return (
-        <a key={i} href={href}>
-          {part}
-        </a>
-      );
-    }
-    if (i % 3 === 0) return <span key={i}>{part}</span>;
-    return null;
-  });
-}
-
-function LinkBody({ body }: { body: string }) {
-  const parts = body.split(/(\[[^\]]+\]\([^)\s]+\))/g);
-  return (
-    <>
-      {parts.map((part, i) => {
-        const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-        if (m) {
-          return (
-            <a key={i} href={m[2]}>
-              {m[1]}
-            </a>
-          );
-        }
-        return <span key={i}>{part}</span>;
-      })}
-    </>
-  );
-}
-
-export function HomePage({ content, config }: NativePageProps) {
-  const s = uiStringsFor(config.language || "en");
+export function Home({ content, config, locale = "en" }: Props) {
+  const strings = uiStringsFor(locale);
   const sections = content.sections ?? [];
-  const faq = content.faq ?? [];
-  const hero = content.heroText ?? "";
-  const ctas = content.ctas ?? [];
-
-  // A short lede for the first screen (the comp's one sentence), then the
-  // tool. The hero's full text keeps its place below as the proof lede.
 
   return (
     <>
-      <SkipLink />
-      <SiteHeader config={config} currentPath="/" />
-      <main id="vm-main" className="vm-main">
-        <section className="vm-hero" aria-labelledby="vm-h1">
-          <div className="container vm-hero-grid">
-            <div className="vm-hero-copy">
-              <h1 id="vm-h1">{content.h1}</h1>
-            </div>
-
-            <div className="vm-hero-tool" id="vm-tool">
-              <div className="vm-tool-sheet">
-                <ul className="vm-chips-static" aria-label={s.toolFormatLabel}>
-                  <li>{s.toolFormatChipWebm}</li>
-                  <li>{s.toolFormatChipMp4}</li>
-                </ul>
-                <ul className="vm-chips-static" aria-label={s.toolAspectLabel}>
-                  <li>{s.toolAspectChip16}</li>
-                  <li>{s.toolAspectChip9}</li>
-                  <li>{s.toolAspectChip1}</li>
-                </ul>
-
-                <MotionTool lang={(config.language || "en") as never} />
-              </div>
-            </div>
+      <SiteHeader config={config} language={locale} />
+      <main id="main" className="vm-main">
+        <section className="vm-hero" aria-labelledby="vm-hero-title">
+          <div className="vm-hero__text">
+            <h1 id="vm-hero-title" className="vm-h1">
+              {content.h1}
+            </h1>
+            <p className="vm-lede">{renderCopy(content.heroText)}</p>
           </div>
-        </section>
-
-        <section className="vm-proof section--tight" aria-label="What it makes">
-          <div className="container">
-            <p className="vm-proof-lede">
-              <LinkBody body={hero} />
-            </p>
-            <div className="row vm-proof-ctas">
-              {ctas.map((cta) => (
-                <a
-                  key={cta.label}
-                  className={cta.primary ? "btn btn--primary" : "btn btn--secondary"}
-                  href={cta.href}
-                >
-                  {cta.label}
-                </a>
-              ))}
-            </div>
-          </div>
+          <OverlayMaker strings={strings} />
         </section>
 
         {sections.map((section) => (
-          <section key={section.id} id={section.id} className="section vm-section">
-            <div className="container">
-              <div className="section-head">
-                <h2>{section.title}</h2>
-                {section.body ? (
-                  <p>
-                    <LinkBody body={section.body} />
-                  </p>
-                ) : null}
-              </div>
-
-              {section.items && section.items.length > 0 ? (
-                <ul className="vm-item-list">
-                  {section.items.map((item) => (
-                    <li key={item.title}>
-                      <h3>{item.title}</h3>
-                      {item.body ? (
-                        <p>
-                          <LinkBody body={item.body} />
-                        </p>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-
-              {section.table ? (
-                <div className="vm-table-wrap">
-                  {section.table.caption ? (
-                    <p className="vm-table-caption">{section.table.caption}</p>
-                  ) : null}
-                  <table className="vm-table">
-                    <thead>
-                      <tr>
-                        {section.table.columns.map((col) => (
-                          <th key={col} scope="col">
-                            {col}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {section.table.rows.map((row, ri) => (
-                        <tr key={row.recordKey ?? ri}>
-                          {row.cells.map((cell, ci) => (
-                            <td key={ci} data-label={section.table?.columns[ci]}>
-                              {cell}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  {section.table.lastCheckedAt ? (
-                    <p className="vm-table-checked">
-                      Last checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
-                    </p>
-                  ) : null}
-                </div>
-              ) : null}
+          <section key={section.id} className="vm-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+            <div className="vm-section__head">
+              <h2 id={`${section.id}-title`} className="vm-h2">
+                {section.title}
+              </h2>
+              {section.body ? <p className="vm-lede">{renderCopy(section.body)}</p> : null}
             </div>
+            {section.items && section.items.length > 0 ? (
+              <ul className="vm-points">
+                {section.items.map((item) => (
+                  <li key={item.title} className="vm-point">
+                    <strong className="vm-point__title">{item.title}</strong>
+                    <LinkBody body={item.body} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {section.steps && section.steps.length > 0 ? (
+              <ol className="vm-cards">
+                {section.steps.map((step) => (
+                  <li key={step.title} className="vm-card">
+                    <h3 className="vm-h3">{step.title}</h3>
+                    <p className="vm-body">{renderCopy(step.body)}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
           </section>
         ))}
 
-        {faq.length > 0 ? (
-          <section className="section vm-faq" aria-labelledby="vm-faq-h">
-            <div className="container">
-              <div className="section-head">
-                <h2 id="vm-faq-h">{s.faqTitle}</h2>
-              </div>
-              <dl className="vm-faq-list">
-                {faq.map((item) => (
-                  <div key={item.question} className="vm-faq-item">
-                    <dt>{item.question}</dt>
-                    <dd>
-                      <LinkBody body={item.answer} />
-                    </dd>
-                  </div>
+        <section className="vm-section vm-section--closing">
+            {content.ctas && content.ctas.length > 0 ? (
+              <div className="vm-ctas">
+                {content.ctas.map((cta) => (
+                  <a
+                    key={cta.href}
+                    className={cta.primary ? "vm-btn vm-btn--primary" : "vm-btn vm-btn--secondary"}
+                    href={cta.href}
+                    data-shipsite-cta={cta.primary ? "primary" : "secondary"}
+                  >
+                    {cta.label}
+                  </a>
                 ))}
-              </dl>
-            </div>
+              </div>
+            ) : null}
           </section>
-        ) : null}
 
-        <section className="section section--tight vm-close" aria-label={s.backToTool}>
-          <div className="container">
-            <a className="btn btn--secondary" href="#vm-tool">
-              {s.backToTool}
-            </a>
-          </div>
-        </section>
+        <nav className="vm-inline-links" aria-label="More from Vibe Motion">
+          <a className="vm-inline-links__link" href="/pricing/">See the plans</a>
+          <a className="vm-inline-links__link" href="/contact/">Contact Vibe Motion</a>
+        </nav>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} language={locale} />
     </>
   );
 }
 
-export default HomePage;
+export { Home as HomePage };
+export default Home;
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
+}
