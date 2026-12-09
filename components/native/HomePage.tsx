@@ -55,8 +55,7 @@ export function HomePage({ content, config }: NativePageProps) {
     <>
       <SkipLink />
       <SiteHeader config={config} currentPath="/" />
-      <main id="vm-main" className="vm-main">
-        <section className="vm-hero" aria-labelledby="vm-h1">
+      <main id="vm-main" className="vm-main">        <section className="vm-hero" aria-labelledby="vm-h1">
           <div className="container vm-hero-grid">
             <div className="vm-hero-copy">
               <h1 id="vm-h1">{content.h1}</h1>

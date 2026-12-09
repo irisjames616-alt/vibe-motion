@@ -668,6 +668,41 @@
 .vm-main {
   display: block;
 }
+
+/* Reading blocks: the body line height and the one measure for the
+   page's text and headings. Set here so every reading block the page
+   composes (lede, notice, list items, prose) keeps the same rhythm. */
+.vm-main p,
+.vm-main li,
+.vm-main dd,
+.vm-main figcaption,
+.vm-main td {
+  line-height: var(--lh-body);
+}
+
+.vm-main p,
+.vm-main li,
+.vm-main dd,
+.vm-main figcaption {
+  text-wrap: pretty;
+}
+
+.vm-main h1,
+.vm-main h2,
+.vm-main h3,
+.vm-main h4,
+.vm-main .vm-page-lede,
+.vm-main .vm-proof-lede,
+.vm-main .section-head p {
+  text-wrap: balance;
+}
+
+.vm-main .vm-page-lede,
+.vm-main .vm-proof-lede,
+.vm-main .section-head,
+.vm-main .vm-notice {
+  max-width: min(66ch, 100%);
+}
 .vm-page-hero {
   padding: clamp(40px, 6vw, 72px) 0 clamp(24px, 3vw, 40px);
 }

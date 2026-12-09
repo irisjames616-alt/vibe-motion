@@ -46,12 +46,12 @@ export const recipeStyles = /* css */ `
   --fs-mono: 14px;
 
   --lh-display: 1.05;
-  --lh-heading: 1.2;
+  --lh-heading: 1.3;
   --lh-body: 1.6;
   --lh-small: 1.5;
 
   /* ── space & measure ─────────────────────────────────────── */
-  --container: 1200px;
+  --container: 1152px;
   --measure: 68ch;
   --measure-wide: 92ch;
   --gutter: 24px;
@@ -73,6 +73,46 @@ export const recipeStyles = /* css */ `
 
 /* ── base ───────────────────────────────────────────────────── */
 * { box-sizing: border-box; }
+
+/* One reading rhythm for every reading block on the site: body, small and
+   lead copy all clear 1.4:1 so the lines breathe (CJK keeps 1.5). */
+p,
+li,
+dd,
+dt,
+figcaption,
+blockquote,
+label,
+input,
+textarea,
+select,
+legend,
+caption {
+  line-height: var(--lh-body);
+}
+
+/* One wrap rule for every block of copy: headings and leads balance their
+   lines, body copy and list items use the prettier rag. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.lead,
+.vm-hero-lede,
+.vm-page-lede,
+.vm-section-head {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -138,7 +178,13 @@ table { border-collapse: collapse; width: 100%; }
 .section--ruled {
   border-top: 1px solid var(--line);
 }
-.section-head { max-width: var(--measure); }
+/* One reading measure and one heading measure across every page: 544px
+ * blocks. Both sit at the container's left edge (x=0 inside the 1152px
+ * container), so their right edges line up. */
+.section-head,
+.prose,
+.lede,
+.vm-page-lede { max-width: 544px; }
 .section-head h2 { font-size: var(--fs-h2); }
 .section-head p {
   margin-top: 12px;
@@ -159,12 +205,8 @@ table { border-collapse: collapse; width: 100%; }
 .lede {
   font-size: var(--fs-body);
   color: var(--text-muted);
-  max-width: var(--measure);
 }
 
-.prose {
-  max-width: var(--measure);
-}
 .prose p + p { margin-top: 1em; }
 .prose h3 { font-size: var(--fs-h3); margin-top: 1.8em; }
 .prose ul, .prose ol { margin: 1em 0; padding-inline-start: 1.3em; }

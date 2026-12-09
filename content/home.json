@@ -124,7 +124,7 @@
         },
         {
           "title": "No general video generation",
-          "body": "Vibe Motion makes overlays and motion graphics to place on footage you already shot. It does not write scripts or generate long videos from scratch. [How it differs from an AI video generator](/vs/ai-video-generator/) covers that boundary."
+          "body": "Vibe Motion makes overlays and motion graphics to place on footage you already shot. It does not write scripts or generate long videos from scratch."
         },
         {
           "title": "Check the licence of what you upload",
@@ -192,7 +192,7 @@
     },
     {
       "question": "What is the difference between this and an AI video generator?",
-      "answer": "An AI video generator writes whole scenes from a prompt. Vibe Motion makes the short overlay layer that sits on footage you already shot. See the [comparison page](/vs/ai-video-generator/) for where each one is stronger."
+      "answer": "An AI video generator writes whole scenes from a prompt. Vibe Motion makes the short overlay layer that sits on footage you already shot."
     },
     {
       "question": "How do I report a wrong result or ask about a plan?",
