@@ -111,15 +111,17 @@ export function HomePage({ content, config }: NativePageProps) {
               </div>
 
               {section.items && section.items.length > 0 ? (
-                <ul className="vm-item-list">
+                /* A list of long paragraphs reads as a wall; each item is one line a reader can scan, with
+                   the full claim kept as its own sentence inside that line (nothing is dropped). */
+                /* A list of long paragraphs reads as a wall; each item is one line a reader can scan, with
+                   the full claim kept as its own sentence inside that line (nothing is dropped). */
+                <ul className="vm-item-list vm-item-list--scan">
                   {section.items.map((item) => (
                     <li key={item.title}>
-                      <h3>{item.title}</h3>
-                      {item.body ? (
-                        <p>
-                          <LinkBody body={item.body} />
-                        </p>
-                      ) : null}
+                      <div className="vm-item-lead">
+                        <strong>{item.title}</strong>
+                        {item.body ? <p><LinkBody body={item.body} /></p> : null}
+                      </div>
                     </li>
                   ))}
                 </ul>

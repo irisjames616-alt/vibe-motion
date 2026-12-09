@@ -91,7 +91,20 @@ export function PricingPage({ content, config }: NativePageProps) {
           </div>
         </section>
 
-        <section id="plans" className="section vm-plans" aria-labelledby="vm-plans-h">
+      {/* The approved "opening" section ("Which plan is for you") renders once, as the hero's lede,
+          so the frozen #opening anchor exists on the page; the tables carry the facts that follow. */}
+      <section id="opening" className="section vm-section" aria-labelledby="vm-opening-h">
+        <div className="container">
+          <div className="section-head">
+            <h2 id="vm-opening-h">{sections.find((x) => x.id === "opening")?.title ?? ""}</h2>
+            <p>
+              <LinkBody body={sections.find((x) => x.id === "opening")?.body ?? ""} />
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="plans" className="section vm-plans" aria-labelledby="vm-plans-h">
           <div className="container">
             <div className="section-head">
               <h2 id="vm-plans-h">{sections.find((x) => x.id === "plans")?.title ?? "Plans"}</h2>
@@ -190,7 +203,7 @@ export function PricingPage({ content, config }: NativePageProps) {
             </section>
           ))}
 
-        <section className="section vm-faq" aria-labelledby="vm-pricing-faq-h">
+        <section id="faq" className="section vm-faq" aria-labelledby="vm-pricing-faq-h">
           <div className="container">
             <div className="section-head">
               <h2 id="vm-pricing-faq-h">
