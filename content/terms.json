@@ -1,68 +1,20 @@
 {
   "title": "Terms of Service — Vibe Motion",
-  "description": "The rules for using Vibe Motion: what you own, what the site owns, plan billing and cancellation, and what the site does not promise.",
-  "h1": "Terms of Service — Vibe Motion",
-  "heroText": "These terms govern your use of Vibe Motion. The short version: your input and your output stay yours, the site keeps its own code and branding, paid plans renew until cancelled, and the site promises a working tool rather than a guaranteed result. The sections below are the full text of each point.",
-  "ctas": [
-    {
-      "label": "See the plans",
-      "href": "/pricing/",
-      "primary": true
-    },
-    {
-      "label": "Contact us",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "description": "Terms of Service for Vibe Motion: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for Vibe Motion. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "using-the-site",
-      "title": "Using the site",
-      "body": "Vibe Motion is an independent site, not affiliated with the video editors it works alongside. You may use it for your own projects, commercial included. You may not resell the tool itself, republish it as your own service, or use it to break the law or another person's rights."
-    },
-    {
-      "id": "your-content",
-      "title": "Your content",
-      "body": "You keep every right to what you upload and to the motion the tool makes from it. The site claims no ownership and asks for no licence beyond what is needed to run the job: your prompt and your file are used to make your result and nothing else. Upload material you are entitled to use — see the [privacy policy](/privacy/) for how long those files last."
-    },
-    {
-      "id": "plans-and-billing",
-      "title": "Plans and billing",
-      "body": "Paid plans are Creator at $9 a month for 30 cloud renders a month, Studio at $19 a month for 60 cloud renders a month, and the Starter Pack at $7.99 once for 20 cloud renders. Yearly billing is $90 for Creator and $190 for Studio, each keeping its monthly render allowance. Plans renew automatically until cancelled; cancelling stops the next charge and keeps the allowance already paid for to the end of its period. Full plan details and refund terms live on the [pricing page](/pricing/)."
-    },
-    {
-      "id": "free-use",
-      "title": "Free use",
-      "body": "The free tool runs on your own device with no sign-in and no daily count: as many free results as your device can make. Free use covers the device path only — there is no free cloud render, trial or credit. Cloud renders are sold on the paid plans."
-    },
-    {
-      "id": "no-guarantees",
-      "title": "No guarantees",
-      "body": "Results vary with the input: a vague prompt gives a vague motion. The site provides the tool as it stands and does not promise any particular look, timing or fit in your timeline. Where something is genuinely broken, the [contact page](/contact/) is the route to report it."
-    },
-    {
-      "id": "ending-your-account",
-      "title": "Ending your account",
-      "body": "You can stop using the site at any time and ask for your account records to be deleted through the [contact page](/contact/). The site may suspend an account that abuses the tool or breaks these terms, refunding any unused paid allowance in that case."
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Vibe Motion you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use and runs on your own device; a paid plan buys cloud renders and is billed as the [pricing page](/pricing/) states. You keep the rights to the material you put into the tool and are responsible for holding them. Vibe Motion is an independent site run by its owner and is not affiliated with, sponsored by, or endorsed by any brand named in its guides or comparisons. Questions about these terms go through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Terms",
-        "item": "https://site.example/terms/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-09"
   }
 }

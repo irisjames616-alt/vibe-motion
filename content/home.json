@@ -1,115 +1,121 @@
 {
-  "title": "AI Motion Graphics Generator — Vibe Motion",
-  "description": "Vibe Motion turns a sentence into a transparent motion graphics clip you can drop straight into your timeline. Free to try in your browser, no sign-up needed.",
-  "h1": "Viber Motion — AI Motion Graphics Generator",
-  "heroText": "Vibe Motion is an AI motion graphics generator: you describe the clip you need, it renders in your browser, and you get a transparent background motion graphics overlay ready to drop straight into your timeline. The free result runs on your own device with no sign-up and no daily limit, and your file is never uploaded. Clean 1080p exports without a watermark are on the paid plans.",
+  "title": "AI Motion Graphics Generator: Free Overlay Maker | Vibe Motion",
+  "description": "Make free animated video overlays in your browser: subscribe buttons, lower thirds and title animations on a transparent background. No sign-up, no upload.",
+  "h1": "AI Motion Graphics Generator for Video Overlays",
+  "heroText": "Vibe Motion is a free AI motion graphics generator that makes animated video overlays in your browser. Describe the overlay you want, watch it render as a preview, and export a file with a transparent background you can drop straight onto a video timeline. Nothing is uploaded and no sign-up is needed. For effects your device cannot handle, a stronger cloud model renders them at 1080p without a watermark on the paid plans.",
   "ctas": [
     {
-      "label": "Generate a clip now",
+      "label": "Make an overlay now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See the plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps from a sentence to a clip on your timeline, covering timing, easing and placement in your editor.",
+      "body": "Three steps from a sentence to a usable file. The rendering runs in your own browser, which is why the free results cost nothing and never leave your device.",
       "steps": [
         {
-          "title": "Describe the clip",
-          "body": "Write what the overlay should say and do — “subscribe button that pops in with a bell,” “neon lower third with my handle.”"
+          "title": "Describe the overlay",
+          "body": "Write what the motion should be, such as a subscribe button that pops in at the end of a clip or a lower third that slides up with a name. Plain words are enough; a [full guide to motion graphics in your edit](/guides/how-to-add-motion-graphics-to-video/) walks through the wording that gets better results."
         },
         {
-          "title": "Watch it render",
-          "body": "The preview builds in your browser in seconds, so you can judge the motion before you commit to anything."
+          "title": "Watch the preview render",
+          "body": "The animation is drawn frame by frame in your browser, so you can adjust the timing and see the result immediately. Browser drawing is a standard capability: the [Canvas API documentation](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) describes the same drawing surface used for animation and real-time video processing."
         },
         {
-          "title": "Drag it into your edit",
-          "body": "Export and place the clip on your timeline. The free result is made on your own device, so nothing leaves your computer; a cloud render sends your description to our server."
+          "title": "Export the transparent file",
+          "body": "Download a clip with a transparent background and place it on the track above your footage. The overlay sits on top of the video without a black box behind it, and the original footage is never modified."
         }
       ]
     },
     {
       "id": "examples",
-      "title": "What people make with it",
-      "body": "Typical output: subscribe buttons and like animations for YouTube, streamer alerts, lower thirds, countdowns, progress bars and emoji reactions — the short motion graphics an editor drops over footage. Other tools in this category sell the same job by the pack. [Video Effect Vibe's pricing](https://videoeffectvibe.com/pricing) charges $5.99 and $16.99 one-time token packs, while [FrameCall sells credits from $9.99](https://framecall.com/pricing), both read on 7 Dec 2026.",
-      "table": {
-        "caption": "How other tools in this category charge for a rendered clip",
-        "columns": [
-          "Tool",
-          "What it charges",
-          "Read"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Video Effect Vibe",
-              "$5.99 and $16.99 one-time token packs",
-              "7 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "home-comp-videoeffectvibe-pricing",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://videoeffectvibe.com/pricing"
-          },
-          {
-            "cells": [
-              "FrameCall",
-              "1,000 credits for $9.99, one-time",
-              "7 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "home-comp-framecall-pricing",
-            "evidenceRefs": [
-              "ev_018"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://framecall.com/pricing"
-          }
-        ],
-        "lastCheckedAt": null
-      }
+      "title": "Overlays creators ask for",
+      "body": "Each of these is a short motion clip exported on a transparent background, ready to sit above the footage. These four cover most of what an edit needs in a week.",
+      "items": [
+        {
+          "title": "Subscribe and like animations",
+          "body": "A button that clicks, rings a bell and fades out, placed in the last seconds of a video to prompt viewers without a spoken reminder."
+        },
+        {
+          "title": "Lower thirds and name straps",
+          "body": "A bar that slides in with a person's name or a location, held on screen for a couple of seconds and then animated away."
+        },
+        {
+          "title": "Notification and follow stickers",
+          "body": "A phone-style alert or follow banner that drops in during a screen recording, matching the rhythm of the clip it sits on."
+        },
+        {
+          "title": "Animated titles and captions",
+          "body": "Kinetic text for an opening title or a caption line, animated per word so a sentence lands with the audio instead of appearing all at once."
+        }
+      ]
     },
     {
       "id": "limitations",
-      "title": "What it does not do",
-      "body": "Vibe Motion makes short motion graphics — overlays, alerts, titles and stickers measured in seconds, not minutes. It is not a full video generator: it will not cut your footage, write a script or replace your editor. It runs in a recent desktop browser such as Chrome or Edge, so a very old machine may render slowly. A finished overlay carries no watermark on the paid plans; the free result on your device is clean too, and anything you generate is yours to use — though if your prompt includes someone else's artwork, the US Copyright Office notes that AI-generated material may fall outside copyright protection (https://www.copyright.gov/ai/). For a clip that fills a whole frame instead of sitting over your footage, describe the full-frame scene instead of an overlay."
+      "title": "What the free tool covers",
+      "body": "The free path has real boundaries, and knowing them before you start saves a wasted evening. Everything below follows from where the rendering runs.",
+      "items": [
+        {
+          "title": "Free results run on your device",
+          "body": "Because the browser does the drawing, simple to moderate overlays render free with no sign-in and no daily count, and your file is never uploaded. Very complex motion may exceed what a device handles in reasonable time."
+        },
+        {
+          "title": "A stronger cloud model for hard effects",
+          "body": "When the browser path is not enough, the cloud model renders the effect at 1080p without a watermark as WebM alpha. It is sold on the paid plans only, starting with Creator at $9 a month for 30 cloud renders; see [pricing](/pricing/)."
+        },
+        {
+          "title": "No general video generation",
+          "body": "Vibe Motion makes overlays and motion graphics to place on footage you already shot. It does not write scripts or generate long videos from scratch. [How it differs from an AI video generator](/vs/ai-video-generator/) covers that boundary."
+        },
+        {
+          "title": "Check the licence of what you upload",
+          "body": "Overlays built with images or logos you supply need the rights to those assets. The [terms page](/terms/) states how uploads, outputs and third-party rights are handled."
+        }
+      ]
     },
     {
-      "id": "closing",
-      "title": "Make a motion graphic now",
-      "body": "Describe the clip and watch it render in your browser."
+      "id": "why-this-tool",
+      "title": "Built for the edit, not the render farm",
+      "body": "Two things separate this tool from the alternatives for a working editor: the free path costs nothing because it runs locally, and the paid path exists only for effects a device cannot draw.",
+      "items": [
+        {
+          "title": "Transparent by default",
+          "body": "Every export carries an alpha channel, so the overlay drops onto a timeline without keying out a background colour first."
+        },
+        {
+          "title": "No template shop to browse",
+          "body": "You describe the motion instead of scrolling a library, which suits an edit that needs one specific bar or button rather than a stock pack."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is Vibe Motion free to use?",
-      "answer": "Yes — the free result runs in your own browser with no sign-up and no daily count. You describe the clip, it renders on your device, and you download it. Paid plans add clean 1080p exports without a watermark."
+      "question": "Is Vibe Motion really free to use?",
+      "answer": "Yes. The free tool runs on your own device with no sign-up and no daily limit, and your file is never uploaded. Cloud renders, which handle harder effects, are sold on the paid plans only."
     },
     {
-      "question": "Do I need After Effects or any editing software?",
-      "answer": "No. Describe the clip here and export it; then drag the file onto the timeline in whatever editor you already use. Nothing to install, no plugins, no project files to set up."
+      "question": "Does the export have a transparent background?",
+      "answer": "Yes. Exports carry an alpha channel, so the overlay sits on your footage with no background box. You can then place the clip on an upper track in DaVinci Resolve, CapCut or Premiere Pro and position it."
     },
     {
-      "question": "What kinds of motion graphics can I make?",
-      "answer": "Short overlays: subscribe buttons, like animations, streamer alerts, lower thirds, countdowns, progress bars and emoji reactions. Anything that sits on top of your footage and animates for a few seconds."
+      "question": "Do I need an account or a watermark on the free results?",
+      "answer": "No account is needed for the free path, and device-rendered results come out clean without a watermark."
     },
     {
-      "question": "Do you keep my files?",
-      "answer": "The free result never leaves your device. If you choose a cloud render, your description is sent to our server for that render only. See the [privacy policy](/privacy/) for how long anything is stored."
+      "question": "Who owns the overlays I make?",
+      "answer": "You keep the overlays you create and may use them in your videos and client work. You are responsible for the rights to any image or logo you supply, and outputs are marked as AI-generated where shown."
     },
     {
-      "question": "Can I use the clips in monetized videos?",
-      "answer": "Overlays you generate are yours to use in your videos. If your description includes someone else's artwork or music, you need the rights to that material. Full terms are on the [terms page](/terms/)."
+      "question": "What is the difference between this and an AI video generator?",
+      "answer": "An AI video generator writes whole scenes from a prompt. Vibe Motion makes the short overlay layer that sits on footage you already shot. See the [comparison page](/vs/ai-video-generator/) for where each one is stronger."
+    },
+    {
+      "question": "How do I report a wrong result or ask about a plan?",
+      "answer": "Use the message form on the [contact page](/contact/) and include the input you used with the result you expected."
     }
   ],
   "schema": {
@@ -119,58 +125,118 @@
         "@type": "SoftwareApplication",
         "@id": "https://site.example/#software",
         "name": "Vibe Motion",
-        "url": "https://site.example/",
+        "alternateName": "Vibe Motion AI Motion Graphics Generator",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "description": "Vibe Motion turns a sentence into a transparent motion graphics clip you can drop straight into your timeline. Free to try in your browser, no sign-up needed.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+        "operatingSystem": "Any modern desktop browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Creator",
+            "price": "9",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Starter Pack",
+            "price": "7.99",
+            "priceCurrency": "USD"
+          }
+        ],
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "creator": {
+          "@id": "https://site.example/#organization"
         }
       },
       {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Vibe Motion",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/#webpage",
+        "name": "AI Motion Graphics Generator: Free Overlay Maker | Vibe Motion",
+        "url": "https://site.example/",
+        "isPartOf": {
+          "@id": "https://site.example/#software"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          }
+        ]
+      },
+      {
         "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Vibe Motion free to use?",
+            "name": "Is Vibe Motion really free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — the free result runs in your own browser with no sign-up and no daily count. You describe the clip, it renders on your device, and you download it. Paid plans add clean 1080p exports without a watermark."
+              "text": "Yes. The free tool runs on your own device with no sign-up and no daily limit, and your file is never uploaded. Cloud renders, which handle harder effects, are sold on the paid plans only."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need After Effects or any editing software?",
+            "name": "Does the export have a transparent background?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Describe the clip here and export it; then drag the file onto the timeline in whatever editor you already use. Nothing to install, no plugins, no project files to set up."
+              "text": "Yes. Exports carry an alpha channel, so the overlay sits on your footage with no background box. You can then place the clip on an upper track in DaVinci Resolve, CapCut or Premiere Pro and position it."
             }
           },
           {
             "@type": "Question",
-            "name": "What kinds of motion graphics can I make?",
+            "name": "Do I need an account or a watermark on the free results?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Short overlays: subscribe buttons, like animations, streamer alerts, lower thirds, countdowns, progress bars and emoji reactions. Anything that sits on top of your footage and animates for a few seconds."
+              "text": "No account is needed for the free path, and device-rendered results come out clean without a watermark."
             }
           },
           {
             "@type": "Question",
-            "name": "Do you keep my files?",
+            "name": "Who owns the overlays I make?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free result never leaves your device. If you choose a cloud render, your description is sent to our server for that render only. See the privacy policy for how long anything is stored."
+              "text": "You keep the overlays you create and may use them in your videos and client work. You are responsible for the rights to any image or logo you supply, and outputs are marked as AI-generated where shown."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use the clips in monetized videos?",
+            "name": "What is the difference between this and an AI video generator?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Overlays you generate are yours to use in your videos. If your description includes someone else's artwork or music, you need the rights to that material. Full terms are on the terms page."
+              "text": "An AI video generator writes whole scenes from a prompt. Vibe Motion makes the short overlay layer that sits on footage you already shot. The comparison page sets out where each one is stronger."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report a wrong result or ask about a plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the message form on the contact page. Include the input you used and the result you expected for a wrong result; for billing, include the plan name and the email on the account."
             }
           }
         ]

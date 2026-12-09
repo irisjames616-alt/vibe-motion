@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-08 · The /pricing page's ring-1 keyword is 'ai motion graphics generator pricing': its title, meta description, H1 and heroText carry that phrase (owner growth day 2026-12-08), and lib/site-config.json's /pricing/ route entry — why: Owner asked the existing /pricing page be strengthened for that keyword rather than a duplicate page being built; keeping the route entry and JSON-LD schema in step with the page title/description avoids the meta and structured data disagreeing. (from run_4fde0263-9f9)
 
 ## Open issues
 _(none yet)_

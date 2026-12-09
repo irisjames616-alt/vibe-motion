@@ -1,79 +1,58 @@
 {
-  "title": "Cookies — Vibe Motion",
-  "description": "How Vibe Motion uses cookies: what is stored on your device, what is not, and how to control it. Free use runs on your own device with no sign-in.",
-  "h1": "Cookies",
-  "heroText": "Vibe Motion keeps cookies to a minimum. The generator runs on your own device: you describe the motion, and the result is made in your browser without the file being uploaded. This page explains the few cookies this site does set, what each one is for, and how to control them.",
+  "title": "Cookie Policy | Vibe Motion",
+  "description": "How Vibe Motion uses cookies: what the site stores on your device, why it is needed, and how to clear it. Read the full cookie policy.",
+  "h1": "Cookie Policy",
+  "heroText": "This page explains what Vibe Motion stores on your device when you visit, why it is stored, and how to remove it. The site runs without advertising trackers, and free overlays are made on your own device, so the files you choose never leave it.",
   "ctas": [
     {
       "label": "Read the privacy policy",
       "href": "/privacy/",
-      "primary": true
+      "primary": false
     },
     {
-      "label": "Open the generator",
-      "href": "/",
+      "label": "Ask a question through the contact form",
+      "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-we-store",
-      "title": "What this site stores",
-      "body": "Cookies are small files a site writes to your browser so it can remember something between visits. This site uses the fewest it can to work: keeping you signed in if you buy a plan, remembering the plan you chose at checkout, and counting aggregate visits so the owner knows the site is used. Nothing here reads your files.",
+      "title": "What This Site Stores",
+      "body": "Vibe Motion keeps a small number of items in your browser so the site works between visits.",
       "items": [
         {
-          "title": "Sign-in and checkout",
-          "body": "If you buy a plan, a cookie keeps you signed in and carries your plan through checkout so the payment can be matched to your account."
+          "title": "Sign-in session",
+          "body": "After you buy a plan, the site keeps you signed in so your render allowance is recognised. Clearing it signs you out."
         },
         {
-          "title": "Aggregate visit counts",
-          "body": "Anonymous counts of visits and page views tell the owner whether the site is used. They are not tied to your files or your renders."
+          "title": "Saved overlay settings",
+          "body": "Text, layout and timing choices you make in the editor are kept in your browser so a returning visit starts where you left off."
         },
         {
-          "title": "Your free renders",
-          "body": "The free result is made on your own device and that file is never uploaded, so there is no cookie that stores what you rendered."
+          "title": "Checkout state",
+          "body": "While you are on the pricing page, the site holds the plan you selected so checkout can complete after payment."
         }
       ]
     },
     {
-      "id": "controlling",
-      "title": "How to control them",
-      "body": "You can clear or block cookies in your browser's settings at any time. Clearing site data removes this site's cookies from your device, and blocking all of them keeps the pages readable. A plan purchase needs its checkout cookie to complete, and staying signed in between visits needs the sign-in cookie too.",
-      "items": [
-        {
-          "title": "Clearing cookies",
-          "body": "Site data lives under this site's entry in your browser's privacy settings; clearing it removes every cookie here at once."
-        },
-        {
-          "title": "Blocking cookies",
-          "body": "Blocking third-party cookies does not stop the generator; the free result runs on your own device with no account behind it."
-        },
-        {
-          "title": "More detail on data handling",
-          "body": "What is collected, how long it is kept, and how to request deletion are covered in the [privacy policy](/privacy/)."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Does Vibe Motion use tracking cookies?",
-      "answer": "No advertising or cross-site tracking cookies are set here. The cookies that exist keep you signed in, carry a plan through checkout, and count visits in aggregate."
+      "id": "what-we-do-not",
+      "title": "What We Do Not Store",
+      "body": "No advertising or cross-site tracking cookies are set, and no third-party advertising networks run on this site. Free overlays are made and downloaded on your own device, so those files are never uploaded anywhere."
     },
     {
-      "question": "Can I use the generator without accepting cookies?",
-      "answer": "Yes. Free use runs on your own device with no sign-in, so the generator works without any account cookie. Only a plan purchase needs checkout cookies to complete."
+      "id": "how-to-clear",
+      "title": "How to Clear Them",
+      "body": "Open your browser's site settings for this site and clear stored data, or browse in a private window. The site then starts fresh: you are signed out and any saved overlay settings are gone."
     },
     {
-      "question": "How do I remove what this site stored?",
-      "answer": "Clear this site's data in your browser settings to remove its cookies. To ask the site to delete information it holds about you, use the message form on the [contact page](/contact/) and say what you want removed."
+      "id": "changes",
+      "title": "Changes to This Page",
+      "body": "If what this site stores changes, this page is updated with the new date. Questions about stored data go through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookies",
-    "description": "How Vibe Motion uses cookies: what is stored on your device, what is not, and how to control it.",
-    "url": "https://site.example/cookies/"
+    "@type": "WebPage"
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T21:31:22.984Z",
+  "updatedAt": "2026-12-09T05:46:57.275Z",
   "assets": {
     "/images/home-hero.png": {
       "path": "/images/home-hero.png",
@@ -8,15 +8,25 @@
       "height": 1058,
       "orientation": "landscape",
       "dominantColors": [],
-      "contentDescription": "",
-      "subjectTags": [],
-      "composition": null,
-      "textDensity": null,
-      "qualityScore": null,
-      "suitableRoles": [],
+      "contentDescription": "Monochrome green 3D scene of an abstract sculpture of spheres, cylinders, and a tilted slab on a lit pedestal inside a geometric interior with recessed panels.",
+      "subjectTags": [
+        "abstract sculpture",
+        "3d render",
+        "green interior",
+        "pedestal",
+        "geometric"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
       "usage": "page",
-      "annotator": "deterministic-only",
-      "annotatedAt": "2026-12-07T21:31:22.984Z",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T21:41:32.940Z",
       "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
     },
     "/images/slots/about-workflow.png": {
@@ -25,15 +35,26 @@
       "height": 1231,
       "orientation": "landscape",
       "dominantColors": [],
-      "contentDescription": "",
-      "subjectTags": [],
-      "composition": null,
-      "textDensity": null,
-      "qualityScore": null,
-      "suitableRoles": [],
+      "contentDescription": "A hand resting on a laptop keyboard in a dim room, illuminated by the glow of the screen; colorful lettering is visible on the screen above.",
+      "subjectTags": [
+        "laptop",
+        "keyboard",
+        "hand",
+        "dim-room",
+        "screen-glow",
+        "colorful-text"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
       "usage": "page",
-      "annotator": "deterministic-only",
-      "annotatedAt": "2026-12-07T21:31:22.984Z",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T05:46:57.275Z",
       "sourceEtag": "73048715181c81c8d47958e500f3781f"
     },
     "/images/slots/guide-hero.png": {
@@ -42,15 +63,26 @@
       "height": 1253,
       "orientation": "landscape",
       "dominantColors": [],
-      "contentDescription": "",
-      "subjectTags": [],
-      "composition": null,
-      "textDensity": null,
-      "qualityScore": null,
-      "suitableRoles": [],
-      "usage": "page",
-      "annotator": "deterministic-only",
-      "annotatedAt": "2026-12-07T21:31:22.984Z",
+      "contentDescription": "The word 'Subscribe' written in gold script lettering, surrounded by scattered gold glitter particles on a light gray surface.",
+      "subjectTags": [
+        "gold-text",
+        "glitter",
+        "script",
+        "lettering",
+        "sparkle",
+        "light-background"
+      ],
+      "composition": "text-heavy-graphic",
+      "textDensity": "heavy",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T05:46:57.275Z",
       "sourceEtag": "8159d373d29759d35e220c6c02c9a7c9"
     },
     "/images/slots/vs-hero.png": {
@@ -59,19 +91,30 @@
       "height": 1058,
       "orientation": "landscape",
       "dominantColors": [],
-      "contentDescription": "",
-      "subjectTags": [],
-      "composition": null,
-      "textDensity": null,
-      "qualityScore": null,
-      "suitableRoles": [],
+      "contentDescription": "An abstract spiral formed by overlapping translucent rounded rectangular panels, tinted gray-blue, twisting from a tight coil on the left to larger panels on the right against a white background.",
+      "subjectTags": [
+        "abstract",
+        "spiral",
+        "translucent-panels",
+        "glass",
+        "3d-render",
+        "white-background"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "decorative-texture"
+      ],
       "usage": "page",
-      "annotator": "deterministic-only",
-      "annotatedAt": "2026-12-07T21:31:22.984Z",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T05:46:57.275Z",
       "sourceEtag": "a616d1c078d801395ee1a316be242ee2"
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-07T21:31:22.984Z"
+    "lastVlmSuccessAt": "2026-12-09T05:46:57.275Z"
   }
 }
