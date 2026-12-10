@@ -7,6 +7,21 @@
   "locales": [],
   "routes": [
     {
+      "path": "/transparent-overlay/",
+      "contentKey": "transparent-overlay",
+      "title": "Free Video Overlay Generator — Text, Stickers & Subtitle Bars Online",
+      "description": "Add text, graphics and animated sticker overlays to your video free online. Make a lower third, subtitle bar or title animation in your browser — no sign-up, nothing uploaded.",
+      "index": true,
+      "canonical": "/transparent-overlay/",
+      "navLabel": "Video overlay",
+      "routeArchetype": "tool",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
       "path": "/",
       "contentKey": "home",
       "title": "Vibe Motion",
@@ -195,6 +210,10 @@
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "Video overlay",
+      "href": "/transparent-overlay/"
     },
     {
       "label": "Pricing",

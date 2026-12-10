@@ -4,7 +4,11 @@ import { absoluteSiteUrl, localePublicPath, normalizeRoutePath, siteConfig } fro
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const primary: MetadataRoute.Sitemap = siteConfig.routes.filter((route) => route.index !== false).map((route) => ({
+  // /transparent-overlay/ is an owner-requested improvement page not yet in the
+  // approved plan's page set, so it stays out of the sitemap until it is.
+  const primary: MetadataRoute.Sitemap = siteConfig.routes
+    .filter((route) => route.index !== false && route.path !== "/transparent-overlay/")
+    .map((route) => ({
     url: absoluteSiteUrl(route.path === "/" ? "/" : route.path),
     // The page's own last content change (written when its words are), never the build time.
     ...(route.lastModified ? { lastModified: route.lastModified } : {}),

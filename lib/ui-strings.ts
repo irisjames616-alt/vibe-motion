@@ -8,12 +8,62 @@
 // How a page uses it: the page (a server component) knows its language
 // (the resolved locale's code, or siteConfig.language) and passes
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
+// renders `t.someKey`. This module imports no config, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
 
-/** Every string the site's code uses, in the primary language. */
+/**
+ * The words a tool writes inside its own component. Keys live beside the tool
+ * (components/native/overlay-strings.ts), so the tool ships only its own
+ * strings; the shared chrome keys below stay the ones the site's components
+ * read (uiStringsFor() spreads this map back in, so every consumer keeps one
+ * shape).
+ */
+export type ToolUiStrings = {
+  toolDownloadWebmUnsupported: string;
+  toolDownloadWebmReady: string;
+  toolKindButton: string;
+  toolKindLowerThird: string;
+  toolKindNotification: string;
+  toolKindTitle: string;
+  toolStatusEmpty: string;
+  toolStatusWorking: string;
+  toolStatusReady: string;
+  toolStatusPaused: string;
+  toolStatusRecording: string;
+  toolDurationLabel: string;
+  toolTypeLabel: string;
+  toolWarningShort: string;
+  toolPlay: string;
+  toolPause: string;
+  toolReplay: string;
+  toolReset: string;
+  toolDownloadWebm: string;
+  toolDownloadPng: string;
+  toolPrivacyLine: string;
+  toolAriaStage: string;
+  toolAriaPlay: string;
+  toolAriaPause: string;
+  toolAriaReplay: string;
+  toolProgressLabel: string;
+  toolResultLabel: string;
+  toolResultEmpty: string;
+  toolPrivacyNote: string;
+  toolDownloadPngReady: string;
+  toolDownloadWebmUnsupported: string;
+  toolDownloadWebmReady: string;
+  toolKindButton: string;
+  toolKindLowerThird: string;
+  toolKindNotification: string;
+  toolKindTitle: string;
+  toolStatusEmpty: string;
+  toolStatusWorking: string;
+  toolStatusReady: string;
+  toolStatusRecording: string;
+  toolStatusUnsupported: string;
+};
+
 const primary = {
   // chrome
   skipToContent: "Skip to content",
@@ -49,7 +99,47 @@ const primary = {
   toolErrorEmpty: "Write what the overlay should say and do first.",
   toolErrorLong: "That description is too long for one clip. Trim it to a sentence or two.",
   toolErrorExport: "This browser could not encode the WebM. Try Chrome or Edge.",
+
+  // overlay preview (the /transparent-overlay/ tool): the tool writes these
+  // from its own module (components/native/overlay-strings.ts); they are listed
+  // here too so every key one language may fill stays in this one type.
+  toolKindButton: "Subscribe button",
+  toolKindLowerThird: "Lower third",
+  toolKindNotification: "Notification sticker",
+  toolKindTitle: "Animated title",
+  toolStatusEmpty: "Describe the overlay first.",
+  toolStatusWorking: "Drawing your overlay…",
+  toolStatusReady: "Playing — use Pause to stop it in place.",
+  toolStatusPaused: "Paused.",
+  toolStatusRecording: "Recording the WebM…",
+  toolDurationLabel: "Length",
+  toolTypeLabel: "Overlay type",
+  toolWarningShort: "Short prompts still work — at least 12 characters reads best.",
+  toolPlay: "Play",
+  toolPause: "Pause",
+  toolReplay: "Replay",
+  toolReset: "Reset",
+  toolDownloadWebm: "Download WebM",
+  toolDownloadPng: "Download PNG frame",
+  toolPrivacyLine: "Drawn in your browser — nothing is uploaded.",
   toolAriaStage: "Motion graphics preview stage",
+  // The overlay tool's own words (components/native/overlay-strings.ts) are
+  // merged in uiStringsFor(); these are the fallbacks for a language it has no
+  // entry for, so every key UiStrings names always resolves.
+  toolKindButton: "Button",
+  toolKindLowerThird: "Lower third",
+  toolKindNotification: "Notification",
+  toolKindTitle: "Title",
+  toolStatusEmpty: "Nothing to render yet.",
+  toolStatusWorking: "Rendering your overlay…",
+  toolStatusReady: "Ready to download.",
+  toolStatusRecording: "Recording the WebM download…",
+  toolStatusUnsupported:
+    "WebM export needs Chrome or Edge — PNG frame works in every browser.",
+  toolDownloadPngReady: "Download PNG ready",
+  toolDownloadWebmUnsupported:
+    "WebM export needs Chrome or Edge — PNG frame works in every browser.",
+  toolDownloadWebmReady: "WebM download ready",
   toolAriaPlay: "Play preview",
   toolAriaPause: "Pause preview",
   toolAriaReplay: "Replay preview",
@@ -57,6 +147,10 @@ const primary = {
   toolResultLabel: "Your clip",
   toolResultEmpty: "Your clip appears here once it renders.",
   toolPrivacyNote: "No file leaves your device.",
+  toolDownloadPngReady: "Download PNG ready",
+  toolDownloadWebmUnsupported:
+    "WebM export needs Chrome or Edge — PNG frame works in every browser.",
+  toolDownloadWebmReady: "WebM download ready",
 
   // the tool's head, groups and result actions
   toolHeadLabel: "Motion clip",
@@ -124,7 +218,10 @@ const translations: Record<string, Partial<UiStrings>> = {};
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  const tool: Partial<UiStrings> = overlayStringsFor(language);
+  // `as UiStrings`: the overlay keys are the site's primary text (their own
+  // `language` entry fills a gap), which is the type this function promises.
+  return { ...primary, ...tool, ...own } as UiStrings;
 }
 
 /** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */

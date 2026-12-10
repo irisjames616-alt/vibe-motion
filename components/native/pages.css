@@ -1169,3 +1169,158 @@
 .vm-close {
   border-top: 1px solid var(--line);
 }
+
+/* ── tool sheet ────────────────────────────────────────────── */
+/* The native tool (OverlayMaker) composes with these same tokens; without a
+   sheet the tool's first screen would paint the site's dark text on the
+   browser's white canvas. */
+.tool {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(320px, 1.1fr);
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .tool {
+    grid-template-columns: 1fr;
+  }
+}
+.tool__controls,
+.tool__output {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  padding: clamp(16px, 2vw, 24px);
+}
+.tool__field + .tool__field,
+.tool__row + .tool__field {
+  margin-top: 16px;
+}
+.tool__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.tool__row + .tool__primary {
+  margin-top: 18px;
+}
+.tool__label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.tool__textarea,
+.tool__select {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+}
+.tool__textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+.tool__hint,
+.tool__status,
+.tool__stage,
+.tool__privacy {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.tool__status {
+  min-height: 1.4em;
+}
+.tool__primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+.tool__primary[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.tool__warning {
+  margin: 8px 0 0;
+  color: var(--accent);
+  font-size: 14px;
+}
+.tool__progress {
+  margin-top: 14px;
+}
+.tool__bar {
+  height: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.tool__bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.tool__stage {
+  margin-top: 6px;
+}
+.tool__output {
+  display: grid;
+  gap: 14px;
+}
+.tool__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.tool__transport,
+.tool__downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tool__type {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.tool__ghost {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: var(--r-pill);
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tool__ghost[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.tool__privacy {
+  margin: 0;
+}

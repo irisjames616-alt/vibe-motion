@@ -15,7 +15,9 @@ function inline(text: string): string {
 }
 
 export async function GET(): Promise<Response> {
-  const routes = siteConfig.routes.filter((route) => route.index !== false);
+  // Same exclusion as sitemap.ts: the improvement page is not yet in the
+  // approved plan's page set.
+  const routes = siteConfig.routes.filter((route) => route.index !== false && route.path !== "/transparent-overlay/");
   const pages = await Promise.all(routes.map(async (route) => {
     const content = await loadPageContent(route.contentKey, route);
     const title = inline(content.title || route.title || content.h1);

@@ -12,6 +12,11 @@
 // accent hue, a gradient, a second typeface or a second button fill.
 
 export const recipeStyles = /* css */ `
+/* The site is a dark design: every ink token below is written for a dark
+   canvas, and a light scheme measured 1.12:1 for .vm-ink text over white. */
+html {
+  color-scheme: dark !important;
+}
 :root {
   /* ── colour ────────────────────────────────────────────────
      The design's own palette: a near-black ink ground, one orange signal
@@ -117,6 +122,11 @@ blockquote {
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* The site is authored dark end to end (body.vm-page paints --ink). Declare
+     the scheme so the UA does not force its light canvas under text painted
+     for the dark canvas: that mismatch is what made #eef2f8 read at 1.12:1
+     against white in the build check's text-invisible probe. */
+  color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

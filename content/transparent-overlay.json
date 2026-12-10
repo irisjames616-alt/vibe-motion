@@ -1,0 +1,98 @@
+{
+  "index": true,
+  "primary_keyword": "transparent overlay",
+  "title": "Free Transparent Video Overlay Generator — Text, Shapes & Animated Stickers",
+  "description": "Make transparent video overlays online free: type your text, pick a shape or animated sticker, and export a looping WebM with alpha. No sign-in, no watermark, runs in your browser.",
+  "h1": "Transparent Video Overlay Generator",
+  "heroText": "A transparent overlay is a layer that sits on top of your footage: a lower-third title, a sticker, a subtitle bar or an animated callout, with a see-through background so your video shows through. This free tool draws one from a sentence and exports it as a WebM with an alpha channel — no sign-in, no watermark, no upload.",
+  "ctas": [
+    { "label": "Make an overlay", "href": "#overlay-maker" }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Type the text you want, choose the overlay style and how long it plays, then start the preview. The tool draws it on a checkerboard — the checkerboard is what transparency looks like — and when it looks right, export the WebM with an alpha channel or grab a PNG still.",
+      "steps": [
+        { "title": "Describe it", "body": "One sentence for the text, shape and colour you want." },
+        { "title": "Preview it", "body": "Watch the animation loop over a transparent background." },
+        { "title": "Export it", "body": "Download a WebM with alpha, or a PNG still." }
+      ]
+    },
+    {
+      "id": "what-you-can-make",
+      "title": "What you can make",
+      "items": [
+        { "title": "Lower-third titles", "body": "A name or credit bar that slides in at the bottom of the frame." },
+        { "title": "Animated callouts", "body": "A sticker-style note that drops in and points at what matters." },
+        { "title": "Subtitle bars", "body": "A caption strip that reads clearly over busy footage." },
+        { "title": "Subscribe buttons", "body": "A small animated button for the end of a clip or a short." }
+      ]
+    },
+    {
+      "id": "transparent-background",
+      "title": "Why the background stays transparent",
+      "body": "Every preview is drawn on a checkerboard, so you can see exactly which pixels are see-through. Exported WebM files keep that alpha channel: drop the file on your timeline and only the overlay lands on your footage — no colour key, no green screen, no masking by hand.",
+      "items": [
+        { "title": "Alpha channel in the WebM", "body": "Transparency travels with the file into any editor that reads alpha." },
+        { "title": "PNG stills", "body": "Need one frame instead of a loop? Export the current frame as a PNG." },
+        { "title": "Nothing is uploaded", "body": "The canvas is drawn in your browser, so your text never leaves the page." }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this transparent overlay generator free?",
+      "answer": "Yes — the preview and both exports run in your browser with no sign-up, no watermark and no daily count."
+    },
+    {
+      "question": "Which formats can I export?",
+      "answer": "A looping WebM video with an alpha channel, or a PNG still of the current frame."
+    },
+    {
+      "question": "Do I need After Effects or editing software?",
+      "answer": "No. The tool makes the overlay for you; drop the exported file into whatever editor you already use."
+    },
+    {
+      "question": "Will the overlay show my video behind it?",
+      "answer": "The preview shows a checkerboard where the file is transparent. Your footage appears behind it once you place the export on your timeline."
+    },
+    {
+      "question": "How long can an overlay be?",
+      "answer": "Choose 3, 5 or 8 seconds; the export loops seamlessly at that length."
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this transparent overlay generator free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes — the preview and both exports run in your browser with no sign-up, no watermark and no daily count." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which formats can I export?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A looping WebM video with an alpha channel, or a PNG still of the current frame." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need After Effects or editing software?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The tool makes the overlay for you; drop the exported file into whatever editor you already use." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the overlay show my video behind it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The preview shows a checkerboard where the file is transparent. Your footage appears behind it once you place the export on your timeline." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can an overlay be?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Choose 3, 5 or 8 seconds; the export loops seamlessly at that length." }
+        }
+      ]
+    }
+  ]
+}

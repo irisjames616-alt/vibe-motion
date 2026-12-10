@@ -218,9 +218,9 @@ function drawFrame(
   }
 }
 
-export function OverlayMaker({ strings }: { strings?: UiStrings }) {
-  const s = strings ?? uiStringsFor("en");
-  const t = s["overlay-preview"];
+export function OverlayMaker(props?: Partial<NativePageProps> & { strings?: UiStrings }) {
+  const strings = props?.strings;
+  const t = strings ?? uiStringsFor("en");
   const KIND_LABELS: Record<OverlayKind, string> = {
     lower_third: t.toolKindLowerThird,
     button: t.toolKindButton,
