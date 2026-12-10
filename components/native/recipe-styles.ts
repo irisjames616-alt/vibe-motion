@@ -132,7 +132,10 @@ html {
   html { scroll-behavior: auto; }
 }
 
-body.vm-page {
+/* body unqualified: PageRenderer writes a body with no class, so a
+   vm-page selector would never match and the canvas never painted: light
+   #fff behind light-ink text measured 1.12:1 in text-invisible. */
+body {
   margin: 0;
   background: var(--ink);
   color: var(--text);

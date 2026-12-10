@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import type { NativePageProps } from "@/lib/content";
 
 type State = "idle" | "working" | "ready";
 

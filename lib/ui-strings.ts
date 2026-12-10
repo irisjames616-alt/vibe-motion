@@ -32,6 +32,7 @@ export type ToolUiStrings = {
   toolStatusReady: string;
   toolStatusPaused: string;
   toolStatusRecording: string;
+  toolStatusUnsupported: string;
   toolDurationLabel: string;
   toolTypeLabel: string;
   toolWarningShort: string;
@@ -51,17 +52,6 @@ export type ToolUiStrings = {
   toolResultEmpty: string;
   toolPrivacyNote: string;
   toolDownloadPngReady: string;
-  toolDownloadWebmUnsupported: string;
-  toolDownloadWebmReady: string;
-  toolKindButton: string;
-  toolKindLowerThird: string;
-  toolKindNotification: string;
-  toolKindTitle: string;
-  toolStatusEmpty: string;
-  toolStatusWorking: string;
-  toolStatusReady: string;
-  toolStatusRecording: string;
-  toolStatusUnsupported: string;
 };
 
 const primary = {
@@ -103,29 +93,9 @@ const primary = {
   // overlay preview (the /transparent-overlay/ tool): the tool writes these
   // from its own module (components/native/overlay-strings.ts); they are listed
   // here too so every key one language may fill stays in this one type.
-  toolKindButton: "Subscribe button",
-  toolKindLowerThird: "Lower third",
-  toolKindNotification: "Notification sticker",
-  toolKindTitle: "Animated title",
-  toolStatusEmpty: "Describe the overlay first.",
-  toolStatusWorking: "Drawing your overlay…",
-  toolStatusReady: "Playing — use Pause to stop it in place.",
-  toolStatusPaused: "Paused.",
-  toolStatusRecording: "Recording the WebM…",
-  toolDurationLabel: "Length",
-  toolTypeLabel: "Overlay type",
-  toolWarningShort: "Short prompts still work — at least 12 characters reads best.",
-  toolPlay: "Play",
-  toolPause: "Pause",
-  toolReplay: "Replay",
-  toolReset: "Reset",
-  toolDownloadWebm: "Download WebM",
-  toolDownloadPng: "Download PNG frame",
-  toolPrivacyLine: "Drawn in your browser — nothing is uploaded.",
-  toolAriaStage: "Motion graphics preview stage",
-  // The overlay tool's own words (components/native/overlay-strings.ts) are
-  // merged in uiStringsFor(); these are the fallbacks for a language it has no
-  // entry for, so every key UiStrings names always resolves.
+  // These are the overlay tool's own words: uiStringsFor() merges the tool's
+  // module (components/native/overlay-strings.ts) over them, so a language the
+  // site adds still fills them from there, and every key stays defined.
   toolKindButton: "Button",
   toolKindLowerThird: "Lower third",
   toolKindNotification: "Notification",
@@ -137,6 +107,18 @@ const primary = {
   toolStatusUnsupported:
     "WebM export needs Chrome or Edge — PNG frame works in every browser.",
   toolDownloadPngReady: "Download PNG ready",
+  toolStatusPaused: "Paused.",
+  toolDurationLabel: "Length",
+  toolTypeLabel: "Overlay type",
+  toolWarningShort:
+    "Short prompts still work — at least 12 characters reads best.",
+  toolPlay: "Play",
+  toolPause: "Pause",
+  toolReplay: "Replay",
+  toolReset: "Reset",
+  toolDownloadWebm: "Download WebM",
+  toolDownloadPng: "Download PNG",
+  toolPrivacyLine: "Drawn in your browser — nothing is uploaded.",
   toolDownloadWebmUnsupported:
     "WebM export needs Chrome or Edge — PNG frame works in every browser.",
   toolDownloadWebmReady: "WebM download ready",
@@ -147,10 +129,6 @@ const primary = {
   toolResultLabel: "Your clip",
   toolResultEmpty: "Your clip appears here once it renders.",
   toolPrivacyNote: "No file leaves your device.",
-  toolDownloadPngReady: "Download PNG ready",
-  toolDownloadWebmUnsupported:
-    "WebM export needs Chrome or Edge — PNG frame works in every browser.",
-  toolDownloadWebmReady: "WebM download ready",
 
   // the tool's head, groups and result actions
   toolHeadLabel: "Motion clip",
@@ -207,6 +185,11 @@ const primary = {
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
+
+/** The overlay tool's own words, by language (see components/native/
+ * overlay-strings.ts). Imported here, not referenced, so a client component
+ * that imports this module still gets it in the client bundle. */
+import { overlayStringsFor } from "@/components/native/overlay-strings";
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
  * for that market, not translated word for word: its examples, units and

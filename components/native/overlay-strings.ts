@@ -18,6 +18,7 @@ export const overlayStrings: Record<keyof ToolUiStrings, string> = {
   toolStatusReady: "Playing — use Pause to stop it in place.",
   toolStatusPaused: "Paused.",
   toolStatusRecording: "Recording the WebM…",
+  toolStatusUnsupported: "This browser can't export WebM — a PNG frame still works.",
   toolDurationLabel: "Length",
   toolTypeLabel: "Overlay type",
   toolWarningShort: "Short prompts still work — at least 12 characters reads best.",
@@ -41,10 +42,14 @@ export const overlayStrings: Record<keyof ToolUiStrings, string> = {
   toolDownloadWebmReady: "WebM download ready",
 };
 
-/** The overlay tool's words in one language, primary text filling any gap. */
+/** Every tool-owned string, by language code: a language the site adds fills
+ * its entries here (see ui-strings.ts); an unknown code falls back to the
+ * primary English map above. */
+const overlayTranslations: Record<string, Partial<Record<keyof ToolUiStrings, string>>> = {};
+
 /**
  * The overlay tool's words in one language, primary text filling any gap.
- * It omits keys that are not the tool's own (no toolKind*/toolStatus*), which
+ * It omits keys that are not the tool's own (no toolKind or toolStatus), which
  * lib/ui-strings.ts fills from its own primary map, so UiStrings is complete.
  */
 export function overlayStringsFor(language: string): Partial<Record<keyof ToolUiStrings, string>> {
