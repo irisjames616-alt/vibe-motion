@@ -189,6 +189,17 @@
       "copyContractRef": "copy:b2a5af01110b9148d7b370bc3e5a823e8d0c85a698c86a5380a587f139d08688",
       "verdict": "not_applicable",
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/transparent-overlay/",
+      "contentKey": "transparent-overlay",
+      "role": "tool_variant",
+      "title": "Video Overlay Generator — Free Online Tool",
+      "description": "Free online video overlay generator: add text, graphics and animation in your browser, export a transparent file for your timeline.",
+      "index": true,
+      "navLabel": "Video Overlay",
+      "lastModified": "2026-12-10",
+      "canonical": "/transparent-overlay/"
     }
   ],
   "nav": [
@@ -199,6 +210,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Video Overlay",
+      "href": "/transparent-overlay/"
     }
   ],
   "navGroups": [],
@@ -772,6 +787,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Video Overlay",
+          "href": "/transparent-overlay/"
         }
       ]
     },

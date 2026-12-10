@@ -1,0 +1,124 @@
+{
+  "title": "Video Overlay Generator — Free Online Tool",
+  "description": "Free online video overlay generator: add text, graphics and animation in your browser, export a transparent file for your timeline.",
+  "h1": "Video Overlay Generator",
+  "heroText": "Describe the overlay you want, preview it in your browser, and export a transparent file you can drag straight onto your timeline. No install, no plugin, no account needed to start.",
+  "ctas": [
+    {
+      "label": "Generate a video overlay",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What this tool does",
+      "body": "Vibe Motion is a free online video overlay generator. Type a description and it renders the motion in your browser — text, graphics and animation layered over your footage — then exports the result as a transparent file ready for your edit. Everything runs on your own device; nothing is installed and nothing is uploaded to a server.",
+      "items": [
+        {
+          "title": "Dynamic stickers",
+          "body": "Rendered sticker-style graphics that pop, slide or bounce — subscribe prompts, arrows, callouts."
+        },
+        {
+          "title": "Subtitle bars",
+          "body": "Colored bars and caption backdrops that sit under dialogue text with entrance and exit motion."
+        },
+        {
+          "title": "Title animations",
+          "body": "Openers, lower thirds and name tags that animate in, hold, and animate out."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, in order:",
+      "items": [
+        {
+          "title": "1. Describe",
+          "body": "Write what the overlay should be — its text, colors, and how it should move."
+        },
+        {
+          "title": "2. Preview in the browser",
+          "body": "The engine renders the motion live in your browser so you can see it before committing."
+        },
+        {
+          "title": "3. Export the transparent file",
+          "body": "Download the result with a transparent background, then drag it onto your video timeline."
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "title": "The same engine as the homepage",
+      "body": "This page runs the exact same generation engine as the [Vibe Motion homepage](/) — same describe → preview → export loop, same rendering, same output. The only difference is the preset: here the options, examples and placeholders are tuned for video overlays (sticker graphics, subtitle bars, title animations) rather than general motion graphics. Anything you generate from the homepage works here, and anything you generate here works in the same project space."
+    },
+    {
+      "id": "what-you-get",
+      "title": "Aim and outcome",
+      "body": "The goal is a file you can use in your next edit without touching an animation tool. Describe the overlay, see it move, export it — then drag the transparent file directly onto your timeline in your editor.",
+      "items": [
+        {
+          "title": "For editors",
+          "body": "Subtitle bars, title animations and dynamic stickers designed to layer over existing footage."
+        },
+        {
+          "title": "Transparent background",
+          "body": "The exported file has no solid backdrop, so it composites cleanly over any clip underneath."
+        },
+        {
+          "title": "Ready for your timeline",
+          "body": "Download once, drag onto the track above your footage, position it, done."
+        }
+      ]
+    },
+    {
+      "id": "no-login",
+      "title": "No login, nothing uploaded",
+      "body": "The generation runs entirely in your browser. There is no account to create, no software to install, and your exported file stays on your own device — it is never uploaded to a server or held by the site."
+    },
+    {
+      "id": "formats",
+      "title": "Export formats",
+      "body": "The engine exports the following, as verified by the tool itself:",
+      "items": [
+        {
+          "title": "Transparency",
+          "body": "The exported file carries a transparent background so it composites over your footage without a solid plate."
+        },
+        {
+          "title": "Timeline-ready file",
+          "body": "The download is a single video file you can drag directly onto a track in your editor — no intermediate conversion step."
+        }
+      ]
+    },
+    {
+      "id": "last-step",
+      "title": "Start your first overlay",
+      "body": "Everything above is available right now in the tool on this page — describe the overlay, watch it render, export the transparent file."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this video overlay generator free to use?",
+      "answer": "Yes. Generating and exporting overlays here is free — you can describe, preview and export without paying."
+    },
+    {
+      "question": "Is there a watermark on the exported file?",
+      "answer": "The free tier exports with a watermark. If you need watermark-free output, that is part of the paid plan — see the pricing page for current plan details."
+    },
+    {
+      "question": "Does the exported file have a transparent background, and can I import it into DaVinci Resolve?",
+      "answer": "Yes — the export carries a transparent background. Drag the downloaded file onto a track above your footage in DaVinci Resolve (or any editor) and it will composite over the clip beneath it."
+    },
+    {
+      "question": "How is this different from the homepage tool?",
+      "answer": "It isn't a different tool — it is the same generation engine, with the examples, placeholder text and options preset for video overlays instead of general motion graphics. Generate something on the homepage and it works here too, and vice versa."
+    },
+    {
+      "question": "What if I need a refund on a paid plan?",
+      "answer": "Refund terms for paid plans are written out on the [refund page](/refund/) — read that before purchasing if refund conditions matter to your decision."
+    }
+  ]
+}
