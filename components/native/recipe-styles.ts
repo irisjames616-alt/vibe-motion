@@ -117,6 +117,10 @@ blockquote {
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* The recipe's palette is a near-black ground with light ink; the pages set
+     no scheme of their own, so the UA must not paint its default white canvas
+     under it (light-on-light at 1.12:1 on the live preview, 2026-12-09). */
+  color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
