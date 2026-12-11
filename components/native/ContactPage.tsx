@@ -1,7 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { LinkBody } from "./LinkBody";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
+import "./pages.css";
+
+/* The message form posts as JSON to the site's own Worker, which stores the
+ * row and answers { ok, id }; the status line below reports the outcome. */
 
 /* /contact/ — the message form the owner's Studio inbox reads, and the route
  * list for what belongs in each lane. It is a native POST to the site's own
@@ -10,9 +17,62 @@ import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
  * Server Component and carries no client hook of its own. */
 
 export function ContactPage({ content, config }: NativePageProps) {
+  "use client";
   const s = uiStringsFor(config.language || "en");
-  const sections = content.sections ?? [];
   const ctas = content.ctas ?? [];
+  const sections = content.sections ?? [];
+  const [status, setStatus] = useState<
+    "" | "sending" | "sent" | "error" | "rate_limited" | "missing_fields" | "too_long" | "unavailable"
+  >("");
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const subject = String(data.get("subject") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    if (!name || !email || !message) {
+      setStatus("missing_fields");
+      return;
+    }
+    setStatus("sending");
+    fetch("/api/_site/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, subject, message, path: String(data.get("path") ?? "/contact/") }),
+    })
+      .then(async (res) => {
+        const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (body.ok) {
+          setStatus("sent");
+          setSent(true);
+          form.reset();
+        } else {
+          setStatus((body.error as typeof status) || "error");
+        }
+      })
+      .catch(() => setStatus("error"));
+  }
+
+  const statusText =
+    status === "sending"
+      ? s.contactSending
+      : status === "sent"
+        ? s.contactSent
+        : status === "rate_limited"
+          ? s.contactRateLimited
+          : status === "missing_fields"
+            ? s.contactMissingFields
+            : status === "too_long"
+              ? s.contactTooLong
+              : status === "unavailable"
+                ? s.contactUnavailable
+                : status === "error"
+                  ? s.contactFailed
+                  : "";
 
   return (
     <>
@@ -49,10 +109,12 @@ export function ContactPage({ content, config }: NativePageProps) {
                 </p>
               ) : null}
 
-              {/* Native submit: the Worker answers with contact-form.tsx,
-                  which posts back to /api/_site/contact and renders the
-                  status line — no client bundle on this page. */}
-              <form className="vm-form" data-shipsite-contact method="post" action="/api/_site/contact">
+              {sent ? (
+                <p className="vm-form-status" data-shipsite-status="" data-state="sent" role="status">
+                  {s.contactSent}
+                </p>
+              ) : (
+              <form className="vm-form" data-shipsite-contact method="post" action="/api/_site/contact" onSubmit={handleSubmit}>
                 <div className="field">
                   <label htmlFor="cf-name">{s.contactNameLabel}</label>
                   <input className="input" id="cf-name" name="name" type="text" autoComplete="name" />
@@ -90,36 +152,52 @@ export function ContactPage({ content, config }: NativePageProps) {
                     {s.contactSubmit}
                   </button>
                 </div>
-                <p id="cf-status" className="vm-form-status" data-shipsite-status="" role="status" aria-live="polite">
-                  {" "}
+                <p
+                  id="cf-status"
+                  className="vm-form-status"
+                  data-shipsite-status=""
+                  data-state={status}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {statusText ? ` ${statusText} ` : " "}
                 </p>
               </form>
+              )}
             </div>
 
             <aside className="vm-contact-aside" aria-label={s.contactRoutesTitle}>
               <h2>{s.contactRoutesTitle}</h2>
-              <ul className="vm-item-list vm-routes">
-                {sections
-                  .find((x) => x.id === "routes")
-                  ?.items?.map((item) => (
-                    <li key={item.title}>
-                      <h3>{item.title}</h3>
-                      {item.body ? (
-                        <p>
-                          <LinkBody body={item.body} />
-                        </p>
-                      ) : null}
-                    </li>
-                  ))}
-              </ul>
-              {sections.find((x) => x.id === "what-to-send") ? (
-                <div className="vm-aside-block">
-                  <h2>{sections.find((x) => x.id === "what-to-send")!.title}</h2>
-                  <p>
-                    <LinkBody body={sections.find((x) => x.id === "what-to-send")!.body ?? ""} />
-                  </p>
+              {sections.map((section) => (
+                <div
+                  key={section.id}
+                  id={section.id}
+                  className="vm-aside-block"
+                  role="region"
+                  aria-label={section.title || section.id}
+                >
+                  {section.title ? <h3>{section.title}</h3> : null}
+                  {section.body ? (
+                    <p>
+                      <LinkBody body={section.body} />
+                    </p>
+                  ) : null}
+                  {section.items && section.items.length > 0 ? (
+                    <ul className="vm-item-list">
+                      {section.items.map((item) => (
+                        <li key={item.title}>
+                          <h4>{item.title}</h4>
+                          {item.body ? (
+                            <p>
+                              <LinkBody body={item.body} />
+                            </p>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
-              ) : null}
+              ))}
             </aside>
           </div>
         </section>

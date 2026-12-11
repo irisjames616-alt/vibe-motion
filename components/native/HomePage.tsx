@@ -7,6 +7,14 @@ import { MotionTool } from "./MotionTool";
  * and aspect chips, the tool on its own ruled sheet, the run row. The rest of
  * the page is the approved copy's sections and FAQ. */
 
+/** The date a page's copy was last modified, written as a visitor reads it. */
+function formatUpdated(value?: string): string {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en", { year: "numeric", month: "long", day: "numeric" }).format(date);
+}
+
 function renderBody(body: string): React.ReactNode[] {
   return body.split(/\[([^\]]+)\]\(([^)\s]+)\)/g).map((part, i) => {
     if (i % 3 === 1) {
@@ -41,7 +49,7 @@ function LinkBody({ body }: { body: string }) {
   );
 }
 
-export function HomePage({ content, config }: NativePageProps) {
+export function HomePage({ route, content, config }: NativePageProps) {
   const s = uiStringsFor(config.language || "en");
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
@@ -190,6 +198,12 @@ export function HomePage({ content, config }: NativePageProps) {
             <a className="btn btn--secondary" href="#vm-tool">
               {s.backToTool}
             </a>
+            <p className="vm-close-updated">
+              Last updated{" "}
+              <time dateTime={route.lastModified ?? content.latestCheckedAt ?? undefined}>
+                {formatUpdated(route.lastModified ?? content.latestCheckedAt)}
+              </time>
+            </p>
           </div>
         </section>
       </main>

@@ -877,6 +877,12 @@
   overflow: hidden;
   font-size: 15px;
 }
+.vm-table th {
+  /* "What it charges" is three words: the first column keeps its header on
+     one line and lets it wrap only as a last resort. */
+  min-width: 240px;
+  white-space: normal;
+}
 .vm-table th,
 .vm-table td {
   text-align: left;
@@ -1168,4 +1174,7 @@
 /* ── close ─────────────────────────────────────────────────── */
 .vm-close {
   border-top: 1px solid var(--line);
+  /* The page's shared left edge: every other block starts at the container's
+     padding edge, this button must start on it too. */
+  padding-inline-start: 0;
 }
