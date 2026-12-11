@@ -200,6 +200,17 @@
       "navLabel": "Video overlay generator",
       "lastModified": "2026-12-12",
       "canonical": "/transparent-overlay/"
+    },
+    {
+      "path": "/vs/ai-video-generator/",
+      "contentKey": "vs-ai-video-generator",
+      "role": "compare",
+      "title": "AI Motion Graphics Generator vs AI Video Generator",
+      "description": "Motion graphics generators output transparent overlay clips you stack over footage; video generators output a full clip. See the difference and pick.",
+      "index": true,
+      "navLabel": "Motion graphics vs video generator",
+      "lastModified": "2026-12-11",
+      "canonical": "/vs/ai-video-generator/"
     }
   ],
   "nav": [
@@ -214,6 +225,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Motion graphics vs video generator",
+      "href": "/vs/ai-video-generator/"
     }
   ],
   "navGroups": [],
@@ -780,6 +795,25 @@
   ],
   "ogImage": "/images/home-hero.png",
   "brandLogo": "/brand/logo.svg",
+  "navGroups": [
+    {
+      "label": "Product",
+      "items": [
+        {
+          "label": "Video overlay generator",
+          "href": "/transparent-overlay/"
+        },
+        {
+          "label": "Motion graphics vs video generator",
+          "href": "/vs/ai-video-generator/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    }
+  ],
   "footerGroups": [
     {
       "title": "Product",
@@ -787,6 +821,10 @@
         {
           "label": "Video overlay generator",
           "href": "/transparent-overlay/"
+        },
+        {
+          "label": "Motion graphics vs video generator",
+          "href": "/vs/ai-video-generator/"
         },
         {
           "label": "Pricing",
