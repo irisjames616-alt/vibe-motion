@@ -1,0 +1,143 @@
+{
+  "title": "AI Motion Graphics Generator vs AI Video Generator",
+  "description": "Motion graphics generators output transparent overlay clips you stack over footage; video generators output a full clip. See the difference and pick.",
+  "h1": "AI Motion Graphics Generator vs AI Video Generator: What’s the Difference?",
+  "heroText": "One tool gives you a short clip with a transparent background that you stack over footage you already shot. The other gives you a whole finished video segment. Put both on one timeline and the difference is obvious: the overlay is a layer on top, the generated video is the picture itself.",
+  "ctas": [
+    {
+      "label": "Try the motion graphics generator",
+      "href": "/transparent-overlay/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "lastModified": "2026-12-13",
+  "sections": [
+    {
+      "id": "timeline",
+      "title": "Both on one timeline",
+      "body": "Here is the same edit with each tool's output dropped in. The footage runs on track one. The motion graphic output sits on track two, on top of it, with the picture showing through around it. The AI video generator output takes track one itself — there is nothing underneath it because it is the base video.",
+      "items": [
+        {
+          "title": "Motion graphics generator → track two",
+          "body": "A short transparent clip layered over footage that is already there."
+        },
+        {
+          "title": "AI video generator → track one",
+          "body": "A full video segment that stands on its own as the picture."
+        }
+      ]
+    },
+    {
+      "id": "what-each-outputs",
+      "title": "What each tool actually outputs",
+      "body": "A motion graphics generator produces a short graphic — a subscribe button, a lower third, a notification — usually with a transparent background. An AI video generator produces a full video clip from a prompt, and that clip is opaque from edge to edge.",
+      "items": [
+        {
+          "title": "Motion graphics generator",
+          "body": "Short graphic output: subscribe buttons, lower thirds, notifications. Transparent background so the footage behind it stays visible."
+        },
+        {
+          "title": "AI video generator",
+          "body": "A full video clip generated from a prompt. No transparent regions — the clip is solid picture throughout."
+        }
+      ]
+    },
+    {
+      "id": "over-footage",
+      "title": "Where motion graphics sit over footage",
+      "body": "The graphic is an overlay layer. It goes on top of existing footage inside your edit and the footage shows through the transparent parts. It never replaces the footage, and it never tries to be the footage — that is the whole point of exporting it with an alpha channel.",
+      "items": [
+        {
+          "title": "Overlay, not replacement",
+          "body": "The clip stacks on top of your timeline's base layer. Your footage keeps playing underneath."
+        },
+        {
+          "title": "Transparency is the feature",
+          "body": "Because the background is alpha, you drop the graphic onto any shot without cutting a hole for it."
+        }
+      ]
+    },
+    {
+      "id": "when-full-video",
+      "title": "When a full AI video generator is the right pick",
+      "body": "If you do not have footage yet, a full AI video generator is the right tool: your job is to generate the base video, not to decorate an existing one. Starting from a prompt and needing a finished segment is exactly what that category does. Neither tool is the wrong one here — they solve different halves of an edit.",
+      "items": [
+        {
+          "title": "No footage yet",
+          "body": "You are generating the base video from a prompt. That is a video generator's job, and it does it."
+        },
+        {
+          "title": "Footage already shot",
+          "body": "You are adding a graphic on top of something that exists. That is a motion graphics generator's job."
+        }
+      ]
+    },
+    {
+      "id": "cost-and-render",
+      "title": "Cost and render time compared",
+      "body": "The two categories differ structurally in how they run, and that shows up in what you wait for. A browser-side tool renders your clip instantly as a preview in front of you — no queue, no round trip. A cloud video generator sends your prompt off to a data centre, generates, and returns when it is done. Plan-level costs for Vibe Motion are written out on the [pricing page](/pricing/); a video generator's cost is its own subscription, separate from anything here.",
+      "items": [
+        {
+          "title": "Motion graphics generator",
+          "body": "Browser-side rendering: instant preview in the page, no wait for a queue."
+        },
+        {
+          "title": "AI video generator",
+          "body": "Cloud generation: your prompt goes out, the clip comes back when the run finishes."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-workflow",
+      "title": "Export formats and the editing workflow",
+      "body": "A motion graphics generator exports WebM with alpha — a transparent overlay file — so it lands on a track above your footage with nothing to key out. An AI video generator exports opaque standard video formats, which fill the frame and cover whatever is under them. Both drop into DaVinci Resolve, CapCut and Premiere Pro the same way: import, drag onto the timeline. The difference is which track they belong on. Watermarked free exports and paid watermark-free exports are both handled through the plans on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Motion graphics generator export",
+          "body": "WebM with alpha. Transparent overlay file — stacks on a track above your footage in DaVinci Resolve, CapCut or Premiere Pro."
+        },
+        {
+          "title": "AI video generator export",
+          "body": "Opaque standard video formats. Solid frame — it goes on the base track, covering whatever is beneath it."
+        }
+      ]
+    },
+    {
+      "id": "try-vibe-motion",
+      "title": "How Vibe Motion fits a real edit",
+      "body": "The fastest way to see the difference is to make one: open Vibe Motion's [motion graphics generator](/transparent-overlay/), type a prompt for a short graphic, and export it with a transparent background. Drop that clip over a shot in your editor and watch it sit on top instead of replacing the picture. That is the whole workflow, and you can run it before deciding anything about plans.",
+      "items": [
+        {
+          "title": "Make one clip",
+          "body": "Open the [motion graphics generator](/transparent-overlay/), prompt a short graphic, export with a transparent background."
+        },
+        {
+          "title": "Drop it in",
+          "body": "Drag the exported clip above your footage in your editor. It stacks; the picture stays."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can a video generator make transparent overlays?",
+      "answer": "No. Its output is an opaque standard video format — a solid frame with no transparent regions — so there is no alpha channel to stack over footage."
+    },
+    {
+      "question": "Can a motion graphics generator make a full video?",
+      "answer": "No. It produces short graphics such as subscribe buttons, lower thirds and notifications, not a finished video segment."
+    },
+    {
+      "question": "Which is cheaper and faster?",
+      "answer": "A browser-side motion graphics generator renders an instant preview in front of you with no queue, while a cloud video generator waits on a generation run. Plan costs for Vibe Motion are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Which do I need for adding graphics to existing footage?",
+      "answer": "The motion graphics generator. Its transparent overlay export goes on a track above your footage; a video generator's opaque clip would cover the picture instead of sitting over it."
+    }
+  ]
+}
