@@ -1,0 +1,175 @@
+{
+  "title": "Video Overlay Generator — Free Animated Overlays",
+  "description": "Free video overlay generator: make animated transparent text and shape overlays, lower thirds and badges, then export WebM or MP4 for your editor.",
+  "h1": "Video Overlay Generator",
+  "heroText": "Type the overlay you need and Vibe Motion renders it as an animated transparent graphic you can drop straight onto a video timeline. Everything below runs in your browser.",
+  "ctas": [
+    {
+      "label": "Generate an overlay",
+      "href": "/transparent-overlay/",
+      "primary": true
+    },
+    {
+      "label": "How it works",
+      "href": "/transparent-overlay/#how-it-works"
+    },
+    {
+      "label": "See examples",
+      "href": "/transparent-overlay/#examples"
+    }
+  ],
+  "sections": [
+    {
+      "id": "video-overlay-generator",
+      "title": "Video Overlay Generator",
+      "body": "Generate transparent animated overlays from text and shapes directly in the browser — animated stickers, lower thirds and badges that sit over footage. Type the words you want, pick a shape, and Vibe Motion renders the motion for you instead of you building it frame by frame. The generator is preset for this variant: the examples below are lower thirds, badges and stickers sitting over sample footage, and the placeholder in the tool asks for the text you want on screen.",
+      "items": [
+        {
+          "title": "Preset for this variant",
+          "body": "The tool on this page opens with overlay-shaped presets: a lower-third name bar, a badge, and a sticker, each rendered over footage so you can see how the edges behave against a real background."
+        },
+        {
+          "title": "Built for the timeline",
+          "body": "Every result is a short motion graphic sized to sit on top of a clip, not a full video. You export the overlay alone and layer it in your editor."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The generator does its work in your browser, so there is no install step and no waiting for a render queue. Start with the text you want to appear on screen: a name for a lower third, a short phrase for a badge, or a punchy word for a reaction sticker. Then choose a motion style — a soft fade-up, a snappy pop, a slide from the side — and set how long the overlay stays on screen before it clears. Pick your colors: one for the text, one for the shape behind it, and a third for any accent stroke. The preview updates live as you change any of these, so you see the actual timing and easing rather than a static mock of it. If the motion feels too slow or the badge reads too small against your footage, adjust and the preview redraws immediately. When the preview matches the shot you have in mind, export. The tool offers two containers: a WebM with an alpha channel, where the background stays genuinely transparent, and an MP4 with a flat background, where you pick the color behind the graphic. The honest difference matters for your edit — WebM preserves transparency in editors that read alpha, while MP4 bakes in the background color, so it suits a solid-color panel or a scene where you want the shape as part of the frame. Nothing in this loop leaves your machine until you choose to export, and the free tier carries a watermark on the exported file.",
+      "items": [
+        {
+          "title": "1. Type and style",
+          "body": "Enter the overlay text, choose a motion style and a duration, then set the text, shape and accent colors. The preview redraws as you change each one."
+        },
+        {
+          "title": "2. Preview live",
+          "body": "Watch the overlay animate against sample footage before committing. Timing, easing and color are all visible in the preview, so what you approve is what exports."
+        },
+        {
+          "title": "3. Export",
+          "body": "Choose WebM for alpha or MP4 for a flat background, then download the file and place it on your timeline."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Examples",
+      "body": "These are sample results from this variant — each one was made with the generator preset for overlays, over sample footage rather than a plain background, so you can judge how the graphic behaves against real detail. A lower third slides a name bar in from the left edge, holds for a beat, then clears, with the text sitting on a semi-opaque panel that keeps it readable over a busy shot. A badge pops in at the corner with a short accent stroke that draws itself around the shape, useful for a call-to-action or a corner mark that should catch the eye without blocking the subject. A reaction sticker scales up with a slight overshoot — the kind of motion that reads as playful and lands in a single beat, made for short-form edits where the graphic needs to register instantly. Each example keeps its edges crisp against the footage behind it, which is what the transparent export preserves. Use these as a starting point: the same shapes and motions are available in the tool, so you can take an example's look and swap in your own text, colors and timing.",
+      "items": [
+        {
+          "title": "Lower third over footage",
+          "body": "A name bar that slides in, holds and clears — the standard for introducing a speaker or a subject on camera."
+        },
+        {
+          "title": "Corner badge",
+          "body": "A shape that pops into a corner with an accent stroke, carrying a short call-to-action or a channel mark."
+        },
+        {
+          "title": "Reaction sticker",
+          "body": "A short word or emoji-style shape that scales in with an overshoot, made for short-form edits where the graphic has one beat to land."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Export formats",
+      "body": "The generator exports two containers, and the choice depends on how your editor treats transparency. **WebM** carries an alpha channel: the background of the file is genuinely transparent, so the overlay drops onto your footage and only the graphic shows. This is the right pick when your editor reads alpha and you want the overlay to sit over any shot. **MP4** has no alpha channel, so the background is a flat color you choose — useful when you want a solid panel behind the text, or when your editor does not handle transparent WebM. Both are standard containers, and the preview you approve is the file you get.",
+      "items": [
+        {
+          "title": "WebM with alpha",
+          "body": "Transparent background preserved. The overlay composites over your footage in any editor that reads alpha."
+        },
+        {
+          "title": "MP4 with flat background",
+          "body": "No alpha channel — the background is a flat color you pick. Choose it for solid-color panels or editors without alpha support."
+        }
+      ]
+    },
+    {
+      "id": "add-to-video",
+      "title": "How to add an overlay to a video",
+      "body": "Adding a finished overlay to a clip takes a few steps in any editor. Export the file from the tool, then place it on a track above your footage. If you exported WebM with alpha, the transparent areas show your footage through immediately — no keying needed. If you exported MP4 with a flat background, either place it where the flat panel is part of the design, or key out the background color in your editor if you need the graphic alone. Trim the overlay's in and out points to match the moment it should appear, and nudge its position on the canvas if it needs to sit in a specific corner. Then preview the composite and export your final edit.",
+      "items": [
+        {
+          "title": "1. Export and import",
+          "body": "Download the overlay from the tool and import it into your editor as a media file."
+        },
+        {
+          "title": "2. Place on a track above footage",
+          "body": "Put the overlay on a track above your clip. Alpha-bearing WebM shows your footage through immediately; MP4 needs a flat background or a key."
+        },
+        {
+          "title": "3. Trim and position",
+          "body": "Match the overlay's timing to the moment it should appear, place it where it belongs on the canvas, then export your edit."
+        }
+      ]
+    },
+    {
+      "id": "browser-and-free",
+      "title": "In your browser, free to try",
+      "body": "The generator runs entirely in the browser — no install, no plugin, no account needed to try it. Render, preview and export without leaving the page. The free tier carries a watermark on exported files; removing it and unlocking the paid tier's features is on the [pricing page](/pricing/), and refund terms are written out on the [refund page](/refund/).",
+      "items": [
+        {
+          "title": "No install",
+          "body": "Open the page and start. Nothing to download or configure."
+        },
+        {
+          "title": "Free tier has a watermark",
+          "body": "Exports on the free tier include a watermark. Paid tiers remove it."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What creators use it for",
+      "body": "The same generator covers the overlay jobs creators hit most often. Stream overlays: a badge or a corner mark that sits over a live layout. YouTube lower thirds: a name bar that introduces a speaker. Reaction stickers: a short animated shape that punctuates a moment in a short-form edit. UI callouts: a highlight or a pointer that calls attention to an element on screen.",
+      "items": [
+        {
+          "title": "Stream overlays",
+          "body": "Badges and corner marks that sit over a live stream layout."
+        },
+        {
+          "title": "YouTube lower thirds",
+          "body": "Name bars that introduce a speaker or a subject on camera."
+        },
+        {
+          "title": "Reaction stickers",
+          "body": "Short animated shapes that punctuate a moment in short-form edits."
+        },
+        {
+          "title": "UI callouts",
+          "body": "Highlights and pointers that call attention to an element on screen."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Generate your overlay",
+      "body": "Everything on this page is available in the tool above — type your overlay text, pick a motion style, preview it live and export. Start with the generator preset for this variant and swap in your own words, colors and timing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which export format should I choose?",
+      "answer": "Choose WebM if your editor reads alpha and you want a genuinely transparent overlay. Choose MP4 if you want a flat background color behind the graphic, or if your editor does not support transparent WebM."
+    },
+    {
+      "question": "How does transparency work in the exported file?",
+      "answer": "The WebM export carries an alpha channel, so the background of the file is transparent and only the graphic shows when placed over footage. The MP4 export has no alpha channel — its background is a flat color you select."
+    },
+    {
+      "question": "Can I use the overlay commercially?",
+      "answer": "You own what you make with the tool. The [terms](/terms/) cover how your output may be used."
+    },
+    {
+      "question": "Is the tool free and does it need an install?",
+      "answer": "The generator runs in your browser with no install, and is free to try. The free tier carries a watermark on exported files; paid tiers remove it — see [pricing](/pricing/)."
+    },
+    {
+      "question": "What if I am not happy with what I paid for?",
+      "answer": "Refund terms are written out on the [refund page](/refund/)."
+    }
+  ]
+}
