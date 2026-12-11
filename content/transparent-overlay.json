@@ -20,7 +20,7 @@
   ],
   "sections": [
     {
-      "id": "video-overlay-generator",
+      "id": "overlay-not-a-video",
       "title": "You are adding an overlay, not a whole video",
       "body": "How to add motion graphics to a video means adding a layer, not replacing the footage. Text to motion graphics here is a short graphic — a lower third, badge or sticker — that sits on a track above the clip you already shot. The video underneath stays as it is. If what you wanted instead was a whole generated clip with no footage of your own, that is the other tool category — [motion graphics vs video generator](/vs/ai-video-generator/) sets the two side by side."
     },
