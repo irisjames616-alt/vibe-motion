@@ -4,12 +4,14 @@
 // routes.
 
 import type { NativePageProps } from "@/lib/content";
-import { PageRenderer } from "@/components/PageRenderer";
+import { LegalPage } from "./LegalPage";
 
-// /transparent-overlay/ renders through the shared PageRenderer, the same
-// path as /refund/, /privacy/, /terms/, /cookies/ and /contact/: the copy in
-// content/transparent-overlay.json is fixed, this component only lays it out
-// with the site's design system.
-export function TransparentOverlayPage({ route, content, config }: NativePageProps) {
-  return <PageRenderer route={route} content={content} config={config} />;
+// /transparent-overlay/ is the video overlay generator page (a tool variant),
+// from content/transparent-overlay.json. Its copy is fixed, so it renders
+// through LegalPage — the same document layout /refund/, /privacy/, /terms/
+// and /cookies/ use — with the site's header, footer, type and palette.
+// LegalPage is handed this page's own route, so the header marks this nav
+// item current instead of the first legal route it finds.
+export function TransparentOverlayPage(props: NativePageProps) {
+  return <LegalPage {...props} />;
 }
