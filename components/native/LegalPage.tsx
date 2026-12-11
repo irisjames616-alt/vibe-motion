@@ -97,6 +97,19 @@ export function LegalPage({ content, config, route }: LegalPageProps) {
             </section>
           ) : null}
         </div>
+
+        {route?.lastModified ? (
+          <p className="vm-close-updated">
+            Last updated{" "}
+            <time dateTime={route.lastModified}>
+              {new Intl.DateTimeFormat("en", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              }).format(new Date(route.lastModified))}
+            </time>
+          </p>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

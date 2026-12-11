@@ -194,11 +194,11 @@
       "path": "/transparent-overlay/",
       "contentKey": "transparent-overlay",
       "role": "tool_variant",
-      "title": "Video Overlay Generator — Free Animated Overlays",
-      "description": "Free video overlay generator: make animated transparent text and shape overlays, lower thirds and badges, then export WebM or MP4 for your editor.",
+      "title": "How to Add Motion Graphics to a Video",
+      "description": "How to add motion graphics to a video: turn text to motion graphics as a transparent overlay, export WebM or MP4, and stack it on your timeline.",
       "index": true,
       "navLabel": "Video overlay generator",
-      "lastModified": "2026-12-11",
+      "lastModified": "2026-12-12",
       "canonical": "/transparent-overlay/"
     }
   ],

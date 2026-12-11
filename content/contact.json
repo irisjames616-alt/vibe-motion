@@ -64,21 +64,7 @@
     {
       "id": "what-to-include",
       "title": "What to include",
-      "body": "",
-      "items": [
-        {
-          "title": "A result that looks wrong",
-          "body": "Describe what you gave the tool and what you expected back, so the case can be reproduced."
-        },
-        {
-          "title": "A feature you want",
-          "body": "Name the video task you are trying to finish and what the current version does not do."
-        },
-        {
-          "title": "Billing or privacy",
-          "body": "For a plan question, name the tier and the month. For deletion requests, say which message you sent."
-        }
-      ]
+      "body": "The same three details cover most messages: what you gave the tool, what you expected back, and which browser you used. For a plan question, name the tier and the month. For deletion requests, say which message you sent."
     }
   ],
   "schema": {
