@@ -248,10 +248,12 @@ table { border-collapse: collapse; width: 100%; }
 .btn--primary:hover { background: var(--accent-dim); }
 .btn--primary:active { background: var(--accent-dim); transform: translateY(1px); }
 
-/* not ready: same shape and hue, quieter, still pressable */
+/* not ready: same shape and hue, quieter, still pressable.
+   The ink stays --accent-ink on the dimmed accent ground so the label keeps
+   a readable ratio (the previous mix painted #505561 on #73372c, 1.2:1). */
 .btn--primary[aria-disabled="true"] {
-  background: color-mix(in srgb, var(--accent) 42%, var(--ink));
-  color: color-mix(in srgb, var(--accent-ink) 70%, var(--text));
+  background: var(--accent-dim);
+  color: var(--accent-ink);
   cursor: not-allowed;
 }
 .btn--primary[aria-disabled="true"]:active { transform: none; }

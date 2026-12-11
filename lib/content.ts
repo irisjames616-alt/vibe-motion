@@ -86,6 +86,10 @@ export type PageContent = {
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
+  /** The date the page's copy changed (from the route) or was last checked
+   *  against its source (from the content itself); either may be absent. */
+  lastModified?: string;
+  latestCheckedAt?: string;
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;

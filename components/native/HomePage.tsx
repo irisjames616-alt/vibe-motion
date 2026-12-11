@@ -49,7 +49,7 @@ function LinkBody({ body }: { body: string }) {
   );
 }
 
-export function HomePage({ content, config }: NativePageProps) {
+export function HomePage({ route, content, config }: NativePageProps) {
   const s = uiStringsFor(config.language || "en");
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
@@ -200,8 +200,8 @@ export function HomePage({ content, config }: NativePageProps) {
             </a>
             <p className="vm-close-updated">
               Last updated{" "}
-              <time dateTime={content.lastModified ?? content.latestCheckedAt ?? undefined}>
-                {formatUpdated(content.lastModified ?? content.latestCheckedAt)}
+              <time dateTime={route.lastModified ?? content.latestCheckedAt ?? undefined}>
+                {formatUpdated(route.lastModified ?? content.latestCheckedAt)}
               </time>
             </p>
           </div>

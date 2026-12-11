@@ -81,6 +81,10 @@ const primary = {
   contactEmailInvalid: "Enter an email address we can reply to.",
   contactMessageInvalid: "Write a message first.",
   contactReplyTo: "Or email {email} directly.",
+  contactRateLimited: "Too many messages just now — wait a minute and send again.",
+  contactMissingFields: "Add your email and a message so we can reply.",
+  contactTooLong: "That message is too long. Trim it and send again.",
+  contactUnavailable: "The form is unavailable right now. Email us at {email} instead.",
 
   // pricing (free-first launch: no checkout)
   pricingNotice:
