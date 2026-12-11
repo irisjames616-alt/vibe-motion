@@ -66,7 +66,9 @@ export function LegalPage({ content, config, route }: LegalPageProps) {
                 </p>
               ) : null}
               {section.items && section.items.length > 0 ? (
-                <ul className="vm-item-list">
+                /* Each item keeps its bold lead as its own heading above a short body, so a stack of
+                   long items stays scannable instead of reading as a wall of paragraphs. */
+                <ul className="vm-item-list vm-item-list--scan">
                   {section.items.map((item) => (
                     <li key={item.title}>
                       <h3>{item.title}</h3>

@@ -1,266 +1,278 @@
 {
-  "title": "AI Motion Graphics Generator — Vibe Motion",
-  "description": "Vibe Motion turns a sentence into a transparent motion graphics clip you can drop straight into your timeline. Free to try in your browser, no sign-up needed.",
-  "h1": "Viber Motion — AI Motion Graphics Generator",
-  "heroText": "Vibe Motion is a free AI motion graphics generator that makes animated video overlays in your browser. Describe the overlay you want, watch it render as a preview, and export a file with a transparent background you can drop straight onto a video timeline. Nothing is uploaded and no sign-up is needed. For effects your device cannot handle, a stronger cloud model renders them at 1080p without a watermark on the paid plans.",
+  "title": "AI Motion Graphics Generator: Free Overlay Maker | Vibe Motion",
+  "description": "Make free animated video overlays in your browser: subscribe buttons, lower thirds and title animations on a transparent background. No sign-up, no upload.",
+  "h1": "AI Motion Graphics Generator for Video Overlays",
+  "heroText": "Vibe Motion is a free AI motion graphics generator that runs in your browser. No sign-up, no upload. Edit the text, press Make this clip and download a WebM with a transparent alpha channel.",
   "ctas": [
     {
-      "label": "Generate a clip now",
-      "href": "/",
+      "label": "Make this clip",
+      "href": "#",
       "primary": true
     },
     {
-      "label": "See the plans",
+      "label": "See pricing",
       "href": "/pricing/",
       "primary": false
     }
   ],
-  "sections": [
-    {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three steps from a sentence to a usable file. The rendering runs in your own browser, which is why the free results cost nothing and never leave your device.",
-      "steps": [
-        {
-          "title": "Describe the clip",
-          "body": "Write what the overlay should say and do — “subscribe button that pops in with a bell,” “neon lower third with my handle.”"
-        },
-        {
-          "title": "Watch it render",
-          "body": "The preview builds in your browser in seconds, so you can judge the motion before you commit to anything."
-        },
-        {
-          "title": "Drag it into your edit",
-          "body": "Export and place the clip on your timeline. The free result is made on your own device, so nothing leaves your computer; a cloud render sends your description to our server."
-        },
-        {
-          "title": "Describe the overlay",
-          "body": "Write what the motion should be, such as a subscribe button that pops in at the end of a clip or a lower third that slides up with a name. Plain words are enough; a [full guide to motion graphics in your edit](/guides/how-to-add-motion-graphics-to-video/) walks through the wording that gets better results."
-        },
-        {
-          "title": "Watch the preview render",
-          "body": "The animation is drawn frame by frame in your browser, so you can adjust the timing and see the result immediately. Browser drawing is a standard capability: the [Canvas API documentation](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) describes the same drawing surface used for animation and real-time video processing."
-        },
-        {
-          "title": "Export the transparent file",
-          "body": "Download a clip with a transparent background and place it on the track above your footage. The overlay sits on top of the video without a black box behind it, and the original footage is never modified."
-        }
-      ]
-    },
-    {
-      "id": "examples",
-      "title": "Overlays creators ask for",
-      "body": "Each of these is a short motion clip exported on a transparent background, ready to sit above the footage. These four cover most of what an edit needs in a week.",
-      "table": {
-        "caption": "How other tools in this category charge for a rendered clip",
-        "columns": [
-          "Tool",
-          "What it charges",
-          "Read"
-        ],
-        "rows": [
+  "tool": {
+    "heading": "Make an overlay now",
+    "presetHeading": "Start with a preset",
+    "outputLabel": "Your result",
+    "outputCaption": "Download the file when you are happy with it",
+    "downloadLabel": "Download WebM",
+    "presetLabel": "Edit preset",
+    "intro": "Drop a clip in, or start from a preset, and edit the text.",
+    "presets": [
+      {
+        "id": "subscribe",
+        "name": "Subscribe",
+        "fields": [
           {
-            "cells": [
-              "Video Effect Vibe",
-              "$5.99 and $16.99 one-time token packs",
-              "7 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "home-comp-videoeffectvibe-pricing",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://videoeffectvibe.com/pricing"
+            "id": "channel",
+            "label": "Channel name",
+            "default": "@yours"
           },
           {
-            "cells": [
-              "FrameCall",
-              "1,000 credits for $9.99, one-time",
-              "7 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "home-comp-framecall-pricing",
-            "evidenceRefs": [
-              "ev_018"
-            ],
-            "observedAt": "2026-12-07",
-            "sourceUrl": "https://framecall.com/pricing"
+            "id": "cta",
+            "label": "Button text",
+            "default": "Subscribe"
+          },
+          {
+            "id": "accent",
+            "label": "Accent colour",
+            "type": "colour",
+            "default": "#ff3b5c"
           }
         ],
-        "lastCheckedAt": null
+        "output": "WebM with a transparent alpha channel",
+        "duration": "3 seconds, 1920x1080",
+        "description": "A subscribe reminder"
       },
+      {
+        "id": "lower-third",
+        "name": "Lower third",
+        "fields": [
+          {
+            "id": "name",
+            "label": "Name",
+            "default": "Alex Rivera"
+          },
+          {
+            "id": "role",
+            "label": "Role",
+            "default": "Motion designer"
+          },
+          {
+            "id": "accent",
+            "label": "Accent colour",
+            "type": "colour",
+            "default": "#4cc9f0"
+          }
+        ],
+        "output": "WebM with a transparent alpha channel",
+        "duration": "3 seconds, 1920x1080",
+        "description": "A name and role"
+      },
+      {
+        "id": "title-pop",
+        "name": "Title pop",
+        "fields": [
+          {
+            "id": "headline",
+            "label": "Headline",
+            "default": "New episode"
+          },
+          {
+            "id": "subline",
+            "label": "Subline",
+            "default": "Out now"
+          },
+          {
+            "id": "accent",
+            "label": "Accent colour",
+            "type": "colour",
+            "default": "#ffd166"
+          }
+        ],
+        "output": "WebM with a transparent alpha channel",
+        "duration": "3 seconds, 1920x1080",
+        "description": "A headline with a subline"
+      },
+      {
+        "id": "logo-reveal",
+        "name": "Logo reveal",
+        "fields": [
+          {
+            "id": "wordmark",
+            "label": "Wordmark",
+            "default": "STUDIO NAME"
+          },
+          {
+            "id": "tagline",
+            "label": "Tagline",
+            "default": "Built for the next cut"
+          },
+          {
+            "id": "accent",
+            "label": "Accent colour",
+            "type": "colour",
+            "default": "#ffffff"
+          }
+        ],
+        "output": "WebM with a transparent alpha channel",
+        "duration": "3 seconds, 1920x1080",
+        "description": "A wordmark reveal"
+      },
+      {
+        "id": "thanks-card",
+        "name": "Thanks card",
+        "fields": [
+          {
+            "id": "message",
+            "label": "Message",
+            "default": "Thanks for watching"
+          },
+          {
+            "id": "name",
+            "label": "From",
+            "default": "Alex Rivera"
+          },
+          {
+            "id": "accent",
+            "label": "Accent colour",
+            "type": "colour",
+            "default": "#9b5de5"
+          }
+        ],
+        "output": "WebM with a transparent alpha channel",
+        "duration": "3 seconds, 1920x1080",
+        "description": "An end-of-video card"
+      }
+    ],
+    "emptyResult": "Your result appears here.",
+    "download": "Download the WebM overlay"
+  },
+  "sections": [
+    {
+      "id": "free",
+      "title": "Free results run on your device",
+      "body": "The browser does the drawing, so simple to moderate overlays render free with no sign-up and no daily count. A cloud render is different: it sends your input to the site's server for a stronger model and a finished 1080p file. What each one is for is on the [pricing page](/pricing/).",
       "items": [
         {
-          "title": "Subscribe and like animations",
-          "body": "A button that clicks, rings a bell and fades out in the last seconds of a video."
+          "title": "File never uploaded",
+          "body": "Free results are made on your device, so the file never leaves it."
         },
         {
-          "title": "Lower thirds and name straps",
-          "body": "A bar that slides in with a name or location, held for a couple of seconds, then animated away."
+          "title": "Local download",
+          "body": "Downloaded to your device as a WebM with a transparent alpha channel."
         },
         {
-          "title": "Notification and follow stickers",
-          "body": "A phone-style alert or follow banner that drops in during a screen recording."
-        },
-        {
-          "title": "Animated titles and captions",
-          "body": "Kinetic text for an opening title or caption line, animated per word so it lands with the audio."
+          "title": "Browser, not the OS",
+          "body": "Browser limits decide what a free result can do. Cloud renders take the heavier jobs."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "What it does not do",
-      "body": "The free path has real boundaries. Every limit below follows from where the rendering runs.",
+      "id": "export",
+      "title": "Export",
+      "body": "Download the WebM overlay with a transparent alpha channel, at 1920x1080. It sits on top of any clip in CapCut, Premiere, DaVinci Resolve or Final Cut, without a green screen.",
       "items": [
         {
-          "title": "Free results run on your device",
-          "body": "Because the browser does the drawing, simple to moderate overlays render free with no sign-in and no daily count, and your file is never uploaded. Very complex motion may exceed what a device handles in reasonable time."
+          "title": "Format",
+          "body": "WebM with a transparent alpha channel, 1920x1080."
         },
         {
-          "title": "A stronger cloud model for hard effects",
-          "body": "When the browser path is not enough, the cloud model renders the effect at 1080p without a watermark as WebM alpha. It is sold on the paid plans only, starting with Creator at $9 a month for 30 cloud renders; see [pricing](/pricing/)."
+          "title": "Where it plays",
+          "body": "Sits on top of any clip in CapCut, Premiere, DaVinci Resolve or Final Cut, with no green screen."
         },
         {
-          "title": "No general video generation",
-          "body": "Vibe Motion makes overlays and motion graphics to place on footage you already shot. It does not write scripts or generate long videos from scratch."
-        },
-        {
-          "title": "Check the licence of what you upload",
-          "body": "Overlays built with images or logos you supply need the rights to those assets. The [terms page](/terms/) states how uploads, outputs and third-party rights are handled."
+          "title": "After the export",
+          "body": "Bring it into your edit and it composites straight on the footage."
         }
       ]
     },
     {
-      "id": "closing",
-      "title": "Make a motion graphic now",
-      "body": "Describe the clip and watch it render in your browser."
-    },
-    {
-      "id": "why-this-tool",
-      "title": "Built for the edit, not the render farm",
-      "body": "Two things separate this tool from the alternatives: the free path costs nothing because it runs locally, and the paid path exists only for effects a device cannot draw. What each plan covers is on the [pricing page](/pricing/).",
+      "id": "what-it-is-for",
+      "title": "What it is for",
+      "body": "One overlay layer: subscribe reminders, lower thirds, end cards, logo reveals, title pops.",
       "items": [
         {
-          "title": "Transparent by default",
-          "body": "Every export carries an alpha channel, so the overlay drops onto a timeline without keying out a background colour first."
+          "title": "Subscribe reminders",
+          "body": "A button that points at the channel name you type."
         },
         {
-          "title": "No template shop to browse",
-          "body": "You describe the motion instead of scrolling a library, which suits an edit that needs one specific bar or button rather than a stock pack."
+          "title": "Lower thirds",
+          "body": "A name and role over the footage."
+        },
+        {
+          "title": "End cards",
+          "body": "A closing message on the last frames."
+        },
+        {
+          "title": "Logo reveals",
+          "body": "A wordmark animation over your own footage."
+        },
+        {
+          "title": "Title pops",
+          "body": "A headline and subline for a new episode."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Is Vibe Motion free to use?",
-      "answer": "Yes — the free result runs in your own browser with no sign-up and no daily count. You describe the clip, it renders on your device, and you download it. Paid plans add clean 1080p exports without a watermark."
+      "question": "Is this an AI video generator?",
+      "answer": "No general video generation. Vibe Motion makes overlays and motion graphics to place on footage you already shot."
     },
     {
-      "question": "Do I need After Effects or any editing software?",
-      "answer": "No. Describe the clip here and export it; then drag the file onto the timeline in whatever editor you already use. Nothing to install, no plugins, no project files to set up."
+      "question": "How big is the file?",
+      "answer": "A three-second 1920x1080 WebM with a transparent alpha channel is typically under 2MB."
     },
     {
-      "question": "What kinds of motion graphics can I make?",
-      "answer": "Short overlays: subscribe buttons, like animations, streamer alerts, lower thirds, countdowns, progress bars and emoji reactions. Anything that sits on top of your footage and animates for a few seconds."
+      "question": "What do the presets do?",
+      "answer": "Each preset fills the preview with a different starting motion: subscribe, lower third, title pop, logo reveal and thanks card."
     },
     {
-      "question": "Do you keep my files?",
-      "answer": "The free result never leaves your device. If you choose a cloud render, your description is sent to our server for that render only. See the [privacy policy](/privacy/) for how long anything is stored."
-    },
-    {
-      "question": "Can I use the clips in monetized videos?",
-      "answer": "Overlays you generate are yours to use in your videos. If your description includes someone else's artwork or music, you need the rights to that material. Full terms are on the [terms page](/terms/)."
-    },
-    {
-      "question": "Is Vibe Motion really free to use?",
-      "answer": "Yes. The free tool runs on your own device with no sign-up and no daily limit, and your file is never uploaded. Cloud renders, which handle harder effects, are sold on the paid plans only."
-    },
-    {
-      "question": "Does the export have a transparent background?",
-      "answer": "Yes. Exports carry an alpha channel, so the overlay sits on your footage with no background box. You can then place the clip on an upper track in DaVinci Resolve, CapCut or Premiere Pro and position it."
-    },
-    {
-      "question": "Do I need an account or a watermark on the free results?",
-      "answer": "No account is needed for the free path, and device-rendered results come out clean without a watermark."
-    },
-    {
-      "question": "Who owns the overlays I make?",
-      "answer": "You keep the overlays you create and may use them in your videos and client work. You are responsible for the rights to any image or logo you supply, and outputs are marked as AI-generated where shown."
-    },
-    {
-      "question": "What is the difference between this and an AI video generator?",
-      "answer": "An AI video generator writes whole scenes from a prompt. Vibe Motion makes the short overlay layer that sits on footage you already shot."
-    },
-    {
-      "question": "How do I report a wrong result or ask about a plan?",
-      "answer": "Use the message form on the [contact page](/contact/) and include the input you used with the result you expected."
+      "question": "How long is the clip?",
+      "answer": "Three seconds."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "FAQPage",
+    "mainEntity": [
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://site.example/#software",
-        "name": "Vibe Motion",
-        "url": "https://site.example/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "description": "Vibe Motion turns a sentence into a transparent motion graphics clip you can drop straight into your timeline. Free to try in your browser, no sign-up needed.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+        "@type": "Question",
+        "name": "Is this an AI video generator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No general video generation. Vibe Motion makes overlays and motion graphics to place on footage you already shot."
         }
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is Vibe Motion free to use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes — the free result runs in your own browser with no sign-up and no daily count. You describe the clip, it renders on your device, and you download it. Paid plans add clean 1080p exports without a watermark."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need After Effects or any editing software?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Describe the clip here and export it; then drag the file onto the timeline in whatever editor you already use. Nothing to install, no plugins, no project files to set up."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What kinds of motion graphics can I make?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Short overlays: subscribe buttons, like animations, streamer alerts, lower thirds, countdowns, progress bars and emoji reactions. Anything that sits on top of your footage and animates for a few seconds."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you keep my files?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The free result never leaves your device. If you choose a cloud render, your description is sent to our server for that render only. See the privacy policy for how long anything is stored."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use the clips in monetized videos?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Overlays you generate are yours to use in your videos. If your description includes someone else's artwork or music, you need the rights to that material. Full terms are on the terms page."
-            }
-          }
-        ]
+        "@type": "Question",
+        "name": "How big is the file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A three-second 1920x1080 WebM with a transparent alpha channel is typically under 2MB."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do the presets do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each preset fills the preview with a different starting motion: subscribe, lower third, title pop, logo reveal and thanks card."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long is the clip?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Three seconds."
+        }
       }
     ]
   }
