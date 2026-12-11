@@ -1,5 +1,5 @@
 {
-  "title": "How to Add Motion Graphics to a Video",
+  "title": "Video Overlay Generator: How to Add Motion Graphics to a Video",
   "description": "How to add motion graphics to a video: turn text to motion graphics as a transparent overlay, export WebM or MP4, and stack it on your timeline.",
   "h1": "How to Add Motion Graphics to a Video",
   "heroText": "How to add motion graphics to a video without rebuilding the clip: make a short overlay on this page, export it, and stack it above your footage. Text to motion graphics starts in the generator below.",
@@ -11,41 +11,41 @@
     },
     {
       "label": "How it works",
-      "href": "/transparent-overlay/#video-overlay-generator"
+      "href": "/transparent-overlay/#how-it-works"
     },
     {
       "label": "See examples",
-      "href": "/transparent-overlay/#step-export"
+      "href": "/transparent-overlay/#examples"
     }
   ],
   "sections": [
     {
-      "id": "overlay-not-full-video",
+      "id": "video-overlay-generator",
       "title": "You are adding an overlay, not a whole video",
       "body": "How to add motion graphics to a video means adding a layer, not replacing the footage. Text to motion graphics here is a short graphic — a lower third, badge or sticker — that sits on a track above the clip you already shot. The video underneath stays as it is. If what you wanted instead was a whole generated clip with no footage of your own, that is the other tool category — [motion graphics vs video generator](/vs/ai-video-generator/) sets the two side by side."
     },
     {
-      "id": "step-generate",
+      "id": "how-it-works",
       "title": "1. Generate your motion graphic on this page",
       "body": "Use the transparent overlay generator on this page. Type the words, pick a shape and a motion style, and preview it over sample footage. Text to motion graphics is that loop: words in, an animated graphic out, still on this page."
     },
     {
-      "id": "step-export",
+      "id": "examples",
       "title": "2. Export WebM (transparent) or MP4",
       "body": "Export WebM when you want a transparent background (alpha), or MP4 when you want a flat background color. WebM keeps only the graphic when your editor reads alpha. MP4 bakes in the color you pick."
     },
     {
-      "id": "step-stack",
+      "id": "formats",
       "title": "3. Stack it above the video in your editor",
       "body": "Import the file and put it on a track above your footage. With WebM alpha, the video shows through at once. With MP4, keep the flat panel as part of the design, or key out the background color. Trim the in and out so the graphic appears only for that moment."
     },
     {
-      "id": "faq-transparency",
+      "id": "add-to-video",
       "title": "Transparency or a background color",
       "body": "Choose transparency when the graphic must sit over any shot: export WebM with alpha. Choose a background color when you want a solid panel, or when the editor does not read transparent WebM: export MP4 and pick the color. The preview you approve is the file you get."
     },
     {
-      "id": "generate-now",
+      "id": "browser-and-free",
       "title": "Generate your overlay now",
       "body": "On this page, use the transparent overlay generator: after you generate, export a file with alpha and stack it on the timeline. Type your text, preview the motion, then export."
     },
