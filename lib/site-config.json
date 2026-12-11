@@ -189,12 +189,27 @@
       "copyContractRef": "copy:b2a5af01110b9148d7b370bc3e5a823e8d0c85a698c86a5380a587f139d08688",
       "verdict": "not_applicable",
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/transparent-overlay/",
+      "contentKey": "transparent-overlay",
+      "role": "tool_variant",
+      "title": "Video Overlay Generator — Free Animated Overlays",
+      "description": "Free video overlay generator: make animated transparent text and shape overlays, lower thirds and badges, then export WebM or MP4 for your editor.",
+      "index": true,
+      "navLabel": "Video overlay generator",
+      "lastModified": "2026-12-11",
+      "canonical": "/transparent-overlay/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "Video overlay generator",
+      "href": "/transparent-overlay/"
     },
     {
       "label": "Pricing",
@@ -769,6 +784,10 @@
     {
       "title": "Product",
       "links": [
+        {
+          "label": "Video overlay generator",
+          "href": "/transparent-overlay/"
+        },
         {
           "label": "Pricing",
           "href": "/pricing/"

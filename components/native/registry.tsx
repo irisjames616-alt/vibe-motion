@@ -4,6 +4,7 @@ import { HomePage } from "./HomePage";
 import { PricingPage } from "./PricingPage";
 import { ContactPage } from "./ContactPage";
 import { LegalPage } from "./LegalPage";
+import { TransparentOverlayPage } from "./TransparentOverlayPage";
 
 export type NativeRouteKey =
   | "/"
@@ -12,7 +13,8 @@ export type NativeRouteKey =
   | "/privacy/"
   | "/terms/"
   | "/cookies/"
-  | "/refund/";
+  | "/refund/"
+  | "/transparent-overlay/";
 
 export type NativeRouteComponent = ComponentType<NativePageProps>;
 
@@ -24,6 +26,7 @@ export const nativeRoutes: Record<NativeRouteKey, NativeRouteComponent> = {
   "/terms/": LegalPage,
   "/cookies/": LegalPage,
   "/refund/": LegalPage,
+  "/transparent-overlay/": TransparentOverlayPage,
 };
 
 export default nativeRoutes;
