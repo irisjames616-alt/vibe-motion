@@ -52,7 +52,7 @@
     {
       "id": "common-mistakes",
       "title": "Common mistakes",
-      "body": "Reaching for a green screen habit when the file is already transparent: a WebM with alpha needs no keying, so place it directly above the footage. Baking the background into the graphic when it must sit over any shot: choose transparency when you export, not a color you have to remove later. Placing the graphic on a track under the footage instead of above it: an overlay on a lower track is hidden by the clip above it, so keep it on a track above your footage."
+      "body": "Reaching for a green screen habit when the file is already transparent: a WebM with alpha needs no keying, so place it directly above the footage. Baking the background into the graphic when it must sit over any shot: choose transparency when you export, not a color you have to remove later. Placing the graphic on a track under the footage instead of above it: an overlay on a lower track is hidden by the clip above it, so keep it on a track above your footage. Exporting at a frame rate that does not match your sequence: an overlay rendered at a different rate can stutter once it is stacked, so match the sequence settings in your editor. Stretching the export far past its size: the file comes out at 1920x1080 for 16:9, so pick the aspect you will actually use or scale sparingly, or the graphic softens."
     },
     {
       "id": "add-to-video",
@@ -81,6 +81,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "How do I add motion graphics to a video?",
+      "answer": "Make the graphic with the generator on this page, export WebM with a transparent alpha channel (or MP4 with a flat background color), import the file into CapCut, Premiere, DaVinci Resolve or Final Cut, and place it on a track above your footage — then trim the in and out points so it appears only for that moment."
+    },
     {
       "question": "Which export format should I choose?",
       "answer": "Choose WebM if your editor reads alpha and you want a genuinely transparent overlay. Choose MP4 if you want a flat background color behind the graphic, or if your editor does not support transparent WebM."
