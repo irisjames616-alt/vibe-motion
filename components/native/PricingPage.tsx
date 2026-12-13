@@ -101,11 +101,13 @@ export function PricingPage({ content, config }: NativePageProps) {
           </div>
         </section>
 
-      {/* The approved "opening" section ("Which plan is for you") renders once, as the hero's lede,
-          so the frozen #opening anchor exists on the page; the tables carry the facts that follow. */}
-      <Section id="opening" title={sections.find((x) => x.id === "opening")?.title ?? ""}>
-        <p><LinkBody body={sections.find((x) => x.id === "opening")?.body ?? ""} /></p>
-      </Section>
+        {/* The approved "opening" section ("Which plan is for you") renders once, as the hero's lede,
+            so the frozen #opening anchor exists on the page; the tables carry the facts that follow.
+            It is a reading section (aria-labelledby + data-reading) inside the hero's container, so the
+            page carries three of them and the "On this page" index holds the prose to the left. */}
+        <Section id="opening" title={sections.find((x) => x.id === "opening")?.title ?? ""} className="vm-opening">
+          <p><LinkBody body={sections.find((x) => x.id === "opening")?.body ?? ""} /></p>
+        </Section>
 
       <section id="plans" className="section vm-plans" aria-labelledby="vm-plans-h">
           <div className="container">
@@ -115,6 +117,29 @@ export function PricingPage({ content, config }: NativePageProps) {
                 <LinkBody body={sections.find((x) => x.id === "plans")?.body ?? ""} />
               </p>
             </div>
+
+            {/* The plan map: a diagram drawn in code, so the run of text under "Plans and billing"
+                opens on a picture of what the visitor is deciding between (post-launch). */}
+            <ul className="vm-plan-map">
+              {PLANS.map((plan) => {
+                const map = sections.find((x) => x.id === "plans")?.planMap;
+                return (
+                  <li key={plan.id} className={plan.recommended ? "is-recommended" : ""}>
+                    <span className="vm-plan-map-name">
+                      {plan.recommended && s.pricingRecommended ? (
+                        <span className="vm-plan-map-badge">{s.pricingRecommended}</span>
+                      ) : null}
+                      {plan.name}
+                    </span>
+                    <span className="vm-plan-map-price">
+                      <strong className="tabular">{plan.price}</strong>
+                      {plan.period ? <span>{plan.period}</span> : null}
+                    </span>
+                    <span className="vm-plan-map-renders">{map?.[plan.id as keyof typeof map]}</span>
+                  </li>
+                );
+              })}
+            </ul>
 
             <ul className="vm-plan-grid">
               {PLANS.map((plan) => (
@@ -220,7 +245,7 @@ export function PricingPage({ content, config }: NativePageProps) {
               <ul>
                 <li><strong>Free</strong> — $0 on your own device, no sign-up, no cap.</li>
                 <li><strong>Starter Pack</strong> — $7.99 once for 20 cloud renders that never expire.</li>
-                <li><strong>Creator</strong> — $9 a month for 30 cloud renders, cancel any time.</li>
+                <li><strong>Creator</strong> — 30 cloud renders a month, cancel any time.</li>
                 <li><strong>Studio</strong> — $19 a month for 60 cloud renders.</li>
               </ul>
             </>
