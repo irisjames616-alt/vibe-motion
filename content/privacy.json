@@ -2,7 +2,7 @@
   "title": "Privacy Policy — Vibe Motion",
   "description": "What Vibe Motion collects, where free results are made on your device, how long cloud files are kept, and how to ask for deletion.",
   "h1": "Privacy Policy — Vibe Motion",
-  "heroText": "This page explains what Vibe Motion stores and what never leaves your device. The short version: free results are made on your own device and are never uploaded, while a cloud render sends your input to the site's server.",
+  "heroText": "This page explains what Vibe Motion stores and what never leaves your device. Free results are made on your own device and are never uploaded.",
   "ctas": [
     {
       "label": "Read the terms",
@@ -28,7 +28,7 @@
       "items": [
         {
           "title": "Files and prompts you send",
-          "body": "Free results are made on your own device, so that file never reaches the site. A cloud render sends your input to the site's server to be processed."
+          "body": "Free results are made on your own device, so that file never reaches the site."
         },
         {
           "title": "Account and purchase records",
@@ -91,11 +91,11 @@
       "items": [
         {
           "title": "Free results on your device",
-          "body": "Free results are made on your own device. That file is never uploaded."
+          "body": "Free results are made on your own device, and that file never reaches the site."
         },
         {
           "title": "Cloud renders",
-          "body": "A cloud render sends your input to the site's server so the render can be made there."
+          "body": "A cloud render sends your input to the site's server to be processed."
         }
       ]
     },

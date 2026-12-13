@@ -719,6 +719,17 @@
 .vm-page-ctas {
   margin-top: 28px;
 }
+/* One group, one width: at the narrow viewport the stacked buttons fill the column. */
+@media (max-width: 900px) {
+  .vm-page-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vm-page-ctas .btn {
+    width: 100%;
+  }
+}
+
 .vm-notice {
   margin-top: 24px;
   max-width: var(--measure);
@@ -1114,9 +1125,36 @@
 
 /* ── legal document ────────────────────────────────────────── */
 .vm-doc {
-  max-width: 760px;
-  margin-inline: auto;
   padding-bottom: var(--section-gap);
+}
+
+@media (max-width: 1099px) {
+  /* Under the two-part grid the index drops out of the flow: the prose keeps
+     its reading measure, centred in the container on its own. */
+  .vm-doc-index {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  /* A long read is two parts: the prose at one measure and the page's own index beside it, so the column is never
+     half a screen of empty space (post-launch: the reading sections sat at 594px with nothing to their right). */
+  .vm-doc {
+    display: grid;
+    grid-template-columns: minmax(0, 594px) minmax(16rem, 1fr);
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+  .vm-doc > .vm-doc-section {
+    grid-column: 1;
+  }
+  .vm-doc-index {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 96px;
+    min-width: 0;
+  }
 }
 .vm-doc-section {
   padding-top: 40px;

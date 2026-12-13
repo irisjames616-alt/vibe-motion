@@ -79,7 +79,7 @@
     {
       "id": "cost-and-render",
       "title": "Cost and render time compared",
-      "body": "The two categories differ structurally in how they run, and that shows up in what you wait for. A browser-side tool renders your clip instantly as a preview in front of you — no queue, no round trip. A cloud video generator sends your prompt off to a data centre, generates, and returns when it is done. Plan-level costs for Vibe Motion are written out on the [pricing page](/pricing/); a video generator's cost is its own subscription, separate from anything here.",
+      "body": "The two categories differ structurally in how they run, and that shows up in what you wait for. A browser-side tool renders your clip instantly as a preview in front of you — no queue, no round trip. A cloud video generator sends your prompt off to a data centre, generates, and returns when it is done. See the [pricing page](/pricing/); a video generator's cost is its own subscription, separate from anything here.",
       "items": [
         {
           "title": "Motion graphics generator",
@@ -129,7 +129,7 @@
     },
     {
       "question": "Can a motion graphics generator make a full video?",
-      "answer": "No. It produces short graphics such as subscribe buttons, lower thirds and notifications, not a finished video segment."
+      "answer": "No. It produces motion graphics like a subscription reminder, an on-screen caption or a lower third — not a finished video segment."
     },
     {
       "question": "Which is cheaper and faster?",
