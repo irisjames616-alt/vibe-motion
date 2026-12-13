@@ -19,7 +19,7 @@
     {
       "id": "who-holds-your-data",
       "title": "Who holds your data",
-      "body": "The site is run by its owner, who also answers messages sent from the [contact page](/contact/). There is no support team, data officer or parent company: one person reads the messages and holds the account records."
+      "body": "The site is run by its owner, who also answers messages sent from the [contact page](/contact/). A cloud render sends your input to the site's server, where the render is made and the input processed. There is no support team, data officer or parent company: one person reads the messages and holds the account records."
     },
     {
       "id": "what-is-collected",
@@ -95,7 +95,7 @@
         },
         {
           "title": "Cloud renders",
-          "body": "A cloud render sends your input to the site's server to be processed."
+          "body": "Sent for the cloud render described under [who holds your data](/privacy/#who-holds-your-data), where the render is made and the input processed."
         }
       ]
     },
