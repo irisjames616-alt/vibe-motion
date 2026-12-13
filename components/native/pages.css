@@ -1056,9 +1056,14 @@
 /* ── contact ───────────────────────────────────────────────── */
 .vm-contact-grid {
   display: grid;
-  grid-template-columns: minmax(280px, 1.2fr) minmax(240px, 0.8fr);
+  /* The short part leads above the long one, so the form keeps its readable measure and
+     nothing leaves a 1.5-screen empty column beside it (post-launch). */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 4vw, 56px);
   align-items: start;
+}
+.vm-contact-form-wrap {
+  max-width: 650px;
 }
 .vm-contact-form-wrap h2,
 .vm-contact-aside h2 {
@@ -1117,11 +1122,7 @@
   color: var(--text-muted);
   font-size: 15px;
 }
-@media (max-width: 860px) {
-  .vm-contact-grid {
-    grid-template-columns: 1fr;
-  }
-}
+
 
 /* ── legal document ────────────────────────────────────────── */
 .vm-doc {
@@ -1207,6 +1208,41 @@
   margin: 8px 0 0;
   color: var(--text-muted);
   font-size: 15px;
+}
+
+/* ── Plan map: the diagram under "Plans and billing", on one line per plan ── */
+.vm-plan-map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: var(--space-m-l) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--line, color-mix(in srgb, currentColor 16%, transparent));
+}
+.vm-plan-map > li {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1.1fr) minmax(8rem, auto) minmax(0, 2fr);
+  align-items: baseline;
+  gap: var(--space-s);
+  padding-block: var(--space-2xs);
+  border-block-end: 1px solid var(--line, color-mix(in srgb, currentColor 10%, transparent));
+}
+.vm-plan-map > li:last-child { border-block-end: 0; }
+.vm-plan-map-name { font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs); }
+.vm-plan-map-badge {
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent, currentColor);
+}
+.vm-plan-map-price { display: flex; align-items: baseline; gap: var(--space-2xs); font-size: var(--step--1); }
+.vm-plan-map-price strong { font-size: var(--step-1); }
+.vm-plan-map-renders { color: var(--text-muted, inherit); }
+.vm-plan-map > li.is-recommended { background: color-mix(in srgb, var(--accent, currentColor) 7%, transparent); }
+@media (max-width: 720px) {
+  .vm-plan-map > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
 }
 
 /* ── close ─────────────────────────────────────────────────── */

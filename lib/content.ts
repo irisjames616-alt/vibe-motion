@@ -63,6 +63,10 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Pricing page only: the plan map diagram's per-plan one-line summary,
+   *  keyed by plan id, so the figure under "Plans and billing" carries the
+   *  same wording as the cards. */
+  planMap?: Record<string, string>;
 };
 
 /** What a native page component receives from PageRenderer. */
