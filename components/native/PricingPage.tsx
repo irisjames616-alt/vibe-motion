@@ -2,7 +2,7 @@
 
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { Section } from "@/components/Layout";
+import { Faq, Section } from "@/components/Layout";
 import { LinkBody } from "./LinkBody";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 
@@ -204,16 +204,13 @@ export function PricingPage({ content, config }: NativePageProps) {
           title={sections.find((x) => x.id === "faq")?.title ?? "Billing questions"}
           lead={sections.find((x) => x.id === "faq")?.body ?? ""}
         >
-          <dl className="vm-faq-list">
-            {faq.map((item) => (
-              <div key={item.question} className="vm-faq-item">
-                <dt>{item.question}</dt>
-                <dd>
-                  <LinkBody body={item.answer} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <Faq
+            items={faq.map((item) => ({
+              question: item.question,
+              answer: <LinkBody body={item.answer} />,
+              key: item.question,
+            }))}
+          />
         </Section>
       </main>
       <SiteFooter config={config} />
