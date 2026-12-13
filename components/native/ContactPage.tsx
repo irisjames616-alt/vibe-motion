@@ -168,6 +168,9 @@ export function ContactPage({ content, config }: NativePageProps) {
 
             <aside className="vm-contact-aside" aria-label={s.contactRoutesTitle}>
               <h2>{s.contactRoutesTitle}</h2>
+              {/* The only place the owner reads messages is said, beside the
+                  form the visitor writes it in. */}
+              <p className="vm-aside-claim">Messages are read by the site owner, who runs Vibe Motion alone.</p>
               {sections.map((section) => (
                 <div
                   key={section.id}

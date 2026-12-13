@@ -2,6 +2,7 @@
 
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { Section } from "@/components/Layout";
 import { LinkBody } from "./LinkBody";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 
@@ -93,16 +94,9 @@ export function PricingPage({ content, config }: NativePageProps) {
 
       {/* The approved "opening" section ("Which plan is for you") renders once, as the hero's lede,
           so the frozen #opening anchor exists on the page; the tables carry the facts that follow. */}
-      <section id="opening" className="section vm-section" aria-labelledby="vm-opening-h">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="vm-opening-h">{sections.find((x) => x.id === "opening")?.title ?? ""}</h2>
-            <p>
-              <LinkBody body={sections.find((x) => x.id === "opening")?.body ?? ""} />
-            </p>
-          </div>
-        </div>
-      </section>
+      <Section id="opening" title={sections.find((x) => x.id === "opening")?.title ?? ""}>
+        <p><LinkBody body={sections.find((x) => x.id === "opening")?.body ?? ""} /></p>
+      </Section>
 
       <section id="plans" className="section vm-plans" aria-labelledby="vm-plans-h">
           <div className="container">
@@ -203,28 +197,24 @@ export function PricingPage({ content, config }: NativePageProps) {
             </section>
           ))}
 
-        <section id="faq" className="section vm-faq" aria-labelledby="vm-pricing-faq-h">
-          <div className="container">
-            <div className="section-head">
-              <h2 id="vm-pricing-faq-h">
-                {sections.find((x) => x.id === "faq")?.title ?? "Billing questions"}
-              </h2>
-              <p>
-                <LinkBody body={sections.find((x) => x.id === "faq")?.body ?? ""} />
-              </p>
-            </div>
-            <dl className="vm-faq-list">
-              {faq.map((item) => (
-                <div key={item.question} className="vm-faq-item">
-                  <dt>{item.question}</dt>
-                  <dd>
-                    <LinkBody body={item.answer} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        {/* A reading section: the framework's Section sets the prose and the questions in an 80ch column with the
+            page's own index in the width beside it, so the right of the screen is never left empty. */}
+        <Section
+          id="faq"
+          title={sections.find((x) => x.id === "faq")?.title ?? "Billing questions"}
+          lead={sections.find((x) => x.id === "faq")?.body ?? ""}
+        >
+          <dl className="vm-faq-list">
+            {faq.map((item) => (
+              <div key={item.question} className="vm-faq-item">
+                <dt>{item.question}</dt>
+                <dd>
+                  <LinkBody body={item.answer} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
       </main>
       <SiteFooter config={config} />
     </>

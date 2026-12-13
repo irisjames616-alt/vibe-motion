@@ -98,6 +98,20 @@ export function LegalPage({ content, config, route }: LegalPageProps) {
               </dl>
             </section>
           ) : null}
+
+          {/* The page's own index sits in the width beside the prose, so a
+              reading section never leaves the half of the screen to its right
+              empty (post-launch: the copy column ran alone at 594px). */}
+          <nav className="vm-doc-index" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              {sections.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`}>{section.title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
 
         {route?.lastModified ? (

@@ -1,5 +1,6 @@
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { Faq, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { LinkBody } from "./LinkBody";
 import "./pages.css";
@@ -47,10 +48,11 @@ export function VsAiVideoGeneratorPage({ content, config, route }: NativePagePro
           </div>
         </section>
 
-        <div className="container vm-doc">
+        {/* The document body is a reading section: the framework's Section gives it an 80ch measure with the
+            page's index in the width beside it, so no half of the screen is left empty. */}
+        <div className="container">
           {sections.map((section) => (
-            <section key={section.id} id={section.id} className="vm-doc-section">
-              <h2>{section.title}</h2>
+            <Section key={section.id} id={section.id} title={section.title}>
               {section.body ? <p>{renderBody(section.body)}</p> : null}
               {section.items && section.items.length > 0 ? (
                 <ul className="vm-item-list">
@@ -62,21 +64,13 @@ export function VsAiVideoGeneratorPage({ content, config, route }: NativePagePro
                   ))}
                 </ul>
               ) : null}
-            </section>
+            </Section>
           ))}
 
           {faq.length > 0 ? (
-            <section className="vm-doc-section" aria-label={s.faqTitle}>
-              <h2>{s.faqTitle}</h2>
-              <dl className="vm-faq-list">
-                {faq.map((item) => (
-                  <div key={item.question} className="vm-faq-item">
-                    <dt>{item.question}</dt>
-                    <dd>{renderBody(item.answer)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
+            <Section title={s.faqTitle}>
+              <Faq items={faq.map((item) => ({ question: item.question, answer: renderBody(item.answer) }))} />
+            </Section>
           ) : null}
 
           <section className="vm-doc-section">
