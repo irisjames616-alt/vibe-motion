@@ -40,6 +40,21 @@
       "body": "Import the file and put it on a track above your footage. With WebM alpha, the video shows through at once. With MP4, keep the flat panel as part of the design, or key out the background color. Trim the in and out so the graphic appears only for that moment."
     },
     {
+      "id": "how-to-walkthrough",
+      "title": "How to add motion graphics to a video, step by step",
+      "body": "Three steps take you from this page to a graphic sitting over your footage: (1) make the graphic on this page — type the words, pick a shape and a motion style, then preview it over sample footage with the [transparent overlay generator](/); (2) export the file — WebM with alpha when the graphic must sit over any shot, MP4 with a flat background color when your editor does not read transparent WebM; (3) import it into your editor and stack it on a track above your footage, then trim the in and out points so it appears only for that moment."
+    },
+    {
+      "id": "editors",
+      "title": "Where the layer sits in each editor",
+      "body": "CapCut: put the file on a track above your clip in the timeline — alpha WebM shows through immediately. Adobe Premiere Pro: place it on V2 or higher and leave the track blend mode on Normal; if you exported MP4, keep the flat panel as part of the design or key out the background color. DaVinci Resolve: drop it on a track above the footage on the Edit page and set the clip's Alpha Mode to Pre-multiplied for WebM; an MP4 needs its background keyed out or the panel kept. Final Cut Pro: drag it above the storyline so it becomes a connected clip; alpha WebM shows through at once, and an MP4 keeps its flat background unless you key it. In every editor the one rule is the same: the file that already carries alpha shows through immediately, while an MP4 needs the flat panel kept or the background keyed out. The [whole comparison of the two tool categories](/vs/ai-video-generator/) explains why this file is an overlay and not a generated clip."
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes",
+      "body": "Reaching for a green screen habit when the file is already transparent: a WebM with alpha needs no keying, so place it directly above the footage. Baking the background into the graphic when it must sit over any shot: choose transparency when you export, not a color you have to remove later. Placing the graphic on a track under the footage instead of above it: an overlay on a lower track is hidden by the clip above it, so keep it on a track above your footage."
+    },
+    {
       "id": "add-to-video",
       "title": "Transparency or a background color",
       "body": "Choose transparency when the graphic must sit over any shot: export WebM with alpha. Choose a background color when you want a solid panel, or when the editor does not read transparent WebM: export MP4 and pick the color. The preview you approve is the file you get."
