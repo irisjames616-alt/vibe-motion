@@ -71,24 +71,33 @@ export function PricingPage({ content, config }: NativePageProps) {
       <main id="vm-main" className="vm-main">
         <section className="vm-page-hero">
           <div className="container">
-            <h1>{content.h1}</h1>
-            <p className="vm-page-lede">
-              <LinkBody body={content.heroText ?? ""} />
-            </p>
-            <div className="row vm-page-ctas">
-              {ctas.map((cta) => (
-                <a
-                  key={cta.label}
-                  className={cta.primary ? "btn btn--primary" : "btn btn--secondary"}
-                  href={cta.href}
-                >
-                  {cta.label}
-                </a>
-              ))}
+            {/* The kit's `ss-body` aside keeps the right half of the first screen from standing empty:
+                the lede keeps its reading measure on the left, the plan's own actions and the free-path
+                notice fill the width beside it (post-launch: 607px of the hero was blank on the right). */}
+            <div className="ss-body" data-aside="">
+              <div>
+                <h1>{content.h1}</h1>
+                <p className="vm-page-lede">
+                  <LinkBody body={content.heroText ?? ""} />
+                </p>
+              </div>
+              <aside className="vm-hero-aside">
+                <div className="row vm-page-ctas">
+                  {ctas.map((cta) => (
+                    <a
+                      key={cta.label}
+                      className={cta.primary ? "btn btn--primary" : "btn btn--secondary"}
+                      href={cta.href}
+                    >
+                      {cta.label}
+                    </a>
+                  ))}
+                </div>
+                <p className="vm-notice" role="status">
+                  {s.pricingNotice}
+                </p>
+              </aside>
             </div>
-            <p className="vm-notice" role="status">
-              {s.pricingNotice}
-            </p>
           </div>
         </section>
 
@@ -203,6 +212,19 @@ export function PricingPage({ content, config }: NativePageProps) {
           id="faq"
           title={sections.find((x) => x.id === "faq")?.title ?? "Billing questions"}
           lead={sections.find((x) => x.id === "faq")?.body ?? ""}
+          /* The billing answers read beside the figures they answer for, so the section never
+             leaves the half of the screen to its right empty (post-launch: 607px stood blank). */
+          aside={
+            <>
+              <h3>At a glance</h3>
+              <ul>
+                <li><strong>Free</strong> — $0 on your own device, no sign-up, no cap.</li>
+                <li><strong>Starter Pack</strong> — $7.99 once for 20 cloud renders that never expire.</li>
+                <li><strong>Creator</strong> — $9 a month for 30 cloud renders, cancel any time.</li>
+                <li><strong>Studio</strong> — $19 a month for 60 cloud renders.</li>
+              </ul>
+            </>
+          }
         >
           <Faq
             items={faq.map((item) => ({
