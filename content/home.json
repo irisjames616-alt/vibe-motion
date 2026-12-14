@@ -182,22 +182,46 @@
       ],
       "table": {
         "caption": "What each overlay is for — and what the tool makes for it.",
-        "columns": ["Overlay", "Where it sits", "What it carries"],
+        "columns": [
+          "Overlay",
+          "Where it sits",
+          "What it carries"
+        ],
         "rows": [
           {
-            "cells": ["Subscribe reminder", "Lower corner of the frame", "A button pointing at the channel name you type"]
+            "cells": [
+              "Subscribe reminder",
+              "Lower corner of the frame",
+              "A button pointing at the channel name you type"
+            ]
           },
           {
-            "cells": ["Lower third", "Lower left, over the speaker", "A name and role over the footage"]
+            "cells": [
+              "Lower third",
+              "Lower left, over the speaker",
+              "A name and role over the footage"
+            ]
           },
           {
-            "cells": ["End card", "The last frames of the clip", "A closing message"]
+            "cells": [
+              "End card",
+              "The last frames of the clip",
+              "A closing message"
+            ]
           },
           {
-            "cells": ["Logo reveal", "Anywhere over the shot", "A wordmark animation over your own footage"]
+            "cells": [
+              "Logo reveal",
+              "Anywhere over the shot",
+              "A wordmark animation over your own footage"
+            ]
           },
           {
-            "cells": ["Title pop", "Top of the frame", "A headline and subline for a new episode"]
+            "cells": [
+              "Title pop",
+              "Top of the frame",
+              "A headline and subline for a new episode"
+            ]
           }
         ]
       }
@@ -211,7 +235,22 @@
     {
       "id": "text-to-motion",
       "title": "Text to motion graphics",
-      "body": "Text to motion graphics means taking the words you want on screen and turning them into an animated graphic rather than a still caption. On this page that happens in the browser: you type the text for the overlay, add a short motion description of how it should move — pop in from the left, slide up under the name, fade and settle — press Make this clip, and an animated overlay comes out ready to download. There is no cloud render in that loop. The browser draws every frame on your own device, so the result appears without a queue or a server round trip; a cloud render is the separate path for heavier jobs, where your input is sent to the site's server for a stronger model. The plain version of that is what makes this a free ai motion graphics generator: the words plus the motion description are the whole input, and nothing is charged or counted for the render itself. Put the same input into any ai motion graphics generator and the promise is identical, so the useful difference is what the output is: a transparent WebM layer that sits on footage you already shot, not a new clip invented from a prompt. Type the text, describe the motion, and make your first clip with the [tool at the top of this page](/transparent-overlay/)."
+      "diagram": true,
+      "body": "Text to motion graphics means taking the words you want on screen and turning them into an animated graphic rather than a still caption. On this page that happens in the browser: you type the text for the overlay, add a short motion description of how it should move — pop in from the left, slide up under the name, fade and settle — press Make this clip, and an animated overlay comes out ready to download.",
+      "bodyParts": [
+        {
+          "heading": "Where the loop runs: in the browser, on this page",
+          "body": "There is no cloud render in that loop. The browser draws every frame on your own device, so the result appears without a queue or a server round trip; a cloud render is the separate path for heavier jobs, where your input is sent to the site's server for a stronger model."
+        },
+        {
+          "heading": "What makes it free",
+          "body": "The plain version of that is what makes this a free ai motion graphics generator: the words plus the motion description are the whole input, and nothing is charged or counted for the render itself. Put the same input into any ai motion graphics generator and the promise is identical, so the useful difference is what the output is: a transparent WebM layer that sits on footage you already shot, not a new clip invented from a prompt."
+        },
+        {
+          "heading": "Make your first clip",
+          "body": "Type the text, describe the motion, and make your first clip with the [tool at the top of this page](/transparent-overlay/)."
+        }
+      ]
     },
     {
       "id": "free",

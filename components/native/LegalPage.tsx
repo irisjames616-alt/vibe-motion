@@ -65,6 +65,16 @@ export function LegalPage({ content, config, route }: LegalPageProps) {
                   <LinkBody body={section.body} />
                 </p>
               ) : null}
+              {/* A long approved paragraph set as headed blocks so a reader can scan it;
+                  the heading is the copy's own phrase, the words are the copy's own. */}
+              {section.bodyParts?.map((part) => (
+                <div key={part.heading} className="section-part">
+                  {part.heading ? <h3>{part.heading}</h3> : null}
+                  <p>
+                    <LinkBody body={part.body} />
+                  </p>
+                </div>
+              ))}
               {section.items && section.items.length > 0 ? (
                 /* Each item keeps its bold lead as its own heading above a short body, so a stack of
                    long items stays scannable instead of reading as a wall of paragraphs. */
