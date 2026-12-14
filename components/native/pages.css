@@ -1122,7 +1122,25 @@
   color: var(--text-muted);
   font-size: 15px;
 }
-.ss-flow > ul li + li { margin-top: var(--space-2xs); }
+/* The aside's at-a-glance list is not the card grid (`.vm-item-list`), whose own
+   styles would leave it unspaced when read in one narrow column: each line of
+   the four plan summaries gets room to read as its own point. */
+.vm-aside-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.vm-aside-list li {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.vm-aside-list li + li {
+  margin-top: var(--space-2xs); /* ≥0.4em between the four long items */
+}
 
 
 /* ── legal document ────────────────────────────────────────── */

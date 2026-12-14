@@ -242,7 +242,7 @@ export function PricingPage({ content, config }: NativePageProps) {
           aside={
             <div className="vm-at-a-glance">
               <h3>At a glance</h3>
-              <ul className="vm-item-list vm-item-list--scan">
+              <ul className="vm-aside-list">
                 <li><p><strong>Free</strong> — $0 on your own device, no sign-up, no cap.</p></li>
                 <li><p><strong>Starter Pack</strong> — $7.99 once for 20 cloud renders that never expire.</p></li>
                 <li><p><strong>Creator</strong> — 30 cloud renders a month, cancel any time.</p></li>
