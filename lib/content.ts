@@ -67,9 +67,15 @@ export type PageSection = {
    *  keyed by plan id, so the figure under "Plans and billing" carries the
    *  same wording as the cards. */
   planMap?: Record<string, string>;
-  /** Home page only: render the layered-stack figure (the copy's own words
-   *  drawn in code) under this section instead of more prose. */
+  /** A long body set as scannable blocks: an optional sub-heading and its
+   *  paragraph, same words as the approved copy — nothing dropped. */
+  bodyParts?: { heading?: string; body: string }[];
+  /** Where the section's own diagram figure goes, in content order. */
   diagram?: boolean;
+
+  /** Home page only: the pipeline diagram's stages, in order, each line a
+   *  phrase from the approved copy drawn in code. */
+  diagramStages?: { stage: string; body: string; kind: "ours" | "theirs" }[];
 };
 
 /** What a native page component receives from PageRenderer. */

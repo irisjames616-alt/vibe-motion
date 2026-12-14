@@ -698,11 +698,13 @@
   text-wrap: balance;
 }
 
+/* One reading measure and one heading measure across the page: the recipe's
+   own (544px / 68ch), so headings, body copy and the ledes all land on the
+   same right edge. No page-local width of its own. */
 .vm-main .vm-page-lede,
 .vm-main .vm-proof-lede,
-.vm-main .section-head,
 .vm-main .vm-notice {
-  max-width: min(66ch, 100%);
+  max-width: var(--measure);
 }
 .vm-page-hero {
   padding: clamp(40px, 6vw, 72px) 0 clamp(24px, 3vw, 40px);
@@ -1177,9 +1179,8 @@
     min-width: 0;
   }
 }
-.vm-doc-section {
-  padding-top: 40px;
-}
+/* Sections open with the one vertical rhythm; the doc's own top padding was
+   the 49px opening. */
 .vm-doc-section h2 {
   font-size: var(--fs-h2);
   scroll-margin-top: 88px;

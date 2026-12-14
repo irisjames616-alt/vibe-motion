@@ -112,11 +112,21 @@ export function HomePage({ route, content, config }: NativePageProps) {
             <div className="container">
               <div className="section-head">
                 <h2>{section.title}</h2>
-                {section.body ? (
-                  <p>
-                    <LinkBody body={section.body} />
-                  </p>
-                ) : null}
+                <div className="section-body">
+                  {section.body ? (
+                    <p>
+                      <LinkBody body={section.body} />
+                    </p>
+                  ) : null}
+                  {section.bodyParts?.map((part) => (
+                    <div key={part.heading} className="section-part">
+                      {part.heading ? <h3>{part.heading}</h3> : null}
+                      <p>
+                        <LinkBody body={part.body} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {section.items && section.items.length > 0 ? (

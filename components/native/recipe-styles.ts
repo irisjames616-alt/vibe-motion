@@ -177,20 +177,28 @@ table { border-collapse: collapse; width: 100%; }
   padding-inline: var(--gutter);
 }
 
+/* Long approved copy set as headed blocks so a reader can scan it: the words
+   are the copy's own, the heading is one of its own phrases. One reading
+   measure for every paragraph on the page. */
+.section-body,
+.section-part p { max-width: var(--measure); }
+
+.section-part h3 { margin-block: 1.6rem 0.4rem; }
+
+/* One vertical rhythm, from one token, everywhere: same-level sections are
+   spaced apart only by this padding-block, which carries the room above their
+   content as well as below it. Nothing else opens a section — no own margin,
+   no extra padding-block, no min-height (the room above content ran 1px, 49px
+   and 96px; the room between sections ran 94px to 618px). */
 .section { padding-block: var(--section-gap); }
-/* One vertical rhythm for same-level sections: every pair is spaced by this
-   padding alone, so no section carries its own extra margin or padding-block
-   to open it (the room above content was 65, 96 and 113px before). */
-/* Every pair of same-level sections is spaced by this one token alone. */
 .section + .section { margin-block-start: 0; }
-/* The close ("Back to the tool") is the last section of its page, not a pair — it carries
-   no gap of its own, so the room above it comes from the section before it, as every other
-   pair on the page does. */
-.section--tight { padding-block: 0 var(--section-gap); }
-/* The proof band sits between the hero and the first section, so it takes part in the same
-   spacing above (no own margin) and none below, where the first section's padding carries it. */
-.vm-proof { margin-block-start: 0; }
-.section + .section { margin-block-start: 0; }
+/* The one deliberate exception: the proof band sits between the hero and the
+   first section and is content, not a pair member — it keeps no top padding,
+   so the room above it comes from the hero, exactly as every other section
+   takes its room from the section before it. */
+.vm-proof { padding-block-start: 0; }
+/* Sections that open with a rule get it from this, never from their own
+   padding: one opening on the whole page. */
 .section--ruled {
   border-top: 1px solid var(--line);
 }

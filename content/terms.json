@@ -49,7 +49,16 @@
     {
       "id": "terms",
       "title": "Terms",
-      "body": "By using Vibe Motion you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use and runs on your own device; a paid plan buys cloud renders and is billed as the [pricing page](/pricing/) states. You keep the rights to the material you put into the tool and are responsible for holding them. Vibe Motion is an independent site run by its owner and is not affiliated with, sponsored by, or endorsed by any brand named in its guides or comparisons. Questions about these terms go through the [contact page](/contact/)."
+      "bodyParts": [
+        {
+          "heading": "What using it means",
+          "body": "By using Vibe Motion you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use and runs on your own device; a paid plan buys cloud renders and is billed as the [pricing page](/pricing/) states."
+        },
+        {
+          "heading": "What you keep",
+          "body": "You keep the rights to the material you put into the tool and are responsible for holding them. Vibe Motion is an independent site run by its owner and is not affiliated with, sponsored by, or endorsed by any brand named in its guides or comparisons. Questions about these terms go through the [contact page](/contact/)."
+        }
+      ]
     }
   ],
   "schema": {

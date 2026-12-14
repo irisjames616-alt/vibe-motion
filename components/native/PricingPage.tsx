@@ -184,13 +184,22 @@ export function PricingPage({ content, config }: NativePageProps) {
           .map((section) => (
             <section key={section.id} id={section.id} className="section vm-section">
               <div className="container">
-                <div className="section-head">
-                  <h2>{section.title}</h2>
+                <div className="section-body">
                   {section.body ? (
                     <p>
                       <LinkBody body={section.body} />
                     </p>
                   ) : null}
+                  {/* The long approved paragraph set as headed blocks so a reader can scan
+                      it; the heading is the copy's own phrase, the words the copy's own. */}
+                  {section.bodyParts?.map((part) => (
+                    <div key={part.heading} className="section-part">
+                      {part.heading ? <h3>{part.heading}</h3> : null}
+                      <p>
+                        <LinkBody body={part.body} />
+                      </p>
+                    </div>
+                  ))}
                 </div>
                 <div className="vm-table-wrap">
                   {section.table!.caption ? (
