@@ -1122,6 +1122,7 @@
   color: var(--text-muted);
   font-size: 15px;
 }
+.ss-flow > ul li + li { margin-top: var(--space-2xs); }
 
 
 /* ── legal document ────────────────────────────────────────── */

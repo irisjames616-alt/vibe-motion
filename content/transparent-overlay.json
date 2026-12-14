@@ -52,7 +52,14 @@
     {
       "id": "common-mistakes",
       "title": "Common mistakes",
-      "body": "Reaching for a green screen habit when the file is already transparent: a WebM with alpha needs no keying, so place it directly above the footage. Baking the background into the graphic when it must sit over any shot: choose transparency when you export, not a color you have to remove later. Placing the graphic on a track under the footage instead of above it: an overlay on a lower track is hidden by the clip above it, so keep it on a track above your footage. Exporting at a frame rate that does not match your sequence: an overlay rendered at a different rate can stutter once it is stacked, so match the sequence settings in your editor. Stretching the export far past its size: the file comes out at 1920x1080 for 16:9, so pick the aspect you will actually use or scale sparingly, or the graphic softens."
+      "body": "Reaching for a green screen habit when the file is already transparent. Five mistakes to avoid instead:",
+      "items": [
+        { "title": "Keying by hand", "body": "Keying by hand when the alpha channel is already in the file." },
+        { "title": "Baking in a background", "body": "Baking in a background instead of keeping the channel transparent." },
+        { "title": "Wrong track", "body": "Putting it on the wrong track, below the footage it should sit over." },
+        { "title": "Wrong frame rate", "body": "Exporting at the wrong frame rate." },
+        { "title": "Stretching the export", "body": "Stretching the export far past its size." }
+      ]
     },
     {
       "id": "add-to-video",

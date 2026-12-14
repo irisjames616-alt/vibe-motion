@@ -240,15 +240,15 @@ export function PricingPage({ content, config }: NativePageProps) {
           /* The billing answers read beside the figures they answer for, so the section never
              leaves the half of the screen to its right empty (post-launch: 607px stood blank). */
           aside={
-            <>
+            <div className="vm-at-a-glance">
               <h3>At a glance</h3>
-              <ul>
-                <li><strong>Free</strong> — $0 on your own device, no sign-up, no cap.</li>
-                <li><strong>Starter Pack</strong> — $7.99 once for 20 cloud renders that never expire.</li>
-                <li><strong>Creator</strong> — 30 cloud renders a month, cancel any time.</li>
-                <li><strong>Studio</strong> — $19 a month for 60 cloud renders.</li>
+              <ul className="vm-item-list vm-item-list--scan">
+                <li><p><strong>Free</strong> — $0 on your own device, no sign-up, no cap.</p></li>
+                <li><p><strong>Starter Pack</strong> — $7.99 once for 20 cloud renders that never expire.</p></li>
+                <li><p><strong>Creator</strong> — 30 cloud renders a month, cancel any time.</p></li>
+                <li><p><strong>Studio</strong> — $19 a month for 60 cloud renders.</p></li>
               </ul>
-            </>
+            </div>
           }
         >
           <Faq

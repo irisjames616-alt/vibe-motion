@@ -157,7 +157,7 @@
     {
       "id": "what-it-is-for",
       "title": "What it is for",
-      "body": "One overlay layer: subscribe reminders, lower thirds, end cards, logo reveals, title pops.",
+      "body": "One overlay layer over footage you have already shot — made in the browser and stacked above the clip.",
       "items": [
         {
           "title": "Subscribe reminders",
@@ -202,7 +202,7 @@
         },
         {
           "title": "Local download",
-          "body": "Downloaded to your device as a WebM with a transparent alpha channel."
+          "body": "The result lands in your downloads, ready to stack above your footage."
         },
         {
           "title": "Browser, not the OS",
@@ -213,7 +213,7 @@
     {
       "id": "export",
       "title": "Export",
-      "body": "Download the WebM overlay with a transparent alpha channel, at 1920x1080. It sits on top of any clip in CapCut, Premiere, DaVinci Resolve or Final Cut, without a green screen.",
+      "body": "Download it as a WebM at 1920x1080 and drop it on a track above your footage — the alpha channel carries the transparency, so the shot underneath is never touched.",
       "items": [
         {
           "title": "Format",
@@ -232,7 +232,7 @@
     {
       "id": "questions",
       "title": "Questions",
-      "body": "Most people arrive with four questions. What is it for: short overlays — subscribe reminders, lower thirds, title pops, logo reveals and end cards — placed on footage they have already shot. What comes out: a three-second WebM file with a transparent alpha channel at 1920x1080, sized to drop straight onto a track in CapCut, Premiere, DaVinci Resolve or Final Cut. Is it free: results made on your device run free with no sign-up and no daily cap, and cloud renders sit alongside them as the paid option. Where it plays: wherever an editor reads WebM, which is every timeline listed above. The fuller answers to those questions — what the plans cover, what cloud rendering adds and what each tier costs — are on the [pricing page](/pricing/), where the plans are shown."
+      "body": "Most people arrive with four questions. Is it free: results made on your device run free with no sign-up and no daily cap, and cloud renders sit alongside them as the paid option. Where it plays: wherever an editor reads WebM, which is every timeline listed above. The fuller answers to those questions — what the plans cover, what cloud rendering adds and what each tier costs — are on the [pricing page](/pricing/), where the plans are shown."
     },
     {
       "id": "back-to-tool",
