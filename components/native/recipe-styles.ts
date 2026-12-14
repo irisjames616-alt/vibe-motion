@@ -178,7 +178,19 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 .section { padding-block: var(--section-gap); }
-.section--tight { padding-block: var(--section-gap-tight); }
+/* One vertical rhythm for same-level sections: every pair is spaced by this
+   padding alone, so no section carries its own extra margin or padding-block
+   to open it (the room above content was 65, 96 and 113px before). */
+/* Every pair of same-level sections is spaced by this one token alone. */
+.section + .section { margin-block-start: 0; }
+/* The close ("Back to the tool") is the last section of its page, not a pair — it carries
+   no gap of its own, so the room above it comes from the section before it, as every other
+   pair on the page does. */
+.section--tight { padding-block: 0 var(--section-gap); }
+/* The proof band sits between the hero and the first section, so it takes part in the same
+   spacing above (no own margin) and none below, where the first section's padding carries it. */
+.vm-proof { margin-block-start: 0; }
+.section + .section { margin-block-start: 0; }
 .section--ruled {
   border-top: 1px solid var(--line);
 }

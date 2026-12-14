@@ -1,6 +1,7 @@
 import type { NativePageProps } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
+import { LayerDiagram } from "./LayerDiagram";
 import { MotionTool } from "./MotionTool";
 
 /* The home page's first screen from the design's comp: the lede, the format
@@ -121,8 +122,6 @@ export function HomePage({ route, content, config }: NativePageProps) {
               {section.items && section.items.length > 0 ? (
                 /* A list of long paragraphs reads as a wall; each item is one line a reader can scan, with
                    the full claim kept as its own sentence inside that line (nothing is dropped). */
-                /* A list of long paragraphs reads as a wall; each item is one line a reader can scan, with
-                   the full claim kept as its own sentence inside that line (nothing is dropped). */
                 <ul className="vm-item-list vm-item-list--scan">
                   {section.items.map((item) => (
                     <li key={item.title}>
@@ -169,6 +168,11 @@ export function HomePage({ route, content, config }: NativePageProps) {
                   ) : null}
                 </div>
               ) : null}
+
+              {/* The stack the copy describes, drawn in code — the visual the
+                  long prose run of this page (and the "before and after") needs
+                  to break up the text. Facts come from this section's copy. */}
+              {section.diagram ? <LayerDiagram /> : null}
             </div>
           </section>
         ))}

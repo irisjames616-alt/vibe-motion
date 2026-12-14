@@ -67,6 +67,9 @@ export type PageSection = {
    *  keyed by plan id, so the figure under "Plans and billing" carries the
    *  same wording as the cards. */
   planMap?: Record<string, string>;
+  /** Home page only: render the layered-stack figure (the copy's own words
+   *  drawn in code) under this section instead of more prose. */
+  diagram?: boolean;
 };
 
 /** What a native page component receives from PageRenderer. */
