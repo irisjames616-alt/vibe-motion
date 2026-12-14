@@ -27,6 +27,9 @@ function renderSections(
     <section key={section.id} id={section.id} className="vm-doc-section">
       <h2>{section.title}</h2>
       {section.body ? <p>{renderBody(section.body)}</p> : null}
+      {section.bodyParts?.map((part, index) => (
+        <p key={index}>{renderBody(part.body)}</p>
+      ))}
       {section.items && section.items.length > 0 ? (
         <ul className="vm-item-list">
           {section.items.map((item) => (
