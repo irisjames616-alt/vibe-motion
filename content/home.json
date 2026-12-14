@@ -179,11 +179,33 @@
           "title": "Title pops",
           "body": "A headline and subline for a new episode."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each overlay is for — and what the tool makes for it.",
+        "columns": ["Overlay", "Where it sits", "What it carries"],
+        "rows": [
+          {
+            "cells": ["Subscribe reminder", "Lower corner of the frame", "A button pointing at the channel name you type"]
+          },
+          {
+            "cells": ["Lower third", "Lower left, over the speaker", "A name and role over the footage"]
+          },
+          {
+            "cells": ["End card", "The last frames of the clip", "A closing message"]
+          },
+          {
+            "cells": ["Logo reveal", "Anywhere over the shot", "A wordmark animation over your own footage"]
+          },
+          {
+            "cells": ["Title pop", "Top of the frame", "A headline and subline for a new episode"]
+          }
+        ]
+      }
     },
     {
       "id": "before-and-after",
       "title": "Before and after one clip",
+      "diagram": true,
       "body": "Take one clip you have already shot: ten seconds of a product demo with nothing on it — no button, no name, no headline. That is the before. For the after, make two small overlays and stack them on top of the same frames: a subscribe reminder in the lower corner and a lower third carrying the speaker's name and role. Both come out as separate WebM files with transparent backgrounds, so the footage shows through every pixel around them. Open your editor, drag the subscribe reminder onto a track above the clip, drop the lower third above that, and trim each one to the moment it should appear. The clip underneath never changes: not re-shot, not regenerated, not covered. The overlay is a layer added over footage you have already shot, which is why the two steps are called a before and an after rather than a re-render — the second frame is the first frame with graphics stacked over it. When you want to remove one, delete its track and the shot is back to exactly where it started."
     },
     {

@@ -109,7 +109,7 @@ export function PricingPage({ content, config }: NativePageProps) {
           <p><LinkBody body={sections.find((x) => x.id === "opening")?.body ?? ""} /></p>
         </Section>
 
-      <section id="plans" className="section vm-plans" aria-labelledby="vm-plans-h">
+      <section className="section vm-plans" aria-labelledby="vm-plans-h">
           <div className="container">
             <div className="section-head">
               <h2 id="vm-plans-h">{sections.find((x) => x.id === "plans")?.title ?? "Plans"}</h2>
