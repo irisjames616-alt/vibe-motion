@@ -285,13 +285,66 @@ async function routeApi(request, env) {
   return jsonResponse({ ok: false, error: "not_found" }, 404);
 }
 
+/* --------------------------------------------------- public asset retention
+ * Next's hashed stylesheets are immutable by name, yet a deploy that renames
+ * them leaves the old URL in a page already in a browser's memory: the request
+ * 404s, the page loses its styles, and only a reload recovers it. The public
+ * Cache API on the same Worker holds the exact bytes a 200 of that stylesheet
+ * carried, so the 404 is answered with the copy the browser asked for — only
+ * there, only in production, only for the stylesheet names the build hashes.
+ *
+ * Every response keeps the security headers this worker sets below: the copy
+ * is swapped in before those headers are applied to the returned headers.
+ * Cache availability never blocks asset delivery.
+ */
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (
+    env.SHIPSITE_ENVIRONMENT !== "production" ||
+    request.method !== "GET" ||
+    url.search ||
+    request.headers.has("Authorization") ||
+    request.headers.has("Range") ||
+    !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)
+  ) {
+    return response;
+  }
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (
+      ctx?.waitUntil &&
+      response.status === 200 &&
+      /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+      !response.headers.has("Set-Cookie") &&
+      !/private|no-store/i.test(response.headers.get("Cache-Control"))
+    ) {
+      const copy = new Response(response.clone().body, {
+        headers: {
+          "Content-Type": "text/css; charset=utf-8",
+          "Cache-Control": "public, max-age=2592000, immutable",
+          "X-Shipsite-Style": "1",
+        },
+      });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch {
+    /* Cache availability never blocks asset delivery. */
+  }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const apiResponse = await routeApi(request, env);
     if (apiResponse) return apiResponse;
-    const response = await env.ASSETS.fetch(request);
+    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
