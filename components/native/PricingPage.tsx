@@ -185,7 +185,7 @@ export function PricingPage({ content, config }: NativePageProps) {
             <section key={section.id} id={section.id} className="section vm-section">
               <div className="container">
                 <div className="section-body">
-                  {section.body ? (
+                  {section.body && section.id !== "plans" ? (
                     <p>
                       <LinkBody body={section.body} />
                     </p>
