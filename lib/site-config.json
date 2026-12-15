@@ -206,10 +206,10 @@
       "contentKey": "vs-ai-video-generator",
       "role": "compare",
       "title": "AI Motion Graphics Generator vs AI Video Generator",
-      "description": "Motion graphics generators output transparent overlay clips you stack over footage; video generators output a full clip. See the difference and pick.",
+      "description": "AI motion graphics generator vs AI video generator: what each one outputs, what you control, export and transparency, and where each fits — compared item by item, then a sample overlay you make here.",
       "index": true,
       "navLabel": "Motion graphics vs video generator",
-      "lastModified": "2026-12-11",
+      "lastModified": "2026-12-15",
       "canonical": "/vs/ai-video-generator/"
     }
   ],
