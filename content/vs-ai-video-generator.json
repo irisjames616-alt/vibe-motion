@@ -1,143 +1,245 @@
 {
   "title": "AI Motion Graphics Generator vs AI Video Generator",
-  "description": "Motion graphics generators output transparent overlay clips you stack over footage; video generators output a full clip. See the difference and pick.",
-  "h1": "AI Motion Graphics Generator vs AI Video Generator: What’s the Difference?",
-  "heroText": "One tool gives you a short clip with a transparent background that you stack over footage you already shot. The other gives you a whole finished video segment. Put both on one timeline and the difference is obvious: the overlay is a layer on top, the generated video is the picture itself.",
+  "description": "AI motion graphics generator vs AI video generator: what each one makes, what you control, and how the exports compare. See a sample overlay made on this page's tool.",
+  "h1": "AI Motion Graphics Generator vs AI Video Generator",
+  "eyebrow": "AI motion graphics generator vs AI video generator",
+  "heroText": "An ai motion graphics generator and an ai video generator solve different jobs. The first builds a graphic layer that sits over footage you already have — a lower third, a title pop, a subscribe reminder — on a transparent background. The second writes new frames and makes a whole clip from a prompt. This page compares the two directly: motion graphics vs ai video generator, and ai video generator vs motion graphics generator, so you know which one to open for the cut in front of you.",
   "ctas": [
     {
-      "label": "Try the motion graphics generator",
-      "href": "/transparent-overlay/",
+      "label": "Make a sample overlay",
+      "href": "#make-a-sample-overlay",
       "primary": true
     },
     {
-      "label": "See pricing",
-      "href": "/pricing/"
+      "label": "Open the tool",
+      "href": "/transparent-overlay/",
+      "primary": false
     }
   ],
-  "lastModified": "2026-12-13",
   "sections": [
     {
-      "id": "timeline",
-      "title": "Both on one timeline",
-      "body": "Here is the same edit with each tool's output dropped in. The footage runs on track one. The motion graphic output sits on track two, on top of it, with the picture showing through around it. The AI video generator output takes track one itself — there is nothing underneath it because it is the base video.",
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "body": "If you already have the footage, open the motion graphics generator: it makes the graphic layer that goes on top of the clip, and the clip underneath stays exactly as you shot it. If you have only a prompt and want new frames, open the ai video generator: it invents the shot itself, frame by frame, from the words you type. The two are not competing answers to one question — ai motion graphics generator vs ai video generator is really about which half of the job you have: the picture, or the words on top of it.",
+      "table": {
+        "caption": "AI motion graphics generator vs AI video generator, at a glance.",
+        "columns": [
+          "",
+          "Motion graphics generator",
+          "AI video generator"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Starts from",
+              "Footage you already shot",
+              "A prompt you type"
+            ]
+          },
+          {
+            "cells": [
+              "Makes",
+              "A graphic layer on transparency",
+              "A finished clip, background included"
+            ]
+          },
+          {
+            "cells": [
+              "You control",
+              "Text, motion description, colours, duration",
+              "The prompt, after which the frames are the model's"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "WebM with a transparent alpha channel",
+              "An opaque video file"
+            ]
+          },
+          {
+            "cells": [
+              "Change later",
+              "Edit the text and re-render, or delete the layer",
+              "Regenerate the clip"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-each-one-outputs",
+      "title": "What each one outputs",
+      "body": "A motion graphics generator outputs a layer: words and shapes animated over nothing, so every pixel around the graphic is transparent and the footage shows through. Here that layer is a WebM at 1920x1080 with a transparent alpha channel, three seconds long, ready to drop on a track above your clip. An ai video generator outputs a finished scene: background, subject and motion baked into one opaque file. Its result is the shot; a motion graphics result is a piece of type that sits over your shot. That single difference — transparency — decides what each export is for.",
       "items": [
         {
-          "title": "Motion graphics generator → track two",
-          "body": "A short transparent clip layered over footage that is already there."
+          "title": "Motion graphics output",
+          "body": "A transparent WebM layer: a lower third, title pop or subscribe reminder with no background of its own."
         },
         {
-          "title": "AI video generator → track one",
-          "body": "A full video segment that stands on its own as the picture."
+          "title": "AI video output",
+          "body": "An opaque clip: new frames with a background baked in, made from the prompt."
+        },
+        {
+          "title": "The tell",
+          "body": "Open the file and check the corners: transparency means a layer, opacity means a finished shot."
         }
       ]
     },
     {
-      "id": "what-each-outputs",
-      "title": "What each tool actually outputs",
-      "body": "A motion graphics generator produces a short graphic — a subscribe button, a lower third, a notification — usually with a transparent background. An AI video generator produces a full video clip from a prompt, and that clip is opaque from edge to edge.",
+      "id": "what-you-control",
+      "title": "What you control",
+      "body": "With a motion graphics generator the inputs stay yours all the way through: the exact text, a short motion description — pop in from the left, slide up under the name, fade and settle — the accent colour, the duration. Change one word, render again, and only that word moves. With an ai video generator you write the prompt and then wait: the model decides the composition, the lighting and the pacing, and the only way to change them is to re-roll the prompt. Control is the practical reason motion graphics wins for anything that carries a name, a price or a call to action — those must be exactly right, not approximately right.",
       "items": [
         {
-          "title": "Motion graphics generator",
-          "body": "Short graphic output: subscribe buttons, lower thirds, notifications. Transparent background so the footage behind it stays visible."
+          "title": "Text and wording",
+          "body": "Yours, character for character — a name or a price renders as typed."
         },
         {
-          "title": "AI video generator",
-          "body": "A full video clip generated from a prompt. No transparent regions — the clip is solid picture throughout."
+          "title": "Motion description",
+          "body": "Yours: a short phrase describing how the graphic should enter and settle."
+        },
+        {
+          "title": "Colour and duration",
+          "body": "Yours: the accent colour and the length of the clip, set before the render."
         }
       ]
     },
     {
-      "id": "over-footage",
-      "title": "Where motion graphics sit over footage",
-      "body": "The graphic is an overlay layer. It goes on top of existing footage inside your edit and the footage shows through the transparent parts. It never replaces the footage, and it never tries to be the footage — that is the whole point of exporting it with an alpha channel.",
+      "id": "export-and-transparency",
+      "title": "Export and transparency",
+      "body": "Transparency is what an export has to carry for the layer to work: a WebM with an alpha channel drops onto any track and the shot underneath shows through every pixel around the graphic, with no green screen and no keying. An ai video generator has no alpha channel to give you — its export is the finished frame, background included, so it can only ever replace what is on the timeline rather than sit over it. If your editor reads WebM — CapCut, Premiere, DaVinci Resolve, Final Cut — a transparent layer composites straight on the footage.",
       "items": [
         {
-          "title": "Overlay, not replacement",
-          "body": "The clip stacks on top of your timeline's base layer. Your footage keeps playing underneath."
+          "title": "Alpha channel",
+          "body": "The WebM carries transparency in the file itself; nothing to key out afterwards."
         },
         {
-          "title": "Transparency is the feature",
-          "body": "Because the background is alpha, you drop the graphic onto any shot without cutting a hole for it."
+          "title": "No green screen",
+          "body": "The graphic sits on the shot directly, because there is no background to remove."
+        },
+        {
+          "title": "What replaces what",
+          "body": "A layer is added above the timeline; an opaque clip can only sit in it as the footage itself."
         }
       ]
     },
     {
-      "id": "when-full-video",
-      "title": "When a full AI video generator is the right pick",
-      "body": "If you do not have footage yet, a full AI video generator is the right tool: your job is to generate the base video, not to decorate an existing one. Starting from a prompt and needing a finished segment is exactly what that category does. Neither tool is the wrong one here — they solve different halves of an edit.",
+      "id": "where-each-fits",
+      "title": "Where each fits",
+      "body": "Motion graphics fits over footage you are keeping: a tutorial with a callout, an episode with a lower third, a product demo with a price pop, a channel with a subscribe reminder. The clip already exists and the graphic explains it. An ai video generator fits when there is no footage at all — a concept video, a background loop, a shot you cannot film. Between the two, most editing weeks need more layers than new scenes, which is why the motion graphics generator is the one to keep open.",
       "items": [
         {
-          "title": "No footage yet",
-          "body": "You are generating the base video from a prompt. That is a video generator's job, and it does it."
+          "title": "Motion graphics fits",
+          "body": "Callouts, lower thirds, title pops, subscribe reminders — anything layered over a clip you already have."
         },
         {
-          "title": "Footage already shot",
-          "body": "You are adding a graphic on top of something that exists. That is a motion graphics generator's job."
+          "title": "AI video fits",
+          "body": "Concept shots, background loops and scenes you could not film, where there is no footage yet."
+        },
+        {
+          "title": "Both at once",
+          "body": "Generate the scene, then layer the graphics over it — the two jobs do not compete on one timeline."
         }
       ]
     },
     {
-      "id": "cost-and-render",
-      "title": "Cost and render time compared",
-      "body": "The two categories differ structurally in how they run, and that shows up in what you wait for. A browser-side tool renders your clip instantly as a preview in front of you — no queue, no round trip. A cloud video generator sends your prompt off to a data centre, generates, and returns when it is done. See the [pricing page](/pricing/); a video generator's cost is its own subscription, separate from anything here.",
-      "items": [
+      "id": "make-a-sample-overlay",
+      "title": "Make a sample overlay",
+      "body": "Reading the difference is one thing; holding the file is another. In this site's own generator you set the text, describe the motion, press Make this clip and download a WebM with a transparent alpha channel — then drop it on a track above your footage and watch the shot show through. It runs in your browser, with no sign-up and no upload, so the sample costs nothing to try.",
+      "bodyParts": [
         {
-          "title": "Motion graphics generator",
-          "body": "Browser-side rendering: instant preview in the page, no wait for a queue."
+          "heading": "What you set first",
+          "body": "The text for the graphic — a name, a headline, a call to action — then one short motion description of how it should move, then the accent colour and the length."
         },
         {
-          "title": "AI video generator",
-          "body": "Cloud generation: your prompt goes out, the clip comes back when the run finishes."
+          "heading": "What comes back",
+          "body": "A three-second WebM at 1920x1080 with a transparent alpha channel, ready to download and stack over your footage."
+        },
+        {
+          "heading": "Try it",
+          "body": "Open the [overlay generator](/transparent-overlay/) and make a sample overlay — the tool lives on its own page, and this comparison hands you straight to it."
         }
       ]
     },
     {
-      "id": "formats-and-workflow",
-      "title": "Export formats and the editing workflow",
-      "body": "A motion graphics generator exports WebM with alpha — a transparent overlay file — so it lands on a track above your footage with nothing to key out. An AI video generator exports opaque standard video formats, which fill the frame and cover whatever is under them. Both drop into DaVinci Resolve, CapCut and Premiere Pro the same way: import, drag onto the timeline. The difference is which track they belong on. Watermarked free exports and paid watermark-free exports are both handled through the plans on the [pricing page](/pricing/).",
+      "id": "faq",
+      "title": "FAQ",
+      "body": "The questions this comparison raises most often, answered against what each generator actually makes.",
       "items": [
         {
-          "title": "Motion graphics generator export",
-          "body": "WebM with alpha. Transparent overlay file — stacks on a track above your footage in DaVinci Resolve, CapCut or Premiere Pro."
+          "title": "Which one should I open first?",
+          "body": "The motion graphics generator if you have footage — most cuts need a layer over a clip that already exists. The ai video generator only if you have no footage and need the shot itself."
         },
         {
-          "title": "AI video generator export",
-          "body": "Opaque standard video formats. Solid frame — it goes on the base track, covering whatever is beneath it."
+          "title": "Can a motion graphics generator make a full video?",
+          "body": "No. It makes the graphic layer: text and shapes animated over transparency. The scene it sits on is either your own footage or something an ai video generator made."
+        },
+        {
+          "title": "Can I put a motion graphic over an AI-generated video?",
+          "body": "Yes — that is the normal stacking order. Generate the clip, then drop the transparent WebM layer on a track above it."
+        },
+        {
+          "title": "Why does transparency matter so much?",
+          "body": "It is the difference between a layer and a shot. A transparent export composites over anything; an opaque export can only be the footage itself."
+        },
+        {
+          "title": "What does this page's generator export?",
+          "body": "A WebM with a transparent alpha channel at 1920x1080, three seconds long, made in your browser with no upload."
         }
       ]
     },
     {
-      "id": "try-vibe-motion",
-      "title": "How Vibe Motion fits a real edit",
-      "body": "The fastest way to see the difference is to make one: open Vibe Motion's [motion graphics generator](/transparent-overlay/), type a prompt for a short graphic, and export it with a transparent background. Drop that clip over a shot in your editor and watch it sit on top instead of replacing the picture. The homepage — the site's [ai motion graphics generator](/) main page — explains the same idea from the other side, and its [text to motion graphics](/) section walks through it once. That is the whole workflow, and you can run it before deciding anything about plans.",
-      "items": [
-        {
-          "title": "Make one clip",
-          "body": "Open the [motion graphics generator](/transparent-overlay/), prompt a short graphic, export with a transparent background."
-        },
-        {
-          "title": "Drop it in",
-          "body": "Drag the exported clip above your footage in your editor. It stacks; the picture stays."
-        }
-      ]
+      "id": "which-one-to-open",
+      "title": "Which one to open",
+      "body": "Keep one rule on the desk: footage already shot → the motion graphics generator; no footage at all → the ai video generator. For the cut in front of you, that is almost always the first case — a layer over a clip you are keeping, exported on transparency, editable word by word. Open the tool and make the layer now.",
+      "table": {
+        "caption": "Which generator to open for the job in front of you.",
+        "columns": [
+          "The job",
+          "Open",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A name, price or callout over your clip",
+              "Motion graphics generator",
+              "Exact text, transparent layer, no re-shoot"
+            ]
+          },
+          {
+            "cells": [
+              "A lower third or title for footage you have",
+              "Motion graphics generator",
+              "Drops on a track above the shot"
+            ]
+          },
+          {
+            "cells": [
+              "A scene you never filmed",
+              "AI video generator",
+              "It writes new frames from a prompt"
+            ]
+          },
+          {
+            "cells": [
+              "A graphic over a generated scene",
+              "Both, in that order",
+              "Generate the clip, then layer the graphic"
+            ]
+          }
+        ]
+      }
     }
   ],
-  "faq": [
-    {
-      "question": "Can a video generator make transparent overlays?",
-      "answer": "No. Its output is an opaque standard video format — a solid frame with no transparent regions — so there is no alpha channel to stack over footage."
-    },
-    {
-      "question": "Can a motion graphics generator make a full video?",
-      "answer": "No. It produces motion graphics like a subscription reminder, an on-screen caption or a lower third — not a finished video segment."
-    },
-    {
-      "question": "Which is cheaper and faster?",
-      "answer": "A browser-side motion graphics generator renders an instant preview in front of you with no queue, while a cloud video generator waits on a generation run. Plan costs for Vibe Motion are on the [pricing page](/pricing/)."
-    },
-    {
-      "question": "Which do I need for adding graphics to existing footage?",
-      "answer": "The motion graphics generator. Its transparent overlay export goes on a track above your footage; a video generator's opaque clip would cover the picture instead of sitting over it."
+  "cta": {
+    "title": "Make the layer, not the scene",
+    "line": "Your own words, a short motion description, and a transparent WebM back — in this site's own generator, free in the browser.",
+    "primary": {
+      "label": "Open the overlay generator",
+      "href": "/transparent-overlay/"
     }
-  ]
+  },
+  "latestCheckedAt": "2026-11-24"
 }
