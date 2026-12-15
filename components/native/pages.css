@@ -1316,6 +1316,65 @@
   .vm-layer-diagram__step { grid-row: auto; }
 }
 
+/* ── Layer stack figures: the free/export/questions facts, drawn in code ── */
+.vm-layer-stack {
+  margin: var(--space-m-l) 0 0;
+  max-width: var(--measure);
+  padding: var(--space-s);
+  border: 1px solid var(--line, color-mix(in srgb, currentColor 16%, transparent));
+  border-radius: var(--r-panel, 10px);
+  background: var(--surface, transparent);
+}
+.vm-layer-stack__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vm-layer-stack__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding: var(--space-2xs) var(--space-s);
+  border-block-end: 1px solid var(--line, color-mix(in srgb, currentColor 10%, transparent));
+}
+.vm-layer-stack__row:last-child { border-block-end: 0; }
+.vm-layer-stack__step {
+  grid-row: span 2;
+  align-self: center;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--fs-small, 0.875rem);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted, inherit);
+}
+.vm-layer-stack__name {
+  font-weight: 600;
+  border-inline-start: 3px solid var(--line, color-mix(in srgb, currentColor 20%, transparent));
+  padding-inline-start: var(--space-s);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.vm-layer-stack__row:first-child .vm-layer-stack__name {
+  border-inline-start-color: var(--accent, currentColor);
+  background: color-mix(in srgb, var(--accent, currentColor) 7%, transparent);
+}
+.vm-layer-stack__note {
+  color: var(--text-muted, inherit);
+  font-size: var(--fs-small, 0.875rem);
+  border-inline-start: 3px solid transparent;
+  padding-inline-start: var(--space-s);
+}
+.vm-layer-stack__caption {
+  margin: var(--space-s) 0 0;
+  font-size: var(--fs-small, 0.875rem);
+  color: var(--text-muted, inherit);
+}
+@media (max-width: 720px) {
+  .vm-layer-stack__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
+  .vm-layer-stack__step { grid-row: auto; }
+  .vm-layer-stack__name,
+  .vm-layer-stack__note { border-inline-start-width: 3px; padding-inline-start: var(--space-s); }
+}
+
 /* ── close ─────────────────────────────────────────────────── */
 .vm-close {
   border-top: 1px solid var(--line);
