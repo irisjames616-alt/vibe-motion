@@ -5,6 +5,8 @@
  * with a transparent alpha channel at 1920x1080, and the editor reads it on a
  * track above the footage. */
 
+import { LinkBody } from "./LinkBody";
+
 const VARIANTS = {
   free: {
     caption:
@@ -46,7 +48,7 @@ export function LayerStack({ variant }: { variant: LayerStackVariant }) {
           <li key={row.name} className="vm-layer-stack__row">
             <span className="vm-layer-stack__step">{row.step}</span>
             <span className="vm-layer-stack__name">{row.name}</span>
-            <span className="vm-layer-stack__note">{row.note}</span>
+            <span className="vm-layer-stack__note"><LinkBody body={row.note} /></span>
           </li>
         ))}
       </ul>

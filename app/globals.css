@@ -7,6 +7,11 @@
  * escape hatch, and the small amount of layout the shell needs.
  */
 
+/* The body line height, set once in the type system: every page's recipe
+   copies --lh-body from here, so body copy gets 1.5 of air between its lines
+   whatever page, figure or stack it sits in. */
+:root { --lh-body: 1.5; }
+
 /* Smooth anchor scrolling for the in-page links the tool page ends with.
    The design asks for it; reduced motion turns it off (recipe-styles.ts). */
 @media (prefers-reduced-motion: no-preference) {
