@@ -70,8 +70,9 @@ export type PageSection = {
   /** A long body set as scannable blocks: an optional sub-heading and its
    *  paragraph, same words as the approved copy — nothing dropped. */
   bodyParts?: { heading?: string; body: string }[];
-  /** Where the section's own diagram figure goes, in content order. */
-  diagram?: boolean;
+  /** Where the section's own diagram figure goes, in content order. `"stack"`
+   *  draws the free-vs-cloud result stack instead of the editor tracks. */
+  diagram?: boolean | "stack" | "export" | "questions";
 
   /** Home page only: the pipeline diagram's stages, in order, each line a
    *  phrase from the approved copy drawn in code. */
