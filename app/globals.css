@@ -12,6 +12,29 @@
    whatever page, figure or stack it sits in. */
 :root { --lh-body: 1.5; }
 
+/* One reading rhythm for every reading block of the site (16px body at
+   1.15 on the live preview, 2026-12-14: the lines had no air between them).
+   Applied through the same token, in a cascade that precedes the site's own
+   recipe sheet (which sets --lh-body to 1.6) and its pages.css import, so the
+   single value the type system defines is what every page, figure and stack
+   renders. Headings, buttons and single-line labels keep their display
+   leading; only body reading blocks move. */
+p,
+li,
+dd,
+dt,
+figcaption,
+blockquote,
+label,
+input,
+textarea,
+select,
+legend,
+caption,
+th {
+  line-height: var(--lh-body);
+}
+
 /* Smooth anchor scrolling for the in-page links the tool page ends with.
    The design asks for it; reduced motion turns it off (recipe-styles.ts). */
 @media (prefers-reduced-motion: no-preference) {

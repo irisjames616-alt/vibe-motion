@@ -87,7 +87,8 @@ input,
 textarea,
 select,
 legend,
-caption {
+caption,
+th {
   line-height: var(--lh-body);
 }
 

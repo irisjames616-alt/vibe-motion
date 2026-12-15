@@ -677,7 +677,8 @@
 .vm-main li,
 .vm-main dd,
 .vm-main figcaption,
-.vm-main td {
+.vm-main td,
+.vm-main th {
   line-height: var(--lh-body);
 }
 
