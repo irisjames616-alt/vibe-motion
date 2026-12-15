@@ -42,7 +42,20 @@
     {
       "id": "how-to-walkthrough",
       "title": "How to add motion graphics to a video, step by step",
-      "body": "Three steps take you from this page to a graphic sitting over your footage: (1) make the graphic on this page — type the words, pick a shape and a motion style, then preview it over sample footage with the [transparent overlay generator](/); (2) export the file — WebM with alpha when the graphic must sit over any shot, MP4 with a flat background color when your editor does not read transparent WebM; (3) import it into your editor and stack it on a track above your footage, then trim the in and out points so it appears only for that moment."
+      "bodyParts": [
+        {
+          "body": "Three steps take you from this page to a graphic sitting over your footage:"
+        },
+        {
+          "body": "(1) make the graphic on this page — type the words, pick a shape and a motion style, then preview it over sample footage with the [transparent overlay generator](/);"
+        },
+        {
+          "body": "(2) export the file — WebM with alpha when the graphic must sit over any shot, MP4 with a flat background color when your editor does not read transparent WebM;"
+        },
+        {
+          "body": "(3) import it into your editor and stack it on a track above your footage, then trim the in and out points so it appears only for that moment."
+        }
+      ]
     },
     {
       "id": "editors",
