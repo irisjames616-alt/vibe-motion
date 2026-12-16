@@ -58,6 +58,25 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "Worked example: one clip, from text to timeline",
+      "body": "One clip, one layer, one run: take a ten-second product demo with no label on it and you want a subscribe reminder sliding up in the last three seconds. On the [generator on this page](/transparent-overlay/#how-it-works) type the words \"Subscribe\", describe the motion as \"slide up under the name and settle\", pick the accent colour, set three seconds, and press Make this clip. Download the WebM with a transparent alpha channel, import it into CapCut, Premiere, DaVinci Resolve or Final Cut, and place it on a track above the demo; trim the in point so it appears only in the last three seconds. The footage never changes and removing the layer is one delete.",
+      "items": [
+        {
+          "title": "What you type",
+          "body": "The words \"Subscribe\", one short motion description — \"slide up under the name and settle\" — the accent colour, and three seconds."
+        },
+        {
+          "title": "What you download",
+          "body": "A WebM with a transparent alpha channel, made in the browser with no upload."
+        },
+        {
+          "title": "What you do in the editor",
+          "body": "Place it on a track above the clip and trim the in point so it appears only for that moment."
+        }
+      ]
+    },
+    {
       "id": "editors",
       "title": "Where the layer sits in each editor",
       "body": "In every editor the one rule is the same: the file that already carries alpha shows through immediately, while an MP4 needs the flat panel kept or the background keyed out. The [whole comparison of the two tool categories](/vs/ai-video-generator/) explains why this file is an overlay and not a generated clip.",

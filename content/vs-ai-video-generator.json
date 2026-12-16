@@ -6,8 +6,8 @@
   "heroText": "An ai motion graphics generator and an ai video generator solve different jobs. The first builds a graphic layer that sits over footage you already have — a lower third, a title pop, a subscribe reminder — on a transparent background. The second writes new frames and makes a whole clip from a prompt. This page compares the two directly: motion graphics vs ai video generator, and ai video generator vs motion graphics generator, so you know which one to open for the cut in front of you.",
   "ctas": [
     {
-      "label": "Make a sample overlay",
-      "href": "#make-a-sample-overlay",
+      "label": "Make one layer here",
+      "href": "#make-one-layer-here",
       "primary": true
     },
     {
@@ -144,8 +144,8 @@
       ]
     },
     {
-      "id": "make-a-sample-overlay",
-      "title": "Make a sample overlay",
+      "id": "make-one-layer-here",
+      "title": "Make one layer here and see the difference",
       "body": "Reading the difference is one thing; holding the file is another. In this site's own generator you set the text, describe the motion, press Make this clip and download a WebM with a transparent alpha channel — then drop it on a track above your footage and watch the shot show through. It runs in your browser, with no sign-up and no upload, so the sample costs nothing to try.",
       "bodyParts": [
         {
@@ -158,7 +158,7 @@
         },
         {
           "heading": "Try it",
-          "body": "Open the [overlay generator](/transparent-overlay/) and make a sample overlay — the tool lives on its own page, and this comparison hands you straight to it."
+          "body": "Open the [overlay generator](/transparent-overlay/) and make one layer here — the tool lives on its own page, and this comparison hands you straight to it."
         }
       ]
     },

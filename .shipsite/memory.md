@@ -21,4 +21,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-15 · Body line height for A1-style reading-rhythm findings is set once via the `--lh-body` token in app/globals.css (:root, 1.5) plus one element rule (p, li, dd, dt, figcaption, blockquote, label, inputs, legend, caption, th — why: QA's re-check (A1) found 8/24 reading blocks at 1.15 line height because body copy only inherited browser/`normal` leading; the fix must live in the type system once, not as page-local overrides (no !important, no duplicated rules). (from run_efb49afc-c03)
 - 2026-12-07 · 本运行图片生成与官方媒体目录均为空，asset_plan 三个冻结槽位（guide-hero/vs-hero/about-workflow）全部走 ai-generated-original + 自包含 generated_svg 链，无 sourced 直链可填。 — why: 官方媒体发现无可达来源、image_generation:unavailable，编造 URL 会在物化时被拒；generated_svg 通道经 check_design 验证通过。 (from run_9516bb54-aff-design)
