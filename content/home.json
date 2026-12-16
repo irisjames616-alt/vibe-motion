@@ -236,7 +236,7 @@
       "id": "text-to-motion",
       "title": "Text to motion graphics",
       "diagram": true,
-      "body": "Text to motion graphics means taking the words you want on screen and turning them into an animated graphic rather than a still caption. On this page that happens in the browser: you type the text for the overlay, add a short motion description of how it should move — pop in from the left, slide up under the name, fade and settle — press Make this clip, and an animated overlay comes out ready to download.",
+      "body": "Text to motion graphics means taking the words you want on screen and turning them into an animated graphic rather than a still caption. On this page that happens in the browser: you type the text for the overlay, add a short motion description of how it should move — pop in from the left, slide up under the name, fade and settle — press Make this clip, and an animated overlay comes out ready to download. Wondering [how to add motion graphics to a video](/transparent-overlay/)? That question has its own step-by-step walkthrough on the tutorial page.",
       "bodyParts": [
         {
           "heading": "Where the loop runs: in the browser, on this page",
