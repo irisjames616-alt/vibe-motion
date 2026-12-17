@@ -87,6 +87,69 @@
       ]
     },
     {
+      "id": "input-and-output",
+      "title": "Input and output, side by side",
+      "body": "The whole difference sits in one line each: what you put in, and what comes back. An ai motion graphics generator takes the text you want on screen plus a short motion description and returns a graphic layer on transparency; an ai video generator takes a prompt and returns finished frames with a background baked in. Read down the table to see where the two pipelines diverge.",
+      "table": {
+        "caption": "What goes in and what comes out of each generator.",
+        "columns": [
+          "",
+          "Motion graphics generator",
+          "AI video generator"
+        ],
+        "rows": [
+          [
+            "Input",
+            "Text plus a short motion description",
+            "A written prompt"
+          ],
+          [
+            "What the render draws",
+            "The graphic only, over transparency",
+            "The whole scene, background included"
+          ],
+          [
+            "Output file",
+            "WebM with a transparent alpha channel, 1920x1080, three seconds",
+            "An opaque video clip"
+          ],
+          [
+            "Transparency",
+            "Carried in the file — the footage shows through",
+            "None — the export is the finished frame"
+          ],
+          [
+            "What you do with it",
+            "Drop it on a track above your footage",
+            "Use it as the footage itself"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "export-to-timeline",
+      "title": "Export to your timeline",
+      "body": "Both generators end at an editor, and that is where the exports part ways. The motion graphics export is a three-second WebM at 1920x1080 with a transparent alpha channel: drag it onto a track above your clip in CapCut, Premiere, DaVinci Resolve or Final Cut and it composites straight on the footage, with no green screen and no keying. An ai video generator's export is opaque, so it can only sit in the timeline as footage — replacing what is there rather than adding to it. Trim the layer to the moment it should appear, and delete its track whenever you want the shot back exactly as it was.",
+      "items": [
+        {
+          "title": "Drop it on a track",
+          "body": "The WebM sits above your clip on its own track; the shot underneath is untouched."
+        },
+        {
+          "title": "No green screen",
+          "body": "Transparency lives in the alpha channel, so there is nothing to key out."
+        },
+        {
+          "title": "Editors that read it",
+          "body": "CapCut, Premiere, DaVinci Resolve and Final Cut all read WebM."
+        },
+        {
+          "title": "Undo is a delete",
+          "body": "Remove the layer's track and the footage is back to where it started."
+        }
+      ]
+    },
+    {
       "id": "what-you-control",
       "title": "What you control",
       "body": "With a motion graphics generator the inputs stay yours all the way through: the exact text, a short motion description — pop in from the left, slide up under the name, fade and settle — the accent colour, the duration. Change one word, render again, and only that word moves. With an ai video generator you write the prompt and then wait: the model decides the composition, the lighting and the pacing, and the only way to change them is to re-roll the prompt. Control is the practical reason motion graphics wins for anything that carries a name, a price or a call to action — those must be exactly right, not approximately right.",
