@@ -1,4 +1,4 @@
-import type { NativePageProps } from "../PageRenderer";
+import type { NativePageProps } from "@/lib/content";
 import { SiteHeader, SkipLink } from "../site/SiteChrome";
 import { PageIndex } from "../PageIndex";
 import { Section } from "../Layout";
@@ -63,8 +63,13 @@ function normalizeTable(table: {
 export function VsAiVideoGeneratorPage({ content, config, route }: NativePageProps) {
   const ctas = content.ctas ?? [];
   const sections = content.sections ?? [];
-  const diagramStages = content.diagramStages ?? [];
+  const diagramStages = content.sections.flatMap((section) => section.diagramStages ?? []);
   const renderBody = (body: string) => <LinkBody body={body} />;
+  // The page's own index: the reading sections that follow, so the rail beside
+  // the prose lists the headings this page actually has.
+  const pageIndexItems = sections
+    .filter((section) => section.id && section.title)
+    .map((section) => ({ id: section.id!, label: section.title! }));
 
   return (
     <>
@@ -98,8 +103,12 @@ export function VsAiVideoGeneratorPage({ content, config, route }: NativePagePro
           level={3}
           title={content.indexTitle ?? "On this page"}
           lead={content.indexLead}
-          aside={<PageIndex items={pageIndexItems} />}
         >
+          <div className="ss-body" data-reading>
+            <p>{content.indexLead}</p>
+          </div>
+          <PageIndex indexedPage={INDEXED_PAGE} />
+        </Section>
           {sections.map((section) => {
             const isTable =
               (section.id && TABLE_IDS.has(section.id)) || Boolean(section.table);
@@ -175,7 +184,7 @@ export function VsAiVideoGeneratorPage({ content, config, route }: NativePagePro
                       ) : null}
                       <thead>
                         <tr>
-                          {normalizedTable.columns.map((column) => (
+                          {normalizedTable?.columns?.map((column) => (
                             <th key={column || "head"} scope="col">
                               {column}
                             </th>
@@ -249,8 +258,9 @@ export function VsAiVideoGeneratorPage({ content, config, route }: NativePagePro
             </div>
           </section>
         ) : null}
-      </>
-    );
+      </main>
+    </>
+  );
 }
 
 export default VsAiVideoGeneratorPage;

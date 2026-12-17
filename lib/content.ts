@@ -108,6 +108,8 @@ export type PageContent = {
    *  that holds the page index beside the reading column (B1). */
   indexTitle?: string;
   indexLead?: string;
+  /** The closing call-to-action block a page may carry after its sections. */
+  cta?: { title: string; line?: string; primary?: PageCta; secondary?: PageCta };
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
