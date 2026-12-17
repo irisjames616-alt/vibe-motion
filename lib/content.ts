@@ -104,6 +104,10 @@ export type PageContent = {
    *  against its source (from the content itself); either may be absent. */
   lastModified?: string;
   latestCheckedAt?: string;
+  /** Doc-family pages only: the heading and lead of the on-this-page block
+   *  that holds the page index beside the reading column (B1). */
+  indexTitle?: string;
+  indexLead?: string;
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;

@@ -1,0 +1,49 @@
+/* The comparison page's composition. One reading measure for every block
+   (`--ss-measure`, the kit's own token, left-aligned at the container's
+   column 1 start, never an off-centre 544px column), one vertical rhythm
+   from `--space-section` for every pair of same-level sections, and the
+   page's figure — the editor-track diagram drawn from the approved copy —
+   beside the prose it explains, so no screen is half empty. */
+
+/* One measure for headings and reading text, across the whole page. */
+.vm-vs-main .section-head h2,
+.vm-vs-main .section-body,
+.vm-vs-main .section-part p,
+.vm-vs-main .section > .container > ul.vm-item-list,
+.vm-vs-main .section > .container > .vm-table-wrap {
+  max-inline-size: var(--ss-measure);
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+/* The figure goes beside the prose it explains: the same grid the kit's
+   own index + reading pair uses (`minmax(0, measure)` + `minmax(16rem, 1fr)`
+   with the kit's own gutter), so the row is full at every width. */
+.vm-vs-split {
+  display: grid;
+  gap: var(--space-l-xl);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .vm-vs-split {
+    grid-template-columns: minmax(0, var(--ss-measure)) minmax(16rem, 1fr);
+  }
+  .vm-vs-split > :first-child {
+    min-inline-size: 0;
+  }
+}
+.vm-vs-split > * {
+  margin-block: 0;
+  min-inline-size: 0;
+}
+
+/* One room above every section's content, from where each band's own
+   heading starts — the same token and the same rule the home page opens
+   with, so every section on both pages opens with the same amount (A7). */
+.vm-vs-main .section {
+  padding-block-start: var(--space-section);
+}
+.vm-vs-main .section--tight {
+  padding-block-start: clamp(28px, 4.5vw, 56px);
+}

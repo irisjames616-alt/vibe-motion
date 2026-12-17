@@ -1,0 +1,38 @@
+/* The home page's composition. One reading measure for every section head
+   and body (`--ss-measure`, the kit's own token, at the container's column
+   1 start — the design's `64ch` and `544px` variants disagreed with each
+   other and left half the row empty), one vertical rhythm from
+   `--space-section` for every pair of same-level sections, and the page's
+   only figure — the layer stack — beside the prose that explains it. */
+
+/* One measure for headings and reading text, across the whole page: every
+   heading and every block of body copy takes the same 64ch reading column
+   (the kit's own rule for `.section-body`/`.section-part p`, extended to
+   section headings), so nothing jumps from 544px to 612px to 1104px (A6). */
+.vm-main .section-head h2,
+.vm-main .section-head p,
+.vm-main .section-body,
+.vm-main .section-part p,
+.vm-main .vm-section > .vm-section-body,
+.vm-main .vm-section > .container > ul.vm-item-list,
+.vm-main .vm-section > .container > .vm-table-wrap {
+  max-inline-size: min(64ch, 100%);
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+/* The figure this page's prose sits beside: its own layer map stays full
+   width (40 rows at 544px would be a wall), only the prose measure moves. */
+.vm-main .text-figure .vm-layer-stack {
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+/* One room above every section's content, from where each band's own
+   heading starts, so every section opens with the same amount (A7). */
+.vm-main .section {
+  padding-block-start: var(--space-section);
+}
+.vm-main .section--tight {
+  padding-block-start: clamp(28px, 4.5vw, 56px);
+}

@@ -230,7 +230,24 @@
       "id": "before-and-after",
       "title": "Before and after one clip",
       "diagram": true,
-      "body": "Take one clip you have already shot: ten seconds of a product demo with nothing on it — no button, no name, no headline. That is the before. For the after, make two small overlays and stack them on top of the same frames: a subscribe reminder in the lower corner and a lower third carrying the speaker's name and role. Both come out as separate WebM files with transparent backgrounds, so the footage shows through every pixel around them. Open your editor, drag the subscribe reminder onto a track above the clip, drop the lower third above that, and trim each one to the moment it should appear. The clip underneath never changes: not re-shot, not regenerated, not covered. The overlay is a layer added over footage you have already shot, which is why the two steps are called a before and an after rather than a re-render — the second frame is the first frame with graphics stacked over it. When you want to remove one, delete its track and the shot is back to exactly where it started."
+      "bodyParts": [
+        {
+          "heading": "The before: ten seconds of your own footage",
+          "body": "Take one clip you have already shot: ten seconds of a product demo with nothing on it — no button, no name, no headline. That is the before."
+        },
+        {
+          "heading": "The after: two small overlays on the same frames",
+          "body": "For the after, make two small overlays and stack them on top of the same frames: a subscribe reminder in the lower corner and a lower third carrying the speaker's name and role. Both come out as separate WebM files with transparent backgrounds, so the footage shows through every pixel around them."
+        },
+        {
+          "heading": "Adding them in the editor",
+          "body": "Open your editor, drag the subscribe reminder onto a track above the clip, drop the lower third above that, and trim each one to the moment it should appear. The clip underneath never changes: not re-shot, not regenerated, not covered."
+        },
+        {
+          "heading": "Why it is a before and an after, not a re-render",
+          "body": "The overlay is a layer added over footage you have already shot, which is why the two steps are called a before and an after rather than a re-render — the second frame is the first frame with graphics stacked over it. When you want to remove one, delete its track and the shot is back to exactly where it started."
+        }
+      ]
     },
     {
       "id": "text-to-motion",
@@ -296,11 +313,25 @@
       "id": "questions",
       "title": "Common questions",
       "diagram": "questions",
-      "body": "Most people arrive with four questions. Is it free: results made on your device run free with no sign-up and no daily cap, and cloud renders sit alongside them as the paid option. Where it plays: wherever an editor reads WebM, which is every timeline listed above. That is what an ai motion graphics generator does on this page: you type the words, describe the motion, and an animated overlay comes back to place over footage you already shot. The fuller answers to those questions — what the plans cover, what cloud rendering adds and what each tier costs — are on the [pricing page](/pricing/), where the plans are shown."
+      "bodyParts": [
+        {
+          "heading": "Is it free?",
+          "body": "Results made on your device run free with no sign-up and no daily cap, and cloud renders sit alongside them as the paid option."
+        },
+        {
+          "heading": "Where it plays",
+          "body": "Wherever an editor reads WebM, which is every timeline listed above."
+        },
+        {
+          "heading": "What this page does with those answers",
+          "body": "That is what an ai motion graphics generator does on this page: you type the words, describe the motion, and an animated overlay comes back to place over footage you already shot. The fuller answers to those questions — what the plans cover, what cloud rendering adds and what each tier costs — are on the [pricing page](/pricing/), where the plans are shown."
+        }
+      ]
     },
     {
       "id": "back-to-tool",
-      "title": "Back to the tool",
+      "level": 2,
+    "title": "Back to the tool",
       "body": "The tool on this page is the one you type into: your overlay text and a short motion description go in, and a transparent WebM layer comes out, ready to download and stack over your footage. [Type your text and motion description now](/transparent-overlay/), or scroll back up to the tool at the top of this page."
     }
   ],

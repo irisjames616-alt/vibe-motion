@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { LayerDiagram } from "./LayerDiagram";
 import { LayerStack } from "./LayerStack";
 import { MotionTool } from "./MotionTool";
+import "./home.css";
 
 /* The home page's first screen from the design's comp: the lede, the format
  * and aspect chips, the tool on its own ruled sheet, the run row. The rest of
@@ -180,17 +181,25 @@ export function HomePage({ route, content, config }: NativePageProps) {
                 </div>
               ) : null}
 
-              {/* The stack the copy describes, drawn in code — the visual the
-                  long prose run of this page (and the "before and after") needs
-                  to break up the text. Facts come from this section's copy. */}
-              {section.diagram === "stack" ? (
-                <LayerStack variant="free" />
-              ) : section.diagram === "export" ? (
-                <LayerStack variant="export" />
-              ) : section.diagram === "questions" ? (
-                <LayerStack variant="questions" />
-              ) : section.diagram ? (
-                <LayerDiagram />
+              {/* The stack the copy describes, drawn in code. It sits directly
+                  under the prose run that names the layers — the figure beside
+                  what it explains, not a figure leaving the next screen
+                  empty (A10): the layer table and the FAQ carry on below it. */}
+              {/* The stack beside the prose, not under it: the kit's
+                  `.ss-body[data-aside]` grid keeps the reading column and the
+                  figure on one row, so the screen is never half empty (A3). */}
+              {section.diagram ? (
+                <div className="vm-figure" data-aside>
+                  {section.diagram === "stack" ? (
+                    <LayerStack variant="free" />
+                  ) : section.diagram === "export" ? (
+                    <LayerStack variant="export" />
+                  ) : section.diagram === "questions" ? (
+                    <LayerStack variant="questions" />
+                  ) : (
+                    <LayerDiagram />
+                  )}
+                </div>
               ) : null}
             </div>
           </section>
