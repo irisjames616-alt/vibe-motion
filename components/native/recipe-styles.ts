@@ -25,8 +25,13 @@ export const recipeStyles = /* css */ `
   --text: #eef2f8;
   --text-muted: #9ba7be;
   --accent: #ff6a3d;              /* the one filled colour */
-  --accent-ink: #0d1220;          /* text on the accent */
+  --accent-ink: #0d1220;          /* ink for any text on an accent-ground surface (6.6:1 on --accent) */
   --accent-dim: #d1512b;          /* the accent pressed */
+  /* Ink on the pressed ground is its own token: #d1512b is lighter than the
+     page ink can carry at 4.5:1 (#0d1220 reaches only 4.4:1), so the pair that
+     paints the pressed surface is black-on-#d1512b = 4.9:1, set on the surface
+     in every state. Ground and ink are always a pair, never one inherited. */
+  --accent-on-dim: #000000;
   --danger: #ff8f8f;
   --ok: #7ee2a8;
   --focus: #ffd9cc;               /* focus ring, a tint of the accent */
@@ -261,20 +266,32 @@ table { border-collapse: collapse; width: 100%; }
     color 0.16s ease, transform 0.06s ease;
 }
 
-/* primary: the only filled accent button on a screen */
+/* primary: the only filled accent button on a screen.
+   The ink is set ON the surface that paints the ground, in every state, so the
+   label can never inherit a colour from a section of the other lightness
+   (the live preview measured #505561 ink on a #73372c ground, 1.21:1).
+   Every state pair is AA on its own ground: #0d1220 on --accent 6.6:1,
+   #000000 on --accent-dim 4.9:1. */
 .btn--primary {
-  background: var(--accent);
+  background-color: var(--accent);
   color: var(--accent-ink);
 }
-.btn--primary:hover { background: var(--accent-dim); }
-.btn--primary:active { background: var(--accent-dim); transform: translateY(1px); }
+.btn--primary:hover {
+  background-color: var(--accent-dim);
+  color: var(--accent-on-dim);
+}
+.btn--primary:active {
+  background-color: var(--accent-dim);
+  color: var(--accent-on-dim);
+  transform: translateY(1px);
+}
 
 /* not ready: same shape and hue, quieter, still pressable.
-   The ink stays --accent-ink on the dimmed accent ground so the label keeps
-   a readable ratio (the previous mix painted #505561 on #73372c, 1.2:1). */
+   Both are set on the surface: ground and ink are one pair
+   (#000000 on #d1512b, 4.9:1) whatever any ancestor colour says. */
 .btn--primary[aria-disabled="true"] {
-  background: var(--accent-dim);
-  color: var(--accent-ink);
+  background-color: var(--accent-dim);
+  color: var(--accent-on-dim);
   cursor: not-allowed;
 }
 .btn--primary[aria-disabled="true"]:active { transform: none; }
